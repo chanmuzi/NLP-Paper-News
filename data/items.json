@@ -1,8 +1,98 @@
 {
   "version": 1,
-  "last_updated": "2026-11-21T05:45:17.723Z",
-  "total_items": 1928,
+  "last_updated": "2026-11-27T07:18:05.181Z",
+  "total_items": 1931,
   "items": [
+    {
+      "id": "nvidia-letting-models-manage-their-own-context-where-we-stand",
+      "date": "2026-11-W04",
+      "year": "2026",
+      "month": "11",
+      "week": "4",
+      "type": "paper",
+      "org": "NVIDIA",
+      "title": "Letting Models Manage Their Own Context: Where We Stand",
+      "url": "https://arxiv.org/abs/2611.34147",
+      "bullets": [
+        {
+          "text": "harness가 아니라 모델이 compaction 시점과 대상을 직접 정하는 model-driven context management 점검",
+          "level": 1
+        },
+        {
+          "text": "NVIDIA의 오픈소스 agent harness NOOA에서 document research와 ML engineering 과제로 8K~512K context budget으로 frontier 모델 비교",
+          "level": 1
+        },
+        {
+          "text": "32K budget OfficeQA Pro v2에서 GPT 6.1 점수 21%→56%, Kimi는 input token 최대 41% 절감",
+          "level": 1
+        },
+        {
+          "text": "inference engine이 남은 prefix의 KV cache를 재사용하면 정확도 변화 없이 prefill 연산 최대 15% 절감",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "bytedance-seed-mixture-of-loops-transformer",
+      "date": "2026-11-W04",
+      "year": "2026",
+      "month": "11",
+      "week": "4",
+      "type": "paper",
+      "org": "ByteDance Seed",
+      "title": "Mixture-of-Loops Transformer",
+      "url": "https://arxiv.org/abs/2611.34923",
+      "bullets": [
+        {
+          "text": "looped transformer에서 loop 사이에 무엇을 넘길지 다시 설계, KV를 memory로 쓰는 Mixture-of-Loops Attention(MoLA) 제안",
+          "level": 1
+        },
+        {
+          "text": "loop residual 기반 MoLT-R, 효율 중심 MoLT-KV, encoder와 decoder를 분리한 U-MoLT 세 가지 변형 비교",
+          "level": 1
+        },
+        {
+          "text": "400B token pretraining에서 U-MoLT가 OLMo3 대비 700M에서 validation CE token efficiency 1.7×, 3B MoE 10-task 정확도 +2.1pt",
+          "level": 1
+        },
+        {
+          "text": "S-size 모델 latency 996.6 vs 1,000.6 ms로 non-looped OLMo3와 같은 수준 유지",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "nvidia-nemotron-labs-image-30b-a3b",
+      "date": "2026-11-W04",
+      "year": "2026",
+      "month": "11",
+      "week": "4",
+      "type": "news",
+      "org": "NVIDIA",
+      "title": "Nemotron-Labs-Image-30B-A3B",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
+      "bullets": [
+        {
+          "text": "Nemotron 3 Nano에서 출발한 30B total, 3B active MoE autoregressive 이미지 생성 모델 공개",
+          "level": 1
+        },
+        {
+          "text": "이미지, 웹페이지, 슬라이드, 차트를 만드는 VisualCreation 프레임워크의 raster 생성기 역할",
+          "level": 1
+        },
+        {
+          "text": "VisualCreation 최고 설정 기준 GenEval 92.86(GPT Image 2 89.00), BizGenEval 86.0 보고",
+          "level": 1
+        },
+        {
+          "text": "비상업 연구용 NVIDIA License, harness는 legal clearance 이후 공개 예정",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "shanghaitech-bytedance-the-resolution-hypothesis-agent-evolutions-key-is-identifying-improvements",
       "date": "2026-11-W03",
@@ -45130,9 +45220,9 @@
     }
   ],
   "stats": {
-    "total": 1928,
-    "paper": 1104,
+    "total": 1931,
+    "paper": 1106,
     "dev": 765,
-    "news": 59
+    "news": 60
   }
 }
