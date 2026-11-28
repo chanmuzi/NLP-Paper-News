@@ -1,0 +1,48 @@
+#!/usr/bin/env node
+// newsdesk 리더 빌드: automation/newsdesk/reader의 템플릿과 data/reader/items/*.json으로
+// 게시용 파일(data/reader/index.html, data/reader/index.json)을 만든다.
+// 게시는 에이전트가 Artifact 도구로 수행(PLAYBOOK.md 참고). 금지 기호 검사도 함께 실행.
+//
+// Usage: node scripts/reader-build.mjs
+
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SRC = path.join(ROOT, 'automation/newsdesk/reader');
+const DATA = path.join(ROOT, 'data/reader');
+const REQUIRED = ['id', 'date', 'published', 'category', 'depth', 'title', 'org', 'kicker', 'deck', 'summary', 'links', 'body_html'];
+
+const tpl = fs.readFileSync(path.join(SRC, 'page.tpl.html'), 'utf8');
+const css = fs.readFileSync(path.join(SRC, 'base.css'), 'utf8');
+fs.writeFileSync(path.join(DATA, 'index.html'), tpl.replace('{{BASE_CSS}}', css));
+
+const problems = [];
+const items = fs.readdirSync(path.join(DATA, 'items')).filter((f) => f.endsWith('.json')).map((f) => {
+  const it = JSON.parse(fs.readFileSync(path.join(DATA, 'items', f), 'utf8'));
+  for (const k of REQUIRED) if (it[k] === undefined || it[k] === '') problems.push(`${f}: missing ${k}`);
+  if (`${it.id}.json` !== f) problems.push(`${f}: id must match file name`);
+  if (!['paper', 'news', 'dev'].includes(it.category)) problems.push(`${f}: bad category ${it.category}`);
+  if (!['deep', 'scrap'].includes(it.depth)) problems.push(`${f}: bad depth ${it.depth}`);
+  // 금지 기호(가운뎃점, en dash, em dash). 원문 그대로 인용한 .alg 코드 블록과 원문 표 셀은 예외라 경고만.
+  const text = [it.title, it.deck, it.summary, it.kicker, it.kicker_sub, it.notice, ...(it.byline || []),
+    JSON.stringify(it.quiz || [])].join('\n');
+  if (/[·–—]/.test(text)) problems.push(`${f}: forbidden symbol (· – —) in metadata or quiz`);
+  const outsideVerbatim = it.body_html.replace(/<div class="alg">[\s\S]*?<\/div>/g, '').replace(/<div class="orig"[\s\S]*?<\/div>\s*<\/div>/g, '');
+  if (/[·–—]/.test(outsideVerbatim)) problems.push(`${f}: WARN forbidden symbol in body outside original excerpts`);
+  const { body_html, quiz, ...meta } = it;
+  return meta;
+});
+items.sort((x, y) => y.date.localeCompare(x.date));
+// 후보 검토 파일: data/reader/review/<YYYY-MM-DD>.json
+const reviewDir = path.join(DATA, 'review');
+const reviews = fs.existsSync(reviewDir) ? fs.readdirSync(reviewDir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map((f) => f.slice(0, 10)).sort().reverse() : [];
+for (const d of reviews) {
+  const r = JSON.parse(fs.readFileSync(path.join(reviewDir, `${d}.json`), 'utf8'));
+  for (const c of r.candidates || []) for (const k of ['cid', 'category', 'title', 'url', 'what', 'why', 'recommend']) if (!c[k]) problems.push(`review/${d}.json: ${c.cid || '?'} missing ${k}`);
+  if (/[·–—]/.test(JSON.stringify(r))) problems.push(`review/${d}.json: forbidden symbol (· – —)`);
+}
+fs.writeFileSync(path.join(DATA, 'index.json'), JSON.stringify({ updated: new Date().toISOString(), reviews, items }, null, 1));
+console.log(JSON.stringify({ items: items.length, out: ['data/reader/index.html', 'data/reader/index.json'], problems }, null, 2));
+if (problems.some((p) => !p.includes('WARN'))) process.exit(1);

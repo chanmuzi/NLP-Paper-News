@@ -1,0 +1,436 @@
+<title>AI News</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap">
+<style>
+{{BASE_CSS}}
+/* ── archive home ── */
+.home-h{padding:8px 0 0}
+.home-h h1{text-align:left;margin:0 0 6px;font-size:clamp(23px,3vw,28px)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 8px}
+.search{flex:1 1 280px;display:flex;align-items:center;gap:8px;background:var(--panel-2);border:1px solid var(--line-2);border-radius:10px;padding:0 12px}
+.search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:15px;color:var(--ink);padding:10px 0;outline:none}
+.search svg{flex:none;color:var(--faint)}
+.seg{display:inline-flex;background:var(--pill);border-radius:10px;padding:3px;gap:2px}
+.seg button{font:inherit;font-size:13.5px;color:var(--sub);background:transparent;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed="true"]{background:var(--bg);color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.seg.icons button{padding:6px 9px}
+.seg svg{display:block}
+.day{margin-top:30px}
+.day-h{display:flex;align-items:baseline;gap:10px;margin:0;padding-bottom:8px;border-bottom:1px solid var(--line-3)}
+.day-h h2{font-size:17px;font-weight:600;color:var(--ink);margin:0}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 24px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.row:hover .rt{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.rm{font-size:13px;color:var(--sub);line-height:1.5}
+.rm b{display:block;font-weight:600;color:var(--ink)}
+.rt{font-size:17px;font-weight:600;line-height:1.4;color:var(--ink);letter-spacing:-0.01em;margin:0}
+.rd{font-size:14.5px;color:var(--sub);margin:4px 0 0;line-height:1.5}
+@media (max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.rm{grid-column:1/-1;display:flex;gap:8px}.rm b{display:inline}}
+.empty{margin-top:40px;color:var(--sub);font-size:15px}
+.side .back{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:6px 8px;margin-bottom:14px;border-radius:8px}
+.side .back:hover{background:var(--pill)}
+.cal{font-size:13px;user-select:none}
+.cal-h{display:flex;align-items:center;gap:2px;margin:0 0 8px}
+.cal-h .lbl{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:transparent;border:0;border-radius:6px;padding:4px 6px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-right:auto}
+.cal-h .lbl:hover{background:var(--pill)}
+.cal-h .lbl svg{transition:transform .15s}
+.cal-h .lbl[aria-expanded="true"] svg{transform:rotate(180deg)}
+.cal-h .nav{font:inherit;width:28px;height:28px;border:0;border-radius:6px;background:transparent;color:var(--sub);cursor:pointer;display:grid;place-items:center}
+.cal-h .nav:hover{background:var(--pill);color:var(--ink)}
+.cal-h .tday{font:inherit;font-size:12.5px;font-weight:500;color:var(--ink);background:transparent;border:1px solid var(--line-2);border-radius:999px;padding:3px 10px;margin:0 2px;cursor:pointer}
+.cal-h .tday:hover{background:var(--pill)}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px 0;text-align:center}
+.cal-g.mg{grid-template-columns:repeat(3,1fr);gap:6px 4px;padding:4px 0}
+.cal-g.yg{max-height:236px;overflow-y:auto}
+.cal-g .w{font-size:11.5px;color:var(--faint);padding:2px 0 4px}
+.cal-g .w.sun{color:#d4504d}
+.cal-g .c{font:inherit;font-size:13px;height:32px;border:0;background:transparent;color:var(--text);border-radius:8px;position:relative;cursor:pointer;font-variant-numeric:tabular-nums}
+.cal-g.mg .c{height:36px;border-radius:999px}
+.cal-g .c:hover{background:var(--pill)}
+.cal-g .c.out{visibility:hidden}
+.cal-g .c.has{color:var(--ink);font-weight:600}
+.cal-g .c.has::after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--blue)}
+.cal-g .c.today{box-shadow:inset 0 0 0 1.5px var(--line-3)}
+.cal-g .c.in{background:var(--blue-soft);border-radius:0}
+.cal-g .c.edge,.cal-g .c.cur{background:var(--ink);color:var(--bg);border-radius:8px}
+.cal-g.mg .c.cur{border-radius:999px}
+.cal-g .c.edge::after,.cal-g .c.cur::after{background:var(--bg)}
+.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:34px 20px;align-items:start;margin-top:16px}
+.tcard{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;min-width:0}
+.thumb{aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.thumb.contain{background:#fff}
+.thumb.contain img{object-fit:contain;padding:10px}
+.thumb.none{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:16px 18px;background:var(--panel)}
+.thumb.none b{font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-0.01em}
+.thumb.none span{font-size:12.5px;color:var(--sub)}
+.tcard .rm{display:flex;gap:8px}
+.tcard .rm b{display:inline}
+.tcard .rt{font-size:16px}
+.tcard .rd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+.tcard:hover .rt{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.loading{margin-top:60px;color:var(--faint);text-align:center}
+/* ── review ── */
+.top .sw a.rv{background:var(--blue-soft);color:var(--blue);font-weight:500}
+.rv-h{display:flex;align-items:baseline;gap:12px;margin:8px 0 18px}
+.rv-h h1{text-align:left;margin:0;font-size:clamp(23px,3vw,28px)}
+.cands{display:flex;flex-direction:column;gap:14px}
+.cand{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;border:1px solid var(--line-2);border-radius:12px;padding:16px}
+.cand.nothumb{grid-template-columns:minmax(0,1fr)}
+.cand .thumb{aspect-ratio:4/3}
+.cand .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--sub)}
+.cand .meta b{color:var(--ink);font-weight:600}
+.cand .rec{margin-left:auto;font-size:12px;font-weight:500;border-radius:6px;padding:1px 8px;background:var(--pill);color:var(--sub)}
+.cand .rec.post{background:var(--blue-soft);color:var(--blue)}
+.cand h2{font-size:17px;font-weight:600;line-height:1.4;margin:6px 0 10px}
+.cand h2 a{text-decoration:none;color:var(--ink)}
+.cand h2 a:hover{text-decoration:underline;text-underline-offset:3px}
+.cand h2 a::after{content:" ↗";font-size:13px;color:var(--faint)}
+.cand dl{display:grid;grid-template-columns:36px minmax(0,1fr);gap:5px 12px;margin:0;font-size:14.5px}
+.cand dt{font-size:12.5px;font-weight:600;color:var(--sub);padding-top:2px}
+.cand dd{margin:0;color:var(--text)}
+.cand .act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.cand .act select{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:8px;padding:5px 8px}
+.cand .act label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text);cursor:pointer}
+.cand .act input{accent-color:var(--ink)}
+.cand .note-in{display:block;width:100%;margin-top:10px;font:inherit;font-size:14px;line-height:1.5;color:var(--ink);background:var(--panel-2);border:1px solid var(--line-2);border-radius:8px;padding:8px 10px;resize:vertical;min-height:40px}
+.cand .note-in:focus{outline:none;border-color:var(--line-3);background:var(--bg)}
+.cand .note-in[readonly]{background:transparent;border-color:var(--line);color:var(--sub)}
+.seg button.p[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.excl{margin-top:22px;font-size:14px;color:var(--sub)}
+.excl summary{cursor:pointer;color:var(--ink);font-weight:500}
+.excl ul{margin:8px 0 0;padding-left:18px}
+.submit{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line-3)}
+.submit label{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--text);cursor:pointer}
+.submit button{font:inherit;font-size:14px;font-weight:500;color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:9px 20px;cursor:pointer}
+.submit button:disabled{background:var(--pill);color:var(--faint);cursor:default}
+@media (max-width:640px){.cand{grid-template-columns:minmax(0,1fr)}}
+body[data-view="home"] .rail{display:none}
+@media (min-width:1200px){body[data-view="home"] .layout{grid-template-columns:220px minmax(0,1fr)}}
+body[data-view="home"] main.wrap{max-width:1120px}
+</style>
+
+<header class="top"><div class="top-in"><a class="brand" href="#home">AI News</a><nav class="sw" id="topnav" aria-label="검토"></nav>
+</div></header>
+<div class="layout">
+  <aside class="side" id="side" aria-label="탐색"></aside>
+  <main class="wrap" id="main"><p class="loading">불러오는 중</p></main>
+  <aside class="rail" aria-label="On this page"><div class="rail-h" id="rail-h">On this page</div><ol id="rail"></ol></aside>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CAT={paper:"Paper",news:"News",dev:"Dev"};
+let savedView="list";try{savedView=localStorage.getItem("npr-view")||"list"}catch{}
+const state={index:[],cat:"all",from:"",to:"",q:"",cache:{},view:savedView,
+  pick:"day",       /* 달력 화면: day(날짜) | year(연도 선택) | month(월 선택) */
+  ny:0, nm:0        /* 달력이 보여주는 연, 월 */
+};
+const pad=n=>String(n).padStart(2,"0");
+const todayKST=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+const lastDay=(y,m)=>new Date(Date.UTC(y,m,0)).getUTCDate();
+const dayLabel=d=>{const t=new Date(d+"T00:00:00+09:00");return isNaN(t)?d:t.toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"short",timeZone:"Asia/Seoul"})};
+
+async function loadIndex(){
+  try{const r=await fetch("index.json",{cache:"no-store"});const j=await r.json();state.reviews=(j.reviews||[]).slice().sort().reverse();state.index=(j.items||[]).slice().sort((a,b)=>b.date.localeCompare(a.date)||b.published.localeCompare(a.published));}
+  catch(e){$("main").innerHTML='<p class="empty">목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</p>';throw e}
+}
+async function loadItem(id){
+  if(state.cache[id]) return state.cache[id];
+  const r=await fetch("items/"+encodeURIComponent(id)+".json",{cache:"no-store"});
+  if(!r.ok) throw new Error("not found");
+  return (state.cache[id]=await r.json());
+}
+
+/* ── home ── */
+function filtered(){
+  const q=state.q.trim().toLowerCase();
+  return state.index.filter(it=>(state.cat==="all"||it.category===state.cat)&&(!state.from||(it.date>=state.from&&it.date<=state.to))&&
+    (!q||[it.title,it.org,it.summary,(it.tags||[]).join(" ")].join(" ").toLowerCase().includes(q)));
+}
+function initNav(){
+  if(state.ny) return;
+  const last=state.index[0]?.date||todayKST();
+  state.ny=+last.slice(0,4); state.nm=+last.slice(5,7);
+}
+const CARET='<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ARROW=d=>`<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="${d<0?"M8.5 3L4.5 7l4 4":"M5.5 3l4 4-4 4"}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function renderSideHome(){
+  initNav();
+  const t=todayKST(), ty=+t.slice(0,4), tm=+t.slice(5,7);
+  const dates=new Set(state.index.map(i=>i.date));
+  const months=new Set(state.index.map(i=>i.date.slice(0,7)));
+  const years=new Set(state.index.map(i=>i.date.slice(0,4)));
+  const y=state.ny, m=state.nm, L=state.pick;
+  const open=L!=="day";
+  const lbl=L==="month"?`${y}년`:`${y}년 ${m}월`;
+  let head=`<button type="button" class="lbl" data-toggle aria-expanded="${open}" aria-label="연월 선택">${lbl}${CARET}</button>`;
+  if(L==="day") head+=`<button type="button" class="nav" data-nav="-1" aria-label="이전 달">${ARROW(-1)}</button><button type="button" class="tday" data-today>오늘</button><button type="button" class="nav" data-nav="1" aria-label="다음 달">${ARROW(1)}</button>`;
+  let grid="";
+  if(L==="day"){
+    const first=new Date(Date.UTC(y,m-1,1)).getUTCDay(), n=lastDay(y,m);
+    grid=`<div class="cal-g">`+["일","월","화","수","목","금","토"].map((w,i)=>`<span class="w${i===0?" sun":""}">${w}</span>`).join("");
+    for(let i=0;i<first;i++) grid+=`<span class="c out"></span>`;
+    for(let d=1;d<=n;d++){const k=`${y}-${pad(m)}-${pad(d)}`;
+      const inR=state.from&&k>=state.from&&k<=state.to, edge=k===state.from||k===state.to;
+      const cls=["c",dates.has(k)?"has":"",k===t?"today":"",inR?"in":"",edge?"edge":""].filter(Boolean).join(" ");
+      grid+=`<button type="button" class="${cls}" data-day="${k}" aria-label="${esc(dayLabel(k))}"${k===t?' aria-current="date"':""}${edge?' aria-pressed="true"':""}>${d}</button>`;}
+    grid+=`</div>`;
+  } else if(L==="year"){
+    const lo=Math.min(ty,...[...years].map(Number))-3, hi=Math.max(ty,...[...years].map(Number))+3;
+    grid=`<div class="cal-g mg yg">`;
+    for(let yy=lo;yy<=hi;yy++){const cls=["c",years.has(String(yy))?"has":"",yy===ty?"today":"",yy===y?"cur":""].filter(Boolean).join(" ");
+      grid+=`<button type="button" class="${cls}" data-year="${yy}">${yy}</button>`;}
+    grid+=`</div>`;
+  } else {
+    grid=`<div class="cal-g mg">`;
+    for(let mm=1;mm<=12;mm++){const k=`${y}-${pad(mm)}`;
+      const cls=["c",months.has(k)?"has":"",(y===ty&&mm===tm)?"today":"",mm===m?"cur":""].filter(Boolean).join(" ");
+      grid+=`<button type="button" class="${cls}" data-month="${mm}">${mm}월</button>`;}
+    grid+=`</div>`;
+  }
+  $("side").innerHTML=`<div class="cal"><div class="cal-h">${head}</div>${grid}</div>`;
+  if(L==="year"){ const c=$("side").querySelector(".yg .cur"); c&&c.scrollIntoView({block:"center"}); }
+}
+function calClick(e){
+  if(e.target.closest("[data-toggle]")){ state.pick=state.pick==="day"?"year":"day"; renderSideHome(); return; }
+  const nv=e.target.closest("[data-nav]");
+  if(nv){ const d=new Date(Date.UTC(state.ny,state.nm-1+(+nv.dataset.nav),1)); state.ny=d.getUTCFullYear(); state.nm=d.getUTCMonth()+1; renderSideHome(); return; }
+  const yr=e.target.closest("[data-year]"); if(yr){ state.ny=+yr.dataset.year; state.pick="month"; renderSideHome(); return; }
+  const mo=e.target.closest("[data-month]"); if(mo){ state.nm=+mo.dataset.month; state.pick="day"; renderSideHome(); return; }
+  const dy=e.target.closest("[data-day]");
+  if(dy){ const d=dy.dataset.day;
+    if(state.from&&state.from===state.to&&d!==state.from){ [state.from,state.to]=[state.from,d].sort(); }
+    else if(state.from===d&&state.to===d){ state.from=state.to=""; }
+    else { state.from=state.to=d; }
+    renderSideHome(); renderList(); return; }
+  if(e.target.closest("[data-today]")){ const t=todayKST(); state.ny=+t.slice(0,4); state.nm=+t.slice(5,7); state.pick="day"; state.from=state.to=t; renderSideHome(); renderList(); }
+}
+const ICON_LIST='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+const ICON_GRID='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="2" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="9" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+function renderHome(){
+  document.title="AI News";
+  document.body.dataset.view="home";
+  const cats=["all","paper","news","dev"].filter(c=>c==="all"||state.index.some(i=>i.category===c));
+  $("main").innerHTML=`
+    <div class="home-h"><h1>AI News</h1></div>
+    <div class="tools">
+      <label class="search" for="q"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="제목, 기관, 태그로 검색" value="${esc(state.q)}" autocomplete="off"></label>
+      <div class="seg" role="group" aria-label="카테고리">${cats.map(c=>`<button type="button" data-cat="${c}" aria-pressed="${state.cat===c}">${c==="all"?"전체":CAT[c]}</button>`).join("")}</div>
+      <div class="seg icons" role="group" aria-label="보기 방식"><button type="button" data-view="list" aria-pressed="${state.view==="list"}" aria-label="목록">${ICON_LIST}</button><button type="button" data-view="card" aria-pressed="${state.view==="card"}" aria-label="카드">${ICON_GRID}</button></div>
+    </div>
+    <div id="list"></div>`;
+  renderSideHome(); renderList();
+  $("rail").innerHTML=""; $("rail-h").hidden=true;
+  $("q").addEventListener("input",e=>{state.q=e.target.value;renderList()});
+}
+function thumbHtml(i){
+  if(!i.thumb) return `<div class="thumb none"><span>${esc(CAT[i.category]||"")}</span><b>${esc(i.org||"")}</b></div>`;
+  return `<div class="thumb ${i.thumb_fit==="contain"?"contain":""}"><img src="${esc(i.thumb)}" alt="" loading="lazy"></div>`;
+}
+function renderList(){
+  const items=filtered();
+  if(!items.length){$("list").innerHTML='<p class="empty">조건에 맞는 항목이 없습니다.</p>';return}
+  const byDate={};items.forEach(i=>(byDate[i.date]=byDate[i.date]||[]).push(i));
+  const meta=i=>`<span class="rm"><b>${esc(CAT[i.category]||i.category)}</b>${esc(i.kicker||i.published||"")}</span>`;
+  $("list").innerHTML=Object.keys(byDate).sort().reverse().map(d=>`
+    <section class="day"><div class="day-h"><h2>${esc(dayLabel(d))}</h2></div>
+    ${state.view==="card"
+      ? `<div class="tcards">${byDate[d].map(i=>`<a class="tcard" href="#item-${esc(i.id)}">${thumbHtml(i)}${meta(i)}<p class="rt">${esc(i.title)}</p><p class="rd">${esc(i.deck||i.summary||"")}</p></a>`).join("")}</div>`
+      : `<ul class="rows">${byDate[d].map(i=>`<li><a class="row" href="#item-${esc(i.id)}">${meta(i)}<span><p class="rt">${esc(i.title)}</p><p class="rd">${esc(i.deck||i.summary||"")}</p></span></a></li>`).join("")}</ul>`}
+    </section>`).join("");
+}
+
+/* ── item ── */
+function renderSideItem(cur){
+  const recent=state.index.slice(0,12);
+  $("side").innerHTML=`<a class="back" href="#home">← 전체 보기</a><h4>최근 항목</h4><ul>`+
+    recent.map(i=>`<li><a href="#item-${esc(i.id)}" aria-current="${i.id===cur}">${esc(i.title)}<small>${esc(CAT[i.category]||i.category)}, ${esc(i.date)}</small></a></li>`).join("")+`</ul>`;
+}
+async function renderItem(id){
+  document.body.dataset.view="item";
+  $("main").innerHTML='<p class="loading">불러오는 중</p>';
+  let it; try{it=await loadItem(id)}catch{ $("main").innerHTML='<p class="empty">항목을 찾지 못했습니다. <a href="#home">전체 보기</a></p>'; return }
+  document.title=it.title;
+  const quiz=(it.quiz||[]).length?`<section class="sec" id="x-quiz"><div class="sec-h"><h2>Check</h2></div><div class="quiz" id="quiz"></div><button class="qreset" id="qreset" type="button">전체 다시 풀기</button></section>`:"";
+  $("main").innerHTML=`<article class="view">
+    <header class="head">
+      <div class="kicker">${esc(it.kicker||"")}<span>${esc(it.kicker_sub||"")}</span></div>
+      <h1>${esc(it.title)}</h1>
+      <p class="deck">${esc(it.deck||"")}</p>
+      ${it.byline?`<div class="byline"><b>${esc(it.byline[0])}</b>${esc(it.byline[1]||"")}</div>`:""}
+      <div class="links">${(it.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
+    </header>
+    ${it.body_html}
+    ${quiz}
+  </article>`;
+  renderSideItem(id); buildRail(); initWidgets(); if(it.quiz?.length) initQuiz(it.quiz);
+  window.scrollTo(0,0);
+}
+
+/* ── rail ── */
+let spy;
+function buildRail(){
+  const secs=[...$("main").querySelectorAll("section.sec")], rail=$("rail");
+  $("rail-h").hidden=!secs.length;
+  rail.innerHTML=secs.map(s=>`<li><a href="#${s.id}" data-id="${s.id}">${esc(s.querySelector("h2").textContent)}</a></li>`).join("");
+  rail.querySelector("a")?.classList.add("on");
+  if(spy) spy.disconnect();
+  if(!("IntersectionObserver" in window)) return;
+  spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting) rail.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.id===e.target.id))}),{rootMargin:"-20% 0px -70% 0px"});
+  secs.forEach(s=>spy.observe(s));
+}
+
+/* ── in-page jump: 거의 도착하면 하이라이트 ── */
+function jump(id){
+  const el=document.getElementById(id); if(!el) return false;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.classList.remove("flash");
+  el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+  const t0=performance.now(); let last=null, slow=0;
+  (function wait(now){
+    const r=el.getBoundingClientRect(), top=Math.round(r.top);
+    const near=Math.abs((r.top+r.height/2)-innerHeight/2)<120;
+    slow=(last!==null&&Math.abs(top-last)<=2)?slow+1:0; last=top;
+    if(near||slow>=3||now-t0>3000){ void el.offsetWidth; el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),2600); return; }
+    requestAnimationFrame(wait);
+  })(t0);
+  return true;
+}
+
+/* ── quiz ── */
+function initQuiz(Q){
+  const box=$("quiz"), L="ABCD";
+  const render=()=>{box.innerHTML=Q.map((x,i)=>`<div class="qz" id="qz${i}"><div class="qn">Q${i+1}</div><p class="q">${x.q}</p><div class="opts">${x.o.map((t,j)=>`<button type="button" class="opt" data-q="${i}" data-o="${j}"><span class="l">${L[j]}</span><span>${t}</span></button>`).join("")}</div><div class="ex"><p>${x.e}</p><button type="button" class="retry" data-q="${i}">다시 풀기</button></div></div>`).join("")};
+  const reset=i=>{const c=$("qz"+i);c.classList.remove("done");c.querySelectorAll(".opt").forEach(o=>{o.disabled=false;o.classList.remove("right","wrong")})};
+  box.addEventListener("click",e=>{const r=e.target.closest(".retry");if(r){reset(+r.dataset.q);return}
+    const b=e.target.closest(".opt");if(!b||b.disabled)return;const i=+b.dataset.q,j=+b.dataset.o,c=$("qz"+i);
+    c.querySelectorAll(".opt").forEach((o,k)=>{o.disabled=true;if(k===Q[i].a)o.classList.add("right")});
+    if(j!==Q[i].a)b.classList.add("wrong");c.classList.add("done")});
+  $("qreset").addEventListener("click",()=>{Q.forEach((_,i)=>reset(i));$("qz0").scrollIntoView({block:"start"})});
+  render();
+}
+
+/* ── widgets (항목 본문에 해당 요소가 있을 때만) ── */
+function initWidgets(){
+  const pairs=document.getElementById("pairs");
+  if(pairs){
+    const base=[1,0,1,1,0,0,1,0], edit=[1,1,1,0,1,0,1,1]; let g="";
+    for(let i=0;i<8;i++){const x=120+i*58, up=!base[i]&&edit[i], dn=base[i]&&!edit[i];
+      g+=`<text class="m" x="${x+22}" y="40" text-anchor="middle">x${i+1}</text>`;
+      g+=`<rect class="${base[i]?"ok":"no"}" x="${x}" y="48" width="44" height="28" rx="4"/><text class="tx" x="${x+22}" y="67" text-anchor="middle">${base[i]?"✓":"✗"}</text>`;
+      g+=`<line class="ln" x1="${x+22}" y1="78" x2="${x+22}" y2="106"/><text class="m" x="${x+26}" y="96">s${i+1}</text>`;
+      g+=`<rect class="${edit[i]?"ok":"no"}" x="${x}" y="108" width="44" height="28" rx="4" ${(up||dn)?'style="stroke-width:2.6"':""}/><text class="tx" x="${x+22}" y="127" text-anchor="middle">${edit[i]?"✓":"✗"}</text>`;
+      if(up) g+=`<text class="m" x="${x+22}" y="154" text-anchor="middle">n↑</text>`;
+      if(dn) g+=`<text class="m" x="${x+22}" y="154" text-anchor="middle">n↓</text>`;}
+    pairs.innerHTML=g;
+  }
+  if(document.getElementById("decayw")){
+    const sp=x=>Math.log1p(Math.exp(x)), f=v=>v<100?v.toFixed(1):v.toFixed(0);
+    const draw=()=>{const A=+$("wA").value,a=+$("wa").value,d=+$("wd").value;
+      $("oA").textContent=A.toFixed(2);$("oa").textContent=a.toFixed(1);$("od").textContent="+"+d.toFixed(1);
+      const g0=-A*sp(a+1),g1=-A*sp(a+1+d),r0=Math.exp(g0),r1=Math.exp(g1),h0=Math.log(.5)/g0,h1=Math.log(.5)/g1;
+      $("rdec").textContent=`${r0.toFixed(3)} → ${r1.toFixed(3)}`;$("rhalf").textContent=`${f(h0)} → ${f(h1)}`;
+      const N=Math.max(8,Math.min(200,Math.ceil(h0*4))),X=t=>40+t/N*500,Y=v=>140-v*120;
+      let s=`<line class="ax" x1="40" y1="140" x2="540" y2="140"/><line class="ax" x1="40" y1="20" x2="40" y2="140"/>`;
+      [0,.5,1].forEach(v=>s+=`<text class="tk" x="34" y="${Y(v)+4}" text-anchor="end">${v}</text>`);
+      [0,Math.round(N/2),N].forEach(t=>s+=`<text class="tk" x="${X(t)}" y="156" text-anchor="middle">${t}</text>`);
+      s+=`<text class="tk" x="290" y="168" text-anchor="middle">가로축 경과 토큰 수, 세로축 해당 토큰의 state 잔존 비율</text>`;
+      let p0="",p1="";for(let t=0;t<=N;t++){p0+=`${t?"L":"M"}${X(t).toFixed(1)},${Y(r0**t).toFixed(1)}`;p1+=`${t?"L":"M"}${X(t).toFixed(1)},${Y(r1**t).toFixed(1)}`}
+      s+=`<path class="c0" d="${p0}"/><path class="c1" d="${p1}"/><text class="tk" x="540" y="30" text-anchor="end">점선 edit 전, 실선 edit 후</text>`;
+      $("decaysvg").innerHTML=s};
+    ["wA","wa","wd"].forEach(id=>$(id).addEventListener("input",draw));draw();
+  }
+}
+
+/* ── review (후보 검토) ── */
+const REASONS=[["too_niche","너무 좁음"],["incremental","점진적 업데이트"],["duplicate_topic","주제 중복"],["off_domain","관심 밖"],["low_quality","품질 낮음"],["quota","분량 초과"]];
+let dbPromise=null;
+function getDb(){ if(!dbPromise) dbPromise=(window.claude&&claude.use)?claude.use("db").catch(()=>null):Promise.resolve(null); return dbPromise; }
+async function updateTopNav(){
+  const nav=$("topnav"); nav.innerHTML="";
+  const d=state.reviews?.[0]; if(!d) return;
+  const db=await getDb(); let done=false;
+  if(db){ try{ const r=await db.doc("rounds/"+d).get(); done=!!(r.exists&&r.data()?.submitted); }catch{} }
+  if(!done) nav.innerHTML=`<a class="rv" href="#review-${esc(d)}">후보 검토</a>`;
+}
+async function renderReview(date){
+  document.body.dataset.view="review"; document.title=`${dayLabel(date)} 후보`;
+  $("rail").innerHTML=""; $("rail-h").hidden=true;
+  renderSideHome();
+  $("main").innerHTML='<p class="loading">불러오는 중</p>';
+  let R; try{ const r=await fetch(`review/${encodeURIComponent(date)}.json`,{cache:"no-store"}); if(!r.ok) throw 0; R=await r.json(); }
+  catch{ $("main").innerHTML='<p class="empty">이 날짜의 후보가 없습니다.</p>'; return; }
+  const db=await getDb();
+  const dec={}; let round={};
+  if(db){ try{ const q=await db.collection("decisions").where("date","==",date).get(); q.forEach(d=>dec[d.data().cid]=d.data()); }catch{}
+    try{ const r=await db.doc("rounds/"+date).get(); if(r.exists) round=r.data(); }catch{} }
+  const locked=!db||!!round.processed;
+  const C=R.candidates||[];
+  const draw=()=>{
+    const all=C.every(c=>dec[c.cid]?.decision&&(dec[c.cid].decision!=="skip"||dec[c.cid].reason));
+    $("main").innerHTML=`
+      <div class="rv-h"><h1>${esc(dayLabel(date))} 후보</h1></div>
+      <div class="cands">${C.map(c=>{const d=dec[c.cid]||{};
+        return `<article class="cand ${c.thumb?"":"nothumb"}" id="cand-${esc(c.cid)}">
+          ${c.thumb?`<div class="thumb ${c.thumb_fit==="contain"?"contain":""}"><img src="${esc(c.thumb)}" alt="" loading="lazy"></div>`:""}
+          <div>
+            <div class="meta"><b>${esc(CAT[c.category]||c.category)}</b><span>${esc(c.org||"")}</span>${c.published?`<span>${esc(c.published)}</span>`:""}${c.signals?.hf_upvotes!=null?`<span>HF ${esc(c.signals.hf_upvotes)}</span>`:""}<span class="rec ${c.recommend==="post"?"post":""}">${c.recommend==="post"?"게시":"넘김"} 추천</span></div>
+            <h2><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a></h2>
+            <dl>${[["무엇",c.what],["핵심",c.key],["왜",c.why],["주의",c.caution]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+            <div class="act">
+              <div class="seg" role="group" aria-label="판단">${[["post","게시"],["skip","넘김"],["later","보류"]].map(([v,l])=>`<button type="button" class="p" data-cid="${esc(c.cid)}" data-dec="${v}" aria-pressed="${d.decision===v}" ${locked?"disabled":""}>${l}</button>`).join("")}</div>
+              ${d.decision==="skip"?`<select data-cid="${esc(c.cid)}" data-reason aria-label="넘김 사유" ${locked?"disabled":""}><option value="">사유 선택</option>${REASONS.map(([v,l])=>`<option value="${v}" ${d.reason===v?"selected":""}>${l}</option>`).join("")}</select>`:""}
+            </div>
+            <textarea class="note-in" data-cid="${esc(c.cid)}" data-note rows="2" placeholder="코멘트" aria-label="코멘트" ${locked?"readonly":""}>${esc(d.note||"")}</textarea>
+          </div></article>`}).join("")}</div>
+      ${(R.excluded||[]).length?`<details class="excl"><summary>제외한 후보</summary><ul>${R.excluded.map(x=>`<li>${esc(x.title)}: ${esc(x.reason)}</li>`).join("")}</ul></details>`:""}
+      <div class="submit"><label><input type="checkbox" id="dry" ${round.dry_run?"checked":""} ${locked?"disabled":""}>드라이런</label>
+        <button type="button" id="submit" ${(!all||locked)?"disabled":""}>${round.processed?"처리됨":round.submitted?"다시 제출":"판단 완료"}</button></div>`;
+  };
+  draw();
+  if(!db) return;
+  const save=async cid=>{ const d={date,cid,...dec[cid],updated_at:new Date().toISOString()}; dec[cid]=d;
+    try{ await db.doc(`decisions/${date}__${cid}`).set(d); }catch(e){ console.warn(e); } };
+  $("main").onclick=async e=>{
+    const b=e.target.closest("button[data-dec]");
+    if(b){ const cid=b.dataset.cid; dec[cid]={...(dec[cid]||{}),decision:b.dataset.dec}; if(b.dataset.dec!=="skip") delete dec[cid].reason; draw(); save(cid); return; }
+    if(e.target.id==="submit"){ round={...round,date,submitted:true,dry_run:$("dry").checked,submitted_at:new Date().toISOString()};
+      try{ await db.doc("rounds/"+date).set(round); }catch(err){ console.warn(err); } draw(); updateTopNav(); }
+  };
+  const noteTimers={};
+  $("main").oninput=e=>{ const t=e.target.closest("textarea[data-note]"); if(!t) return; const cid=t.dataset.cid;
+    dec[cid]={...(dec[cid]||{}),note:t.value}; clearTimeout(noteTimers[cid]); noteTimers[cid]=setTimeout(()=>save(cid),600); };
+  $("main").onchange=e=>{
+    const sel=e.target.closest("select[data-reason]"); if(sel){ dec[sel.dataset.cid].reason=sel.value; draw(); save(sel.dataset.cid); return; }
+  };
+}
+
+/* ── events + routing ── */
+document.addEventListener("click",e=>{
+  const ch=e.target.closest("button[data-cat]");if(ch){state.cat=ch.dataset.cat;document.querySelectorAll("button[data-cat]").forEach(c=>c.setAttribute("aria-pressed",c===ch));renderList();return}
+  const vw=e.target.closest("button[data-view]");if(vw){state.view=vw.dataset.view;try{localStorage.setItem("npr-view",state.view)}catch{};document.querySelectorAll("button[data-view]").forEach(c=>c.setAttribute("aria-pressed",c===vw));renderList();return}
+  if(e.target.closest(".cal")){ calClick(e); return }
+  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  const h=a.getAttribute("href").slice(1);
+  if(h==="home"&&(location.hash==="#home"||location.hash==="")){ e.preventDefault(); renderHome(); window.scrollTo(0,0); return; }
+  if(h==="home"||h.startsWith("item-")||h.startsWith("review-"))return; // 라우팅은 hashchange가 처리
+  e.preventDefault();
+  if(a.closest(".rail,.toc")){const t=document.getElementById(h);t&&t.scrollIntoView({behavior:"smooth",block:"start"});return}
+  jump(h);
+});
+function route(){
+  const h=location.hash.slice(1);
+  $("main").onclick=null; $("main").onchange=null; $("main").oninput=null;
+  if(h.startsWith("item-")) renderItem(h.slice(5));
+  else if(h.startsWith("review-")) renderReview(h.slice(7));
+  else renderHome();
+  updateTopNav();
+}
+addEventListener("hashchange",route);
+loadIndex().then(()=>{ state.from=state.to=todayKST(); route(); });
+</script>
