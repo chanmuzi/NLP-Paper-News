@@ -6,6 +6,7 @@
 // Usage:
 //   node scripts/collect-candidates.mjs [--hours 36] [--date YYYY-MM-DD] [--out <path>] [--no-state]
 //   --no-state: HF trending의 '본 모델' 기록을 갱신하지 않음(시험 실행용)
+// 후보마다 already_posted(items.json에 있음), already_decided(data/candidates.jsonl에 판단 기록 있음)를 표시한다.
 // Output (default): artifacts/newsdesk/candidates-<date>.json
 
 import fs from 'fs';
@@ -26,10 +27,13 @@ function parseArgs(argv) {
     else if (a === '--date') args.date = argv[++i];
     else if (a === '--out') args.out = argv[++i];
     else if (a === '--no-state') args.noState = true;
-    else if (a === '--help' || a === '-h') { console.log('node scripts/collect-candidates.mjs [--hours 36] [--date YYYY-MM-DD] [--out <path>]'); process.exit(0); }
+    else if (a === '--help' || a === '-h') { console.log('node scripts/collect-candidates.mjs [--hours 36] [--date YYYY-MM-DD] [--out <path>] [--no-state]\n  --no-state  HF trending 본 모델 기록을 갱신하지 않음(시험 실행용)'); process.exit(0); }
     else throw new Error(`Unknown argument: ${a}`);
   }
   if (!Number.isFinite(args.hours) || args.hours <= 0) throw new Error('--hours must be a positive number');
+  if (args.date && (!/^\d{4}-\d{2}-\d{2}$/.test(args.date) || (toIso(`${args.date}T00:00:00Z`) || '').slice(0, 10) !== args.date)) {
+    throw new Error(`--date must be a valid YYYY-MM-DD date: ${args.date}`);
+  }
   return args;
 }
 
@@ -63,6 +67,13 @@ const tag = (block, name) => {
   return m ? decode(m[1].trim()) : '';
 };
 
+// 해석할 수 없는 날짜는 null (RangeError로 출처 전체가 실패하지 않도록)
+function toIso(value) {
+  if (!value) return null;
+  const t = Date.parse(value);
+  return Number.isNaN(t) ? null : new Date(t).toISOString();
+}
+
 function parseFeed(xml) {
   const items = [];
   const isAtom = /<feed[\s>]/i.test(xml) && !/<rss[\s>]/i.test(xml);
@@ -77,7 +88,7 @@ function parseFeed(xml) {
     }
     const date = tag(b, 'pubDate') || tag(b, 'published') || tag(b, 'updated') || tag(b, 'dc:date');
     const summary = stripTags(tag(b, 'description') || tag(b, 'summary') || tag(b, 'content:encoded') || tag(b, 'content')).slice(0, 600);
-    items.push({ title: stripTags(tag(b, 'title')), url: link.trim(), published: date ? new Date(date).toISOString() : null, summary });
+    items.push({ title: stripTags(tag(b, 'title')), url: link.trim(), published: toIso(date), summary });
   }
   return items;
 }
@@ -85,10 +96,11 @@ function parseFeed(xml) {
 const HF_MODEL_EXCLUDE_AUTHORS = new Set(['unsloth', 'bartowski', 'mradermacher', 'lmstudio-community', 'thebloke', 'quantfactory']);
 const HF_MODEL_EXCLUDE_NAME = /(gguf|awq|gptq|mlx|abliterated|quantized)/i;
 const HF_MODEL_MAX_AGE_DAYS = 7;
-// trending에 처음 등장한 모델을 고르기 위한 기록. artifacts/는 gitignore 대상
+// trending에 처음 등장한 모델을 고르기 위한 기록 { model id: 처음 본 날짜(KST, 수집 기준일) }. artifacts/는 gitignore 대상
+// 수집 기준일 D에서는 D보다 이전 날짜에 본 모델만 '본 모델'로 친다. 같은 날 재실행해도 그날 새로 본 모델은 다시 후보가 된다.
 const HF_MODELS_SEEN_PATH = path.join(ROOT, 'artifacts/newsdesk/hf-models-seen.json');
 function loadSeen() { try { return JSON.parse(fs.readFileSync(HF_MODELS_SEEN_PATH, 'utf8')); } catch { return {}; } }
-const hfModelState = { seen: loadSeen(), current: [] };
+const hfModelState = { seen: loadSeen(), current: [], date: '' };
 const HF_DAYS = 3; // 주말에는 빈 결과([])가 정상이라 최근 3일을 본다
 
 // HF Daily Papers는 date를 UTC 기준 오늘까지만 허용한다(미래 날짜는 400).
@@ -121,7 +133,7 @@ async function collectSource(src, sinceMs, dateStr) {
         items.push({
           title: (p.title || e.title || '').trim(),
           url: `https://arxiv.org/abs/${p.id}`,
-          published: e.publishedAt || p.publishedAt || null,
+          published: toIso(e.publishedAt || p.publishedAt),
           summary: (p.ai_summary || p.summary || '').replace(/\s+/g, ' ').slice(0, 600),
           signals: { hf_upvotes: p.upvotes ?? null, hf_org: p.organization?.fullname || p.organization?.name || null, hf_date: d },
         });
@@ -138,11 +150,11 @@ async function collectSource(src, sinceMs, dateStr) {
       .filter((m) => m.id && !HF_MODEL_EXCLUDE_AUTHORS.has(m.id.split('/')[0].toLowerCase()) && !HF_MODEL_EXCLUDE_NAME.test(m.id));
     hfModelState.current = eligible.map((m) => m.id);
     const items = eligible
-      .filter((m) => !hfModelState.seen[m.id] && m.createdAt && Date.parse(m.createdAt) >= maxAgeMs)
+      .filter((m) => !(hfModelState.seen[m.id] && hfModelState.seen[m.id] < dateStr) && m.createdAt && Date.parse(m.createdAt) >= maxAgeMs)
       .map((m) => ({
         title: m.id,
         url: `https://huggingface.co/${m.id}`,
-        published: m.createdAt,
+        published: toIso(m.createdAt),
         summary: [m.pipeline_tag, m.library_name].filter(Boolean).join(', '),
         signals: { hf_trending_score: m.trendingScore ?? null, hf_likes: m.likes ?? null, hf_downloads: m.downloads ?? null },
       }));
@@ -150,6 +162,24 @@ async function collectSource(src, sinceMs, dateStr) {
   }
   const items = parseFeed(await fetchText(src.url));
   return { items: items.filter((it) => it.url && (!it.published || Date.parse(it.published) >= sinceMs)), errors: [] };
+}
+
+// data/candidates.jsonl(판단 로그, gitignore)에서 url_norm별 가장 최근 사람 판단
+function loadDecisions() {
+  const map = new Map();
+  let text = '';
+  try { text = fs.readFileSync(path.join(ROOT, 'data/candidates.jsonl'), 'utf8'); } catch { return map; }
+  for (const line of text.split('\n')) {
+    if (!line.trim()) continue;
+    let row;
+    try { row = JSON.parse(line); } catch { continue; }
+    const key = row.url_norm || normalizeUrlForComparison(row.url || '');
+    if (!key || !row.human_decision) continue;
+    const date = String(row.decided_at || '').slice(0, 10);
+    const prev = map.get(key);
+    if (!prev || date >= prev.date) map.set(key, { date, human_decision: row.human_decision });
+  }
+  return map;
 }
 
 async function main() {
@@ -181,6 +211,7 @@ async function main() {
       const prev = byKey.get(key);
       if (prev) {
         prev.sources.push(src.id);
+        prev.tier = Math.min(prev.tier, src.tier);
         prev.signals = { ...prev.signals, ...(it.signals || {}) };
       } else {
         byKey.set(key, { url_norm: key, url: it.url, title: it.title, published: it.published, summary: it.summary,
@@ -193,6 +224,11 @@ async function main() {
   const dupes = findDuplicatesByUrl(candidates.map((c) => c.url), existing);
   for (const d of dupes) candidates[d.index].already_posted = { id: d.match.id, date: d.match.date };
   for (const c of candidates) if (!c.already_posted) c.already_posted = false;
+  const decided = loadDecisions();
+  for (const c of candidates) {
+    const d = decided.get(c.url_norm);
+    c.already_decided = d ? { date: d.date, human_decision: d.human_decision } : false;
+  }
 
   candidates.sort((a, b) => (a.tier - b.tier) || ((b.signals.hf_upvotes || 0) - (a.signals.hf_upvotes || 0)));
 
@@ -201,14 +237,13 @@ async function main() {
     date_kst: dateStr,
     window_hours: args.hours,
     sources: results.map(({ src, ok, error, partial, items }) => ({ id: src.id, ok, count: items.length, ...(error ? { error } : {}), ...(partial ? { partial } : {}) })),
-    counts: { candidates: candidates.length, already_posted: candidates.filter((c) => c.already_posted).length, digests: digests.length },
+    counts: { candidates: candidates.length, already_posted: candidates.filter((c) => c.already_posted).length, already_decided: candidates.filter((c) => c.already_decided).length, digests: digests.length },
     candidates,
     digests,
   };
   if (!args.noState && hfModelState.current.length) {
-    const today = new Date().toISOString().slice(0, 10);
     const seen = { ...hfModelState.seen };
-    for (const id of hfModelState.current) if (!seen[id]) seen[id] = today;
+    for (const id of hfModelState.current) if (!seen[id] || seen[id] > dateStr) seen[id] = dateStr;
     fs.mkdirSync(path.dirname(HF_MODELS_SEEN_PATH), { recursive: true });
     fs.writeFileSync(HF_MODELS_SEEN_PATH, JSON.stringify(seen, null, 1));
   }
