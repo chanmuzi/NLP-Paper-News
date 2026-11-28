@@ -147,6 +147,7 @@ Orca의 `newsdesk` 봇이 매일 08:30(KST) 무료 출처에서 후보를 모아
 | `scripts/record-decision.mjs` | 후보별 에이전트 판단과 사용자 판단 기록 | 추적 |
 | `scripts/reader-build.mjs` | 리더 빌드와 검사 | 추적 |
 | `scripts/capture-page.mjs` | 뉴스 원문 페이지 전체 캡처 (headless Chrome) | 추적 |
+| `scripts/newsdesk-pending.sh` | "판단 완료 처리" 자동화 precheck: 최근 라운드가 제출됐고 미처리일 때만 실행 | 추적 |
 | `data/candidates.jsonl` | **판단 로그** (게시/넘김/보류, 사유 코드) | **gitignore** |
 | `data/reader/` | 리더 데이터 (항목 JSON, index, 원문 그림·캡처 blob 목록) | **gitignore** |
 | `artifacts/newsdesk/` | 날짜별 수집 결과 | gitignore |
