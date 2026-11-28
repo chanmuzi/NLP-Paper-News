@@ -29,3 +29,10 @@ artifacts/
 # Logs
 *.log
 npm-debug.log*
+
+# newsdesk (Orca 자동화) 로컬 상태: 공개 레포에 올리지 않음
+# - candidates.jsonl: 후보별 게시/넘김 판단과 사유 로그 (넘긴 항목과 사유가 공개되지 않도록)
+# - reader/: 비공개 리더 아티팩트 데이터 (원문 그림, 화면 캡처 포함)
+# 위치와 규칙은 CLAUDE.md "newsdesk" 섹션과 automation/newsdesk/PLAYBOOK.md 참고
+data/candidates.jsonl
+data/reader/
