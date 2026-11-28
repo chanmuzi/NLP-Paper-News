@@ -122,6 +122,7 @@ body[data-view="home"] main.wrap{max-width:1120px}
 
 <script>
 const $=id=>document.getElementById(id);
+const safeUrl=u=>{try{const x=new URL(String(u??""),location.href);return ["http:","https:"].includes(x.protocol)?x.href:"#"}catch{return "#"}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const CAT={paper:"Paper",news:"News",dev:"Dev"};
 let savedView="list";try{savedView=localStorage.getItem("npr-view")||"list"}catch{}
@@ -263,7 +264,7 @@ async function renderItem(id){
       <h1>${esc(it.title)}</h1>
       <p class="deck">${esc(it.deck||"")}</p>
       ${it.byline?`<div class="byline"><b>${esc(it.byline[0])}</b>${esc(it.byline[1]||"")}</div>`:""}
-      <div class="links">${(it.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
+      <div class="links">${(it.links||[]).map(l=>`<a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
     </header>
     ${it.body_html}
     ${quiz}
@@ -369,7 +370,7 @@ async function renderReview(date){
   const dec={}; let round={};
   if(db){ try{ const q=await db.collection("decisions").where("date","==",date).get(); q.forEach(d=>dec[d.data().cid]=d.data()); }catch{}
     try{ const r=await db.doc("rounds/"+date).get(); if(r.exists) round=r.data(); }catch{} }
-  const locked=!db||!!round.processed;
+  const locked=!db||!!round.processed||!!round.processing;
   const C=R.candidates||[];
   const draw=()=>{
     const all=C.every(c=>dec[c.cid]?.decision&&(dec[c.cid].decision!=="skip"||dec[c.cid].reason));
@@ -380,7 +381,7 @@ async function renderReview(date){
           ${c.thumb?`<div class="thumb ${c.thumb_fit==="contain"?"contain":""}"><img src="${esc(c.thumb)}" alt="" loading="lazy"></div>`:""}
           <div>
             <div class="meta"><b>${esc(CAT[c.category]||c.category)}</b><span>${esc(c.org||"")}</span>${c.published?`<span>${esc(c.published)}</span>`:""}${c.signals?.hf_upvotes!=null?`<span>HF ${esc(c.signals.hf_upvotes)}</span>`:""}<span class="rec ${c.recommend==="post"?"post":""}">${c.recommend==="post"?"게시":"넘김"} 추천</span></div>
-            <h2><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a></h2>
+            <h2><a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.title)}</a></h2>
             <dl>${[["무엇",c.what],["핵심",c.key],["왜",c.why],["주의",c.caution]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
             <div class="act">
               <div class="seg" role="group" aria-label="판단">${[["post","게시"],["skip","넘김"],["later","보류"]].map(([v,l])=>`<button type="button" class="p" data-cid="${esc(c.cid)}" data-dec="${v}" aria-pressed="${d.decision===v}" ${locked?"disabled":""}>${l}</button>`).join("")}</div>
@@ -390,7 +391,7 @@ async function renderReview(date){
           </div></article>`}).join("")}</div>
       ${(R.excluded||[]).length?`<details class="excl"><summary>제외한 후보</summary><ul>${R.excluded.map(x=>`<li>${esc(x.title)}: ${esc(x.reason)}</li>`).join("")}</ul></details>`:""}
       <div class="submit"><label><input type="checkbox" id="dry" ${round.dry_run?"checked":""} ${locked?"disabled":""}>드라이런</label>
-        <button type="button" id="submit" ${(!all||locked)?"disabled":""}>${round.processed?"처리됨":round.submitted?"다시 제출":"판단 완료"}</button></div>`;
+        <button type="button" id="submit" ${(!all||locked)?"disabled":""}>${round.processed?"처리됨":round.processing?"처리 중":round.submitted?"다시 제출":"판단 완료"}</button></div>`;
   };
   draw();
   if(!db) return;
