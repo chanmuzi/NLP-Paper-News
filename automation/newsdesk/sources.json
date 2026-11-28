@@ -1,0 +1,149 @@
+{
+  "_comment": "newsdesk 수집 출처. kind=primary는 개별 소식 링크, kind=digest는 여러 소식을 묶은 뉴스레터(본문에서 링크를 따라가 1차 출처 확인). 모두 무료, 로그인 불필요.",
+  "sources": [
+    {
+      "id": "hf-daily-papers",
+      "name": "Hugging Face Daily Papers",
+      "type": "hf-daily",
+      "kind": "primary",
+      "tier": 1,
+      "url": "https://huggingface.co/api/daily_papers"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI News",
+      "type": "rss",
+      "kind": "primary",
+      "tier": 1,
+      "url": "https://openai.com/news/rss.xml"
+    },
+    {
+      "id": "google-ai",
+      "name": "Google AI Blog",
+      "type": "rss",
+      "kind": "primary",
+      "tier": 1,
+      "url": "https://blog.google/technology/ai/rss/"
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind",
+      "type": "rss",
+      "kind": "primary",
+      "tier": 1,
+      "url": "https://deepmind.google/blog/rss.xml"
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic News (unofficial mirror)",
+      "type": "rss",
+      "kind": "primary",
+      "tier": 1,
+      "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml"
+    },
+    {
+      "id": "hf-blog",
+      "name": "Hugging Face Blog",
+      "type": "rss",
+      "kind": "primary",
+      "tier": 1,
+      "url": "https://huggingface.co/blog/feed.xml"
+    },
+    {
+      "id": "ai2",
+      "name": "Ai2",
+      "type": "rss",
+      "kind": "primary",
+      "tier": 1,
+      "url": "https://allenai.org/rss.xml"
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral AI",
+      "type": "rss",
+      "kind": "primary",
+      "tier": 1,
+      "url": "https://mistral.ai/news/rss"
+    },
+    {
+      "id": "nvidia-dev",
+      "name": "NVIDIA Technical Blog",
+      "type": "rss",
+      "kind": "primary",
+      "tier": 2,
+      "url": "https://developer.nvidia.com/blog/feed"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor Changelog",
+      "type": "rss",
+      "kind": "primary",
+      "tier": 2,
+      "url": "https://cursor.com/changelog/rss.xml"
+    },
+    {
+      "id": "ainews",
+      "name": "AINews (Latent Space)",
+      "type": "rss",
+      "kind": "digest",
+      "tier": 1,
+      "url": "https://www.latent.space/feeds/news.xml"
+    },
+    {
+      "id": "simonw",
+      "name": "Simon Willison",
+      "type": "rss",
+      "kind": "digest",
+      "tier": 2,
+      "url": "https://simonwillison.net/atom/everything/"
+    },
+    {
+      "id": "interconnects",
+      "name": "Interconnects",
+      "type": "rss",
+      "kind": "digest",
+      "tier": 2,
+      "url": "https://www.interconnects.ai/feed"
+    },
+    {
+      "id": "importai",
+      "name": "Import AI",
+      "type": "rss",
+      "kind": "digest",
+      "tier": 2,
+      "url": "https://importai.substack.com/feed"
+    },
+    {
+      "id": "tldr-ai",
+      "name": "TLDR AI",
+      "type": "rss",
+      "kind": "digest",
+      "tier": 2,
+      "url": "https://tldr.tech/api/rss/ai"
+    },
+    {
+      "id": "geeknews",
+      "name": "GeekNews",
+      "type": "rss",
+      "kind": "digest",
+      "tier": 2,
+      "url": "https://news.hada.io/rss/news"
+    },
+    {
+      "id": "hf-trending-models",
+      "name": "Hugging Face trending models",
+      "type": "hf-models",
+      "kind": "primary",
+      "tier": 2,
+      "url": "https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=30"
+    },
+    {
+      "id": "hn-ai",
+      "name": "Hacker News AI (150+ points)",
+      "type": "rss",
+      "kind": "digest",
+      "tier": 2,
+      "url": "https://hnrss.org/newest?q=LLM+OR+GPT+OR+Claude+OR+Gemini+OR+Qwen+OR+DeepSeek+OR+Kimi+OR+GLM&points=150"
+    }
+  ]
+}

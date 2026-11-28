@@ -1,0 +1,226 @@
+#!/usr/bin/env node
+// newsdesk 후보 수집: automation/newsdesk/sources.json의 무료 출처를 돌아 최근 소식을 모으고,
+// URL 정규화로 출처 간 중복을 합치고, data/items.json에 이미 있는 항목을 표시한다.
+// 선별(관심사 판단)은 하지 않는다. 판단은 newsdesk 에이전트가 PLAYBOOK.md 기준으로 수행.
+//
+// Usage:
+//   node scripts/collect-candidates.mjs [--hours 36] [--date YYYY-MM-DD] [--out <path>] [--no-state]
+//   --no-state: HF trending의 '본 모델' 기록을 갱신하지 않음(시험 실행용)
+// Output (default): artifacts/newsdesk/candidates-<date>.json
+
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { normalizeUrlForComparison } from './lib/normalize-url.mjs';
+import { findDuplicatesByUrl } from './lib/check-duplicates.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.join(__dirname, '..');
+const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+
+function parseArgs(argv) {
+  const args = { hours: 36, date: '', out: '', noState: false };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--hours') args.hours = Number(argv[++i]);
+    else if (a === '--date') args.date = argv[++i];
+    else if (a === '--out') args.out = argv[++i];
+    else if (a === '--no-state') args.noState = true;
+    else if (a === '--help' || a === '-h') { console.log('node scripts/collect-candidates.mjs [--hours 36] [--date YYYY-MM-DD] [--out <path>]'); process.exit(0); }
+    else throw new Error(`Unknown argument: ${a}`);
+  }
+  if (!Number.isFinite(args.hours) || args.hours <= 0) throw new Error('--hours must be a positive number');
+  return args;
+}
+
+function kstDate(d = new Date()) {
+  return new Date(d.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+async function fetchText(url, timeoutMs = 20000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { headers: { 'user-agent': UA, accept: '*/*' }, signal: ctrl.signal, redirect: 'follow' });
+    if (!res.ok) {
+      const body = (await res.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 200);
+      throw new Error(`HTTP ${res.status}${body ? ` ${body}` : ''}`);
+    }
+    return await res.text();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const decode = (s = '') => s
+  .replace(/^<!\[CDATA\[([\s\S]*?)\]\]>$/, '$1')
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+  .replace(/&amp;/g, '&');
+const stripTags = (s = '') => decode(s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const tag = (block, name) => {
+  const m = block.match(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`, 'i'));
+  return m ? decode(m[1].trim()) : '';
+};
+
+function parseFeed(xml) {
+  const items = [];
+  const isAtom = /<feed[\s>]/i.test(xml) && !/<rss[\s>]/i.test(xml);
+  const blocks = xml.match(isAtom ? /<entry[\s>][\s\S]*?<\/entry>/gi : /<item[\s>][\s\S]*?<\/item>/gi) || [];
+  for (const b of blocks) {
+    let link = '';
+    if (isAtom) {
+      const alt = b.match(/<link[^>]*rel=["']alternate["'][^>]*href=["']([^"']+)["']/i) || b.match(/<link[^>]*href=["']([^"']+)["']/i);
+      link = alt ? decode(alt[1]) : '';
+    } else {
+      link = tag(b, 'link') || (b.match(/<guid[^>]*isPermaLink=["']true["'][^>]*>([^<]+)</i) || [])[1] || '';
+    }
+    const date = tag(b, 'pubDate') || tag(b, 'published') || tag(b, 'updated') || tag(b, 'dc:date');
+    const summary = stripTags(tag(b, 'description') || tag(b, 'summary') || tag(b, 'content:encoded') || tag(b, 'content')).slice(0, 600);
+    items.push({ title: stripTags(tag(b, 'title')), url: link.trim(), published: date ? new Date(date).toISOString() : null, summary });
+  }
+  return items;
+}
+
+const HF_MODEL_EXCLUDE_AUTHORS = new Set(['unsloth', 'bartowski', 'mradermacher', 'lmstudio-community', 'thebloke', 'quantfactory']);
+const HF_MODEL_EXCLUDE_NAME = /(gguf|awq|gptq|mlx|abliterated|quantized)/i;
+const HF_MODEL_MAX_AGE_DAYS = 7;
+// trending에 처음 등장한 모델을 고르기 위한 기록. artifacts/는 gitignore 대상
+const HF_MODELS_SEEN_PATH = path.join(ROOT, 'artifacts/newsdesk/hf-models-seen.json');
+function loadSeen() { try { return JSON.parse(fs.readFileSync(HF_MODELS_SEEN_PATH, 'utf8')); } catch { return {}; } }
+const hfModelState = { seen: loadSeen(), current: [] };
+const HF_DAYS = 3; // 주말에는 빈 결과([])가 정상이라 최근 3일을 본다
+
+// HF Daily Papers는 date를 UTC 기준 오늘까지만 허용한다(미래 날짜는 400).
+// 08:30 KST는 UTC로 전날 23:30이므로, 기준일(KST)과 UTC 오늘 중 이른 날부터 거슬러 HF_DAYS일을 조회한다.
+function hfDates(baseDate) {
+  const utcToday = new Date().toISOString().slice(0, 10);
+  const start = baseDate < utcToday ? baseDate : utcToday;
+  const t = Date.parse(`${start}T00:00:00Z`);
+  return Array.from({ length: HF_DAYS }, (_, i) => new Date(t - i * 86400000).toISOString().slice(0, 10));
+}
+
+// 반환: { items, errors } — errors는 일부 날짜만 실패한 경우의 부분 실패 목록
+async function collectSource(src, sinceMs, dateStr) {
+  if (src.type === 'hf-daily') {
+    const items = [];
+    const errors = [];
+    const seen = new Set();
+    for (const d of hfDates(dateStr)) {
+      let json;
+      try {
+        json = JSON.parse(await fetchText(`${src.url}?date=${d}&limit=100`));
+      } catch (err) {
+        errors.push(`${d}: ${String(err.message || err)}`);
+        continue;
+      }
+      for (const e of Array.isArray(json) ? json : []) {
+        const p = e.paper || {};
+        if (!p.id || seen.has(p.id)) continue;
+        seen.add(p.id);
+        items.push({
+          title: (p.title || e.title || '').trim(),
+          url: `https://arxiv.org/abs/${p.id}`,
+          published: e.publishedAt || p.publishedAt || null,
+          summary: (p.ai_summary || p.summary || '').replace(/\s+/g, ' ').slice(0, 600),
+          signals: { hf_upvotes: p.upvotes ?? null, hf_org: p.organization?.fullname || p.organization?.name || null, hf_date: d },
+        });
+      }
+    }
+    if (errors.length === HF_DAYS) throw new Error(errors.join(' | '));
+    return { items, errors };
+  }
+  if (src.type === 'hf-models') {
+    // HF trending models: trending에 처음 등장했고 생성 7일 이내인 모델만. 양자화와 파생 사본 제외
+    const list = JSON.parse(await fetchText(src.url));
+    const maxAgeMs = Date.now() - HF_MODEL_MAX_AGE_DAYS * 86400000;
+    const eligible = (Array.isArray(list) ? list : [])
+      .filter((m) => m.id && !HF_MODEL_EXCLUDE_AUTHORS.has(m.id.split('/')[0].toLowerCase()) && !HF_MODEL_EXCLUDE_NAME.test(m.id));
+    hfModelState.current = eligible.map((m) => m.id);
+    const items = eligible
+      .filter((m) => !hfModelState.seen[m.id] && m.createdAt && Date.parse(m.createdAt) >= maxAgeMs)
+      .map((m) => ({
+        title: m.id,
+        url: `https://huggingface.co/${m.id}`,
+        published: m.createdAt,
+        summary: [m.pipeline_tag, m.library_name].filter(Boolean).join(', '),
+        signals: { hf_trending_score: m.trendingScore ?? null, hf_likes: m.likes ?? null, hf_downloads: m.downloads ?? null },
+      }));
+    return { items, errors: [] };
+  }
+  const items = parseFeed(await fetchText(src.url));
+  return { items: items.filter((it) => it.url && (!it.published || Date.parse(it.published) >= sinceMs)), errors: [] };
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const dateStr = args.date || kstDate();
+  const sinceMs = Date.now() - args.hours * 3600 * 1000;
+  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'automation/newsdesk/sources.json'), 'utf8'));
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/items.json'), 'utf8'));
+  const existing = Array.isArray(data) ? data : data.items;
+
+  const results = await Promise.all(cfg.sources.map(async (src) => {
+    try {
+      const { items, errors } = await collectSource(src, sinceMs, dateStr);
+      return { src, ok: true, items, ...(errors.length ? { partial: errors } : {}) };
+    } catch (err) {
+      return { src, ok: false, error: String(err.message || err), items: [] };
+    }
+  }));
+
+  const byKey = new Map();
+  const digests = [];
+  for (const { src, items } of results) {
+    for (const it of items) {
+      if (src.kind === 'digest') {
+        digests.push({ source: src.id, source_name: src.name, tier: src.tier, ...it });
+        continue;
+      }
+      const key = normalizeUrlForComparison(it.url) || it.url;
+      const prev = byKey.get(key);
+      if (prev) {
+        prev.sources.push(src.id);
+        prev.signals = { ...prev.signals, ...(it.signals || {}) };
+      } else {
+        byKey.set(key, { url_norm: key, url: it.url, title: it.title, published: it.published, summary: it.summary,
+          sources: [src.id], tier: src.tier, signals: it.signals || {} });
+      }
+    }
+  }
+
+  const candidates = [...byKey.values()];
+  const dupes = findDuplicatesByUrl(candidates.map((c) => c.url), existing);
+  for (const d of dupes) candidates[d.index].already_posted = { id: d.match.id, date: d.match.date };
+  for (const c of candidates) if (!c.already_posted) c.already_posted = false;
+
+  candidates.sort((a, b) => (a.tier - b.tier) || ((b.signals.hf_upvotes || 0) - (a.signals.hf_upvotes || 0)));
+
+  const out = {
+    generated_at: new Date().toISOString(),
+    date_kst: dateStr,
+    window_hours: args.hours,
+    sources: results.map(({ src, ok, error, partial, items }) => ({ id: src.id, ok, count: items.length, ...(error ? { error } : {}), ...(partial ? { partial } : {}) })),
+    counts: { candidates: candidates.length, already_posted: candidates.filter((c) => c.already_posted).length, digests: digests.length },
+    candidates,
+    digests,
+  };
+  if (!args.noState && hfModelState.current.length) {
+    const today = new Date().toISOString().slice(0, 10);
+    const seen = { ...hfModelState.seen };
+    for (const id of hfModelState.current) if (!seen[id]) seen[id] = today;
+    fs.mkdirSync(path.dirname(HF_MODELS_SEEN_PATH), { recursive: true });
+    fs.writeFileSync(HF_MODELS_SEEN_PATH, JSON.stringify(seen, null, 1));
+  }
+  const outPath = args.out || path.join(ROOT, 'artifacts/newsdesk', `candidates-${dateStr}.json`);
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, JSON.stringify(out, null, 2));
+  const failed = out.sources.filter((s) => !s.ok);
+  const failedSources = [
+    ...failed.map((s) => `${s.id}: ${s.error}`),
+    ...out.sources.filter((s) => s.ok && s.partial).flatMap((s) => s.partial.map((p) => `${s.id} (partial) ${p}`)),
+  ];
+  console.log(JSON.stringify({ out: path.relative(ROOT, outPath), ...out.counts, failed_sources: failedSources }, null, 2));
+}
+
+main().catch((err) => { console.error(err); process.exit(1); });
