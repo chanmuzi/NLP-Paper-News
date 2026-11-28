@@ -1,8 +1,38 @@
 {
   "version": 1,
-  "last_updated": "2026-11-27T07:18:05.181Z",
-  "total_items": 1931,
+  "last_updated": "2026-11-28T12:03:19.375Z",
+  "total_items": 1932,
   "items": [
+    {
+      "id": "touchstone-ai-umich-os-omni-benchmarking-generalist-computer-using-agents-on-long-horizon-workflows-",
+      "date": "2026-11-W04",
+      "year": "2026",
+      "month": "11",
+      "week": "4",
+      "type": "paper",
+      "org": "Touchstone AI, UMich",
+      "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+      "url": "https://arxiv.org/abs/2611.34232",
+      "bullets": [
+        {
+          "text": "Windows, Ubuntu, macOS, iOS, Android, Web을 한 환경에서 평가하는 live cross-platform computer-use agent 벤치마크 공개",
+          "level": 1
+        },
+        {
+          "text": "v1은 플랫폼당 48개 task와 데스크톱과 Android 폰을 잇는 cross-platform workflow 12개, 실행 기반 final-state evaluator 제공",
+          "level": 1
+        },
+        {
+          "text": "인간 기준 task당 평균 67.54 step으로 OSWorld(15.0 step) 대비 훨씬 긴 long-horizon 구성",
+          "level": 1
+        },
+        {
+          "text": "최고 성능 Claude Opus 5.5가 평균 성공률 68.5%로 인간 77.3%보다 8.8pt 낮고, Linux에서는 인간을 넘지만 iOS와 macOS에서는 25pt 이상 뒤처짐",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "nvidia-letting-models-manage-their-own-context-where-we-stand",
       "date": "2026-11-W04",
@@ -45220,8 +45250,8 @@
     }
   ],
   "stats": {
-    "total": 1931,
-    "paper": 1106,
+    "total": 1932,
+    "paper": 1107,
     "dev": 765,
     "news": 60
   }
