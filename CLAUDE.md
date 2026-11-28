@@ -133,6 +133,28 @@ push 전에 로컬 브랜치가 리모트 대비 최신 상태인지 확인한�
 - 다크모드: class 기반 (`tailwind.config.mjs`의 커스텀 색상 참조)
 - 한국어 UI
 
+## newsdesk (Orca 매일 큐레이션 자동화)
+
+Orca의 `newsdesk` 봇이 매일 08:30(KST) 무료 출처에서 후보를 모아 게시 여부를 묻고, 판단을 기록하고, 승인된 항목을 `/post` 흐름으로 게시하고, 비공개 리더 아티팩트를 갱신한다. 절차 전체는 `automation/newsdesk/PLAYBOOK.md`.
+
+| 경로 | 용도 | git |
+|---|---|---|
+| `automation/newsdesk/PLAYBOOK.md` | 봇 작업 절차, 판단 요청 형식, 리더 작성 규칙 | 추적 |
+| `automation/newsdesk/interests.md` | 선별 기준 (게시 이력 분석 기반) | 추적 |
+| `automation/newsdesk/sources.json` | 수집 출처 (무료, 로그인 불필요) | 추적 |
+| `automation/newsdesk/reader/` | 리더 페이지 템플릿 | 추적 |
+| `scripts/collect-candidates.mjs` | 후보 수집, 출처 간 중복 병합, `items.json` 중복 표시 | 추적 |
+| `scripts/record-decision.mjs` | 후보별 에이전트 판단과 사용자 판단 기록 | 추적 |
+| `scripts/reader-build.mjs` | 리더 빌드와 검사 | 추적 |
+| `scripts/capture-page.mjs` | 뉴스 원문 페이지 전체 캡처 (headless Chrome) | 추적 |
+| `data/candidates.jsonl` | **판단 로그** (게시/넘김/보류, 사유 코드) | **gitignore** |
+| `data/reader/` | 리더 데이터 (항목 JSON, index, 원문 그림·캡처 blob 목록) | **gitignore** |
+| `artifacts/newsdesk/` | 날짜별 수집 결과 | gitignore |
+
+- **판단 로그는 커밋하지 않는다.** 공개 레포라 넘긴 항목과 사유가 노출되지 않도록 `.gitignore`로 제외. 로컬에서만 쌓이며, 범주별 에이전트/사용자 일치율을 보고 자동 게시 범위를 넓히는 근거로 쓴다
+- 리더 데이터도 원문 그림과 캡처를 포함하므로 커밋하지 않는다. 리더는 비공개 claude.ai 아티팩트
+- **절대 규칙: 불필요한 텍스트 금지.** 리더와 모든 UI에 부제, 슬로건, 사용법 안내, 상태를 다시 읽어 주는 줄, 건수, 장식용 라벨을 넣지 않는다. 지워도 잃는 정보가 없는 줄은 넣지 않는다 (상세: `automation/newsdesk/PLAYBOOK.md`)
+
 ## Workflow / CI 변경 시 동기화
 
 `.github/workflows/*.yml`의 정의(트리거/이름/inputs)를 변경할 때는 다음 파일·위치도 같은 PR에서 함께 갱신한다. 한 군데라도 누락되면 docs와 실제 동작이 어긋난다.
