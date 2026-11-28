@@ -39,3 +39,10 @@ AI, NLP, ML 분야의 최신 논문, 개발자 블로그, 뉴스를 매주 큐�
 - **흐름**: URL 요약(마크다운) → X 메인+리플라이+가중 글자수 → 사용자 응답(`게시` / `드라이런` / `수정: ...`) → 게시 + 푸시 + `deploy.yml` 트리거(사이트 자동 반영).
 - **안전장치**: 280자 가중 검증(`scripts/x-length.mjs`), 게시 전 중복 검사(`scripts/check-duplicates.mjs`), 게시 실패 시 자동 롤백 또는 `main_only` degraded mode.
 - **기존 admin 흐름은 그대로** — 모바일·외부에서는 평소처럼 웹 admin으로 게시 가능.
+
+## Orca newsdesk (매일 후보 수집과 학습 리더)
+
+Orca의 `newsdesk` 봇이 매일 아침 무료 출처(HF Daily Papers, 주요 연구소 RSS, AINews 등)에서 후보를 모아 게시 여부를 묻고, 승인된 항목을 위 `/post` 흐름으로 게시합니다. 절차는 `automation/newsdesk/PLAYBOOK.md`를 참고하세요.
+
+- 후보별 판단 로그는 `data/candidates.jsonl`에 로컬로만 쌓이며 `.gitignore`로 커밋에서 제외됩니다.
+- 학습용 리더(원문 발췌와 해설)는 비공개 아티팩트로 관리하며, 데이터(`data/reader/`)도 커밋하지 않습니다.
