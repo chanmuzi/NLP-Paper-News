@@ -29,7 +29,7 @@ const items = fs.readdirSync(path.join(DATA, 'items')).filter((f) => f.endsWith(
   const text = [it.title, it.deck, it.summary, it.kicker, it.kicker_sub, it.notice, ...(it.byline || []),
     JSON.stringify(it.quiz || [])].join('\n');
   if (/[·–—]/.test(text)) problems.push(`${f}: forbidden symbol (· – —) in metadata or quiz`);
-  const outsideVerbatim = it.body_html.replace(/<div class="alg">[\s\S]*?<\/div>/g, '').replace(/<div class="orig"[\s\S]*?<\/div>\s*<\/div>/g, '');
+  const outsideVerbatim = String(it.body_html || '').replace(/<div class="alg">[\s\S]*?<\/div>/g, '').replace(/<div class="orig"[\s\S]*?<\/div>\s*<\/div>/g, '');
   if (/[·–—]/.test(outsideVerbatim)) problems.push(`${f}: WARN forbidden symbol in body outside original excerpts`);
   const { body_html, quiz, ...meta } = it;
   return meta;
