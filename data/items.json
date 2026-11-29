@@ -1,8 +1,68 @@
 {
   "version": 1,
-  "last_updated": "2026-11-28T12:03:19.375Z",
-  "total_items": 1932,
+  "last_updated": "2026-11-29T07:31:02.589Z",
+  "total_items": 1934,
   "items": [
+    {
+      "id": "ntu-cmu-solve-vision-with-code-coding-agents-are-stronger-visual-reasoners-than-video-models",
+      "date": "2026-11-W05",
+      "year": "2026",
+      "month": "11",
+      "week": "5",
+      "type": "paper",
+      "org": "NTU, CMU",
+      "title": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
+      "url": "https://arxiv.org/abs/2611.34813",
+      "bullets": [
+        {
+          "text": "video 생성 모델이 풀던 시각 추론 문제를 coding agent가 코드를 작성해 풀도록 하고 두 방식을 비교",
+          "level": 1
+        },
+        {
+          "text": "5개 인지 범주, 500문항으로 구성된 VBVR-Pro-Bench에서 symbolic ground truth로 채점",
+          "level": 1
+        },
+        {
+          "text": "Codex 0.923, Claude Code 0.894, Gemini CLI 0.893으로 최고 video 모델(0.670)보다 0.22 이상 높음",
+          "level": 1
+        },
+        {
+          "text": "open-weight 23개 중 최고인 GLM-5도 0.572로 RL 학습 video 모델을 제외한 모든 video 모델을 앞섬",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "krafton-raon-1-mini",
+      "date": "2026-11-W05",
+      "year": "2026",
+      "month": "11",
+      "week": "5",
+      "type": "news",
+      "org": "KRAFTON",
+      "title": "Raon-1-mini",
+      "url": "https://huggingface.co/KRAFTON/Raon-1-mini",
+      "bullets": [
+        {
+          "text": "KRAFTON이 처음부터 학습한 28.8B total, 4.3B active MoE 언어 모델을 Apache-2.0으로 공개",
+          "level": 1
+        },
+        {
+          "text": "linear attention(Raon Delta Attention)과 Gated MLA를 섞은 hybrid 구조, 256K context 지원",
+          "level": 1
+        },
+        {
+          "text": "AIME 2026 96.7, GPQA Diamond 86.0, MultiChallenge 64.9로 비교 대상 MoE 모델 중 상위권 보고",
+          "level": 1
+        },
+        {
+          "text": "한국어 대화와 tool calling 기반 agent 작업을 강조, 6단계 reasoning effort 선택 지원",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "touchstone-ai-umich-os-omni-benchmarking-generalist-computer-using-agents-on-long-horizon-workflows-",
       "date": "2026-11-W04",
@@ -45250,9 +45310,9 @@
     }
   ],
   "stats": {
-    "total": 1932,
-    "paper": 1107,
+    "total": 1934,
+    "paper": 1108,
     "dev": 765,
-    "news": 60
+    "news": 61
   }
 }
