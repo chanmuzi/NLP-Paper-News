@@ -1,8 +1,38 @@
 {
   "version": 1,
-  "last_updated": "2026-11-29T07:31:02.589Z",
-  "total_items": 1934,
+  "last_updated": "2026-11-30T05:41:06.845Z",
+  "total_items": 1935,
   "items": [
+    {
+      "id": "liquid-ai-d13-ultra",
+      "date": "2026-11-W05",
+      "year": "2026",
+      "month": "11",
+      "week": "5",
+      "type": "news",
+      "org": "Liquid AI",
+      "title": "d1.3-ultra",
+      "url": "https://x.com/liquidai/status/2126374995399975380",
+      "bullets": [
+        {
+          "text": "Liquid AI가 decision 모델 라인의 최신 flagship d1.3-ultra를 출시, d1-ultra를 recursive 개선한 모델",
+          "level": 1
+        },
+        {
+          "text": "Artificial Analysis Decision Index v2.1에서 76.4로 Bison 31B와 공동 1위, 100만 task당 비용은 약 60% 낮음",
+          "level": 1
+        },
+        {
+          "text": "정책과 계약을 따르는 판단, 모를 때 거절, 입력에 심긴 지시를 데이터로 취급하는 학습 강화",
+          "level": 1
+        },
+        {
+          "text": "순위 매기기, 이미지와 오디오 속 숫자와 날짜 추출, 오디오 구간 탐지 기능 추가, Liquid console API로 제공",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "ntu-cmu-solve-vision-with-code-coding-agents-are-stronger-visual-reasoners-than-video-models",
       "date": "2026-11-W05",
@@ -45310,9 +45340,9 @@
     }
   ],
   "stats": {
-    "total": 1934,
+    "total": 1935,
     "paper": 1108,
     "dev": 765,
-    "news": 61
+    "news": 62
   }
 }
