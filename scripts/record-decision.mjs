@@ -6,7 +6,7 @@
 //   node scripts/record-decision.mjs --url <url> --title <title> --agent post|skip --human post|skip|later \
 //     [--org <org>] [--source hf-daily-papers] [--kind model_release|paper|tool|api|business|other] \
 //     [--org-class frontier|open_lab|bigtech|academic|startup|media] [--topics a,b] [--score 0.8] \
-//     [--agent-reason "..."] [--reason too_niche|incremental|duplicate_topic|off_domain|low_quality|quota] \
+//     [--agent-reason "..."] [--reason too_niche|incremental|duplicate_topic|off_domain|low_quality|quota|other] \
 //     [--item-id <items.json id>] [--hf-upvotes N] [--note "owner 코멘트"]
 
 import fs from 'fs';
@@ -20,7 +20,7 @@ const ENUMS = {
   agent: ['post', 'skip'], human: ['post', 'skip', 'later'],
   kind: ['model_release', 'paper', 'tool', 'api', 'business', 'other'],
   'org-class': ['frontier', 'open_lab', 'bigtech', 'academic', 'startup', 'media'],
-  reason: ['too_niche', 'incremental', 'duplicate_topic', 'off_domain', 'low_quality', 'quota'],
+  reason: ['too_niche', 'incremental', 'duplicate_topic', 'off_domain', 'low_quality', 'quota', 'other'],
 };
 
 const a = {};
@@ -31,7 +31,6 @@ for (let i = 0; i < argv.length; i++) {
 }
 for (const req of ['url', 'title', 'agent', 'human']) if (!a[req]) throw new Error(`--${req} is required`);
 for (const [k, vals] of Object.entries(ENUMS)) if (a[k] && !vals.includes(a[k])) throw new Error(`--${k} must be one of ${vals.join('|')}`);
-if (a.human === 'skip' && !a.reason) throw new Error('--reason is required when --human skip');
 
 const row = {
   decided_at: new Date().toISOString(),

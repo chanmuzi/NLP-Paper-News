@@ -349,7 +349,7 @@ function initWidgets(){
 }
 
 /* ── review (후보 검토) ── */
-const REASONS=[["too_niche","너무 좁음"],["incremental","점진적 업데이트"],["duplicate_topic","주제 중복"],["off_domain","관심 밖"],["low_quality","품질 낮음"],["quota","분량 초과"]];
+const REASONS=[["too_niche","너무 좁음"],["incremental","점진적 업데이트"],["duplicate_topic","주제 중복"],["off_domain","관심 밖"],["low_quality","품질 낮음"],["quota","분량 초과"],["other","기타"]];
 let dbPromise=null;
 function getDb(){ if(!dbPromise) dbPromise=(window.claude&&claude.use)?claude.use("db").catch(()=>null):Promise.resolve(null); return dbPromise; }
 async function updateTopNav(){
@@ -373,7 +373,7 @@ async function renderReview(date){
   const locked=!db||!!round.processed||!!round.processing;
   const C=R.candidates||[];
   const draw=()=>{
-    const all=C.every(c=>dec[c.cid]?.decision&&(dec[c.cid].decision!=="skip"||dec[c.cid].reason));
+    const any=C.some(c=>dec[c.cid]?.decision);
     $("main").innerHTML=`
       <div class="rv-h"><h1>${esc(dayLabel(date))} 후보</h1></div>
       <div class="cands">${C.map(c=>{const d=dec[c.cid]||{};
@@ -391,7 +391,7 @@ async function renderReview(date){
           </div></article>`}).join("")}</div>
       ${(R.excluded||[]).length?`<details class="excl"><summary>제외한 후보</summary><ul>${R.excluded.map(x=>`<li>${esc(x.title)}: ${esc(x.reason)}</li>`).join("")}</ul></details>`:""}
       <div class="submit"><label><input type="checkbox" id="dry" ${round.dry_run?"checked":""} ${locked?"disabled":""}>드라이런</label>
-        <button type="button" id="submit" ${(!all||locked)?"disabled":""}>${round.processed?"처리됨":round.processing?"처리 중":round.submitted?"다시 제출":"판단 완료"}</button></div>`;
+        <button type="button" id="submit" ${(!any||locked)?"disabled":""}>${round.processed?"처리됨":round.processing?"처리 중":round.submitted?"다시 제출":"판단 완료"}</button></div>`;
   };
   draw();
   if(!db) return;
