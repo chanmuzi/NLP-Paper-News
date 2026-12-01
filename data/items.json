@@ -1,8 +1,60 @@
 {
   "version": 1,
-  "last_updated": "2026-11-30T05:41:06.845Z",
-  "total_items": 1935,
+  "last_updated": "2026-12-01T06:31:14.812Z",
+  "total_items": 1937,
   "items": [
+    {
+      "id": "mistral-introducing-mistral-multimodal-embed",
+      "date": "2026-12-W01",
+      "year": "2026",
+      "month": "12",
+      "week": "1",
+      "type": "news",
+      "org": "Mistral",
+      "title": "Introducing Mistral Multimodal Embed",
+      "url": "https://mistral.ai/news/mistral-multimodal-embed",
+      "bullets": [
+        {
+          "text": "이미지, 비디오, 다국어 텍스트를 하나의 공간에 embedding하는 1.2B open-weight 모델(Clipstral)을 Apache 2.0으로 공개",
+          "level": 1
+        },
+        {
+          "text": "4B 이하 open-weight 멀티모달 모델 중 이미지와 비디오 검색 성능 최고, 다국어 검색 R@1 59.7",
+          "level": 1
+        },
+        {
+          "text": "단일 H100 또는 H200에서 실행, 검색과 분류, 중복 제거를 nearest-neighbour 조회로 처리",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "anthropic-claude-security-github-action",
+      "date": "2026-12-W01",
+      "year": "2026",
+      "month": "12",
+      "week": "1",
+      "type": "dev",
+      "org": "Anthropic",
+      "title": "Claude Security GitHub Action",
+      "url": "https://x.com/ClaudeDevs/status/2127487260300079139",
+      "bullets": [
+        {
+          "text": "Claude Code의 Claude Security plugin을 GitHub Action으로 실행하는 기능 공개",
+          "level": 1
+        },
+        {
+          "text": "pull request의 보안 취약점을 검토하고 바로 커밋할 수 있는 수정안 제안, merge 차단까지 지원",
+          "level": 1
+        },
+        {
+          "text": "scanner 결과 분류, 공격 표면 축소, scan 실시간 확인 기능 함께 제공",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "liquid-ai-d13-ultra",
       "date": "2026-11-W05",
@@ -45340,9 +45392,9 @@
     }
   ],
   "stats": {
-    "total": 1935,
+    "total": 1937,
     "paper": 1108,
-    "dev": 765,
-    "news": 62
+    "dev": 766,
+    "news": 63
   }
 }
