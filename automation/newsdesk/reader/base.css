@@ -107,7 +107,6 @@ h1{font-weight:600;font-size:clamp(23px,3vw,28px);line-height:1.35;letter-spacin
 
 /* original excerpt */
 .orig{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-top:12px;word-break:normal}
-.orig .src{font-size:12.5px;color:var(--sub);margin-bottom:8px}
 .orig p{margin:0 0 10px;font-size:15.5px;line-height:1.65;color:var(--ink)}
 .orig p:last-child{margin-bottom:0}
 .orig mark{background:var(--mark);color:inherit;border-radius:3px;padding:1px 2px;box-shadow:inset 0 -1.5px 0 var(--mark-line)}
