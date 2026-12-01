@@ -140,10 +140,12 @@
     {
       "id": "hn-ai",
       "name": "Hacker News AI (150+ points)",
-      "type": "rss",
+      "type": "hn-algolia",
       "kind": "digest",
       "tier": 2,
-      "url": "https://hnrss.org/newest?q=LLM+OR+GPT+OR+Claude+OR+Gemini+OR+Qwen+OR+DeepSeek+OR+Kimi+OR+GLM&points=150"
+      "url": "https://hn.algolia.com/api/v1/search_by_date",
+      "keywords": ["LLM", "GPT", "Claude", "Gemini", "Qwen", "DeepSeek", "Kimi", "GLM"],
+      "min_points": 150
     }
   ]
 }
