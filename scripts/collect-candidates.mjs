@@ -112,7 +112,7 @@ function hfDates(baseDate) {
   return Array.from({ length: HF_DAYS }, (_, i) => new Date(t - i * 86400000).toISOString().slice(0, 10));
 }
 
-// 반환: { items, errors } — errors는 일부 날짜만 실패한 경우의 부분 실패 목록
+// 반환: { items, errors } — errors는 일부 요청(HF 날짜, HN 키워드)만 실패한 경우의 부분 실패 목록
 async function collectSource(src, sinceMs, dateStr) {
   if (src.type === 'hf-daily') {
     const items = [];
@@ -159,6 +159,37 @@ async function collectSource(src, sinceMs, dateStr) {
         signals: { hf_trending_score: m.trendingScore ?? null, hf_likes: m.likes ?? null, hf_downloads: m.downloads ?? null },
       }));
     return { items, errors: [] };
+  }
+  if (src.type === 'hn-algolia') {
+    // HN 검색 API(Algolia)는 query에 OR를 쓸 수 없어 키워드별로 요청하고 objectID로 중복을 합친다
+    // typoTolerance=false: 기본값은 오타 허용이라 GPT가 GPU에, GLM이 LLM에 매칭된다
+    const keywords = Array.isArray(src.keywords) ? src.keywords : [];
+    if (!keywords.length) throw new Error('hn-algolia source needs a non-empty keywords array');
+    const filters = `points>${src.min_points ?? 150},created_at_i>${Math.floor(sinceMs / 1000)}`;
+    const settled = await Promise.allSettled(keywords.map(async (kw) => {
+      const qs = new URLSearchParams({ tags: 'story', query: kw, numericFilters: filters, hitsPerPage: '100', typoTolerance: 'false' });
+      const json = JSON.parse(await fetchText(`${src.url}?${qs}`));
+      if (!Array.isArray(json.hits)) throw new Error('unexpected response: hits missing');
+      return json.hits;
+    }));
+    const errors = settled.flatMap((r, i) => (r.status === 'rejected' ? [`${keywords[i]}: ${String(r.reason?.message || r.reason)}`] : []));
+    if (errors.length === keywords.length) throw new Error(errors.join(' | '));
+    const byId = new Map();
+    for (const r of settled) {
+      for (const h of r.status === 'fulfilled' ? r.value : []) {
+        if (!h.objectID || byId.has(h.objectID)) continue;
+        const hnUrl = `https://news.ycombinator.com/item?id=${h.objectID}`;
+        byId.set(h.objectID, {
+          title: (h.title || '').trim(),
+          url: h.url || hnUrl,
+          published: toIso(h.created_at),
+          summary: stripTags(h.story_text || '').slice(0, 600),
+          signals: { hn_points: h.points ?? null, hn_comments: h.num_comments ?? null, hn_url: hnUrl },
+        });
+      }
+    }
+    const items = [...byId.values()].sort((a, b) => (b.signals.hn_points || 0) - (a.signals.hn_points || 0));
+    return { items, errors };
   }
   const items = parseFeed(await fetchText(src.url));
   return { items: items.filter((it) => it.url && (!it.published || Date.parse(it.published) >= sinceMs)), errors: [] };
