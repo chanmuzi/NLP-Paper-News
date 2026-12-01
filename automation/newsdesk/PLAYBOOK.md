@@ -115,7 +115,7 @@ newsdesk 봇(Orca)이 매일 수행하는 작업 절차. 레포 경로: `/Users/
 - 이어서 `<nav class="toc">`(좁은 화면용 목차), 그다음 `<section class="sec" id="p-...">` 반복
 - 섹션 제목(`h2`)은 원문 영어 섹션명 그대로: `§2.2 The Session`, `Figure 1, Table 13`, `Agents' Last Exam v1.1`
 - 섹션 안: 원문 블록(`div.orig`) 다음 해설(`div.notes > div.note`)
-  - 원문 블록 라벨: `<div class="src">원문: §2.2 The Session (발췌)</div>`, 화면 캡처는 `원문 화면: 상단`
+  - 원문 블록 위에 라벨을 넣지 않는다. 출처 구분은 섹션 제목(`h2`)의 원문 섹션명으로 한다
   - 핵심 문장: `<mark>…</mark><sup class="n">1</sup>`, 같은 번호의 해설 `<div class="note"><span class="k">1</span>…`
   - 원문 블록 종류: 영어 문단(`p`), 그림(`div.fig > img`), 표(`table`), 알고리즘이나 모델 발화(`div.alg`), 화면 캡처(`div.shot > img`), 수식(arXiv MathML 그대로, `div.eq`)
 - 해설 제목(`h3`)은 사실을 압축한 개조식. 본문은 `ul > li` 개조식, 필요하면 `div.code`, `div.tbl`

@@ -14,6 +14,28 @@ const SRC = path.join(ROOT, 'automation/newsdesk/reader');
 const DATA = path.join(ROOT, 'data/reader');
 const REQUIRED = ['id', 'date', 'published', 'category', 'depth', 'title', 'org', 'kicker', 'deck', 'summary', 'links', 'body_html'];
 
+// class가 cls인 div를 중첩 깊이를 세어 닫는 태그까지 통째로 지운다.
+// 원문 블록 안의 구성(문단만, 그림, 표)에 따라 지워지는 범위가 달라지지 않게 한다.
+function stripDivs(html, cls) {
+  const open = new RegExp(`<div\\b[^>]*\\bclass="(?:[^"]*\\s)?${cls}(?:\\s[^"]*)?"[^>]*>`, 'g');
+  const tag = /<(\/?)div\b[^>]*>/g;
+  let out = '';
+  let pos = 0;
+  for (let m = open.exec(html); m; m = open.exec(html)) {
+    out += html.slice(pos, m.index);
+    tag.lastIndex = open.lastIndex;
+    let depth = 1;
+    let end = html.length;
+    for (let t = tag.exec(html); t; t = tag.exec(html)) {
+      depth += t[1] ? -1 : 1;
+      if (depth === 0) { end = tag.lastIndex; break; }
+    }
+    pos = end;
+    open.lastIndex = end;
+  }
+  return out + html.slice(pos);
+}
+
 const tpl = fs.readFileSync(path.join(SRC, 'page.tpl.html'), 'utf8');
 const css = fs.readFileSync(path.join(SRC, 'base.css'), 'utf8');
 fs.writeFileSync(path.join(DATA, 'index.html'), tpl.replace('{{BASE_CSS}}', css));
@@ -29,7 +51,7 @@ const items = fs.readdirSync(path.join(DATA, 'items')).filter((f) => f.endsWith(
   const text = [it.title, it.deck, it.summary, it.kicker, it.kicker_sub, it.notice, ...(it.byline || []),
     JSON.stringify(it.quiz || [])].join('\n');
   if (/[·–—]/.test(text)) problems.push(`${f}: forbidden symbol (· – —) in metadata or quiz`);
-  const outsideVerbatim = String(it.body_html || '').replace(/<div class="alg">[\s\S]*?<\/div>/g, '').replace(/<div class="orig"[\s\S]*?<\/div>\s*<\/div>/g, '');
+  const outsideVerbatim = stripDivs(stripDivs(String(it.body_html || ''), 'alg'), 'orig');
   if (/[·–—]/.test(outsideVerbatim)) problems.push(`${f}: WARN forbidden symbol in body outside original excerpts`);
   const { body_html, quiz, ...meta } = it;
   return meta;

@@ -269,6 +269,8 @@ async function renderItem(id){
     ${it.body_html}
     ${quiz}
   </article>`;
+  // 원문 블록 라벨(.src)은 표시하지 않는다. 라벨에 id가 있으면 이동 링크가 끊기지 않게 옮긴 뒤 지운다
+  $("main").querySelectorAll(".orig .src").forEach(l=>{const t=l.nextElementSibling||l.parentElement; if(l.id&&!t.id) t.id=l.id; l.remove()});
   renderSideItem(id); buildRail(); initWidgets(); if(it.quiz?.length) initQuiz(it.quiz);
   window.scrollTo(0,0);
 }
