@@ -1,8 +1,38 @@
 {
   "version": 1,
-  "last_updated": "2026-12-01T06:31:14.812Z",
-  "total_items": 1937,
+  "last_updated": "2026-12-02T07:10:36.199Z",
+  "total_items": 1938,
   "items": [
+    {
+      "id": "amazon-introducing-amazon-ergo",
+      "date": "2026-12-W01",
+      "year": "2026",
+      "month": "12",
+      "week": "1",
+      "type": "news",
+      "org": "Amazon",
+      "title": "Introducing Amazon Ergo",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "bullets": [
+        {
+          "text": "Amazon Frontier Model Research가 software engineering과 agent 작업용 open-weights 모델 Ergo 공개",
+          "level": 1
+        },
+        {
+          "text": "1.1T total, 55B active MoE, 1M context, 최대 출력 128K tokens",
+          "level": 1
+        },
+        {
+          "text": "Amazon 자체 평가 기준 미국 open-weights 모델 중 coding 벤치마크 7개 모두 1위, DeepSWE 74.2(Kimi K3.1 Pro 77.9)",
+          "level": 1
+        },
+        {
+          "text": "Hugging Face(Amazon Ergo Open-Weights License)와 Bedrock으로 제공, Bedrock 가격 입력 100만 토큰당 1달러, 출력 3달러",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "mistral-introducing-mistral-multimodal-embed",
       "date": "2026-12-W01",
@@ -45392,9 +45422,9 @@
     }
   ],
   "stats": {
-    "total": 1937,
+    "total": 1938,
     "paper": 1108,
     "dev": 766,
-    "news": 63
+    "news": 64
   }
 }
