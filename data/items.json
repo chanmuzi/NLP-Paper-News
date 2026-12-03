@@ -1,8 +1,64 @@
 {
   "version": 1,
-  "last_updated": "2026-12-02T07:10:36.199Z",
-  "total_items": 1938,
+  "last_updated": "2026-12-03T01:02:02.734Z",
+  "total_items": 1940,
   "items": [
+    {
+      "id": "google-deepmind-cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research",
+      "date": "2026-12-W01",
+      "year": "2026",
+      "month": "12",
+      "week": "1",
+      "type": "news",
+      "org": "Google DeepMind",
+      "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+      "bullets": [
+        {
+          "text": "후보 약물과 유전자 교란에 사람 세포가 어떻게 반응할지 예측하는 open 모델 CellGemma를 Apache 2.0으로 공개",
+          "level": 1
+        },
+        {
+          "text": "Gemma 4 E4B 구조 기반, 세포 상태 5억 6400만 개 이상으로 학습, 유전자마다 전용 token 약 2만 개 사용",
+          "level": 1
+        },
+        {
+          "text": "32개 벤치마크 평가 모두에서 평균 기준선을 넘었고, 협력 연구에서 CAR T 면역치료 저항 종양 세포를 민감하게 만드는 약물을 찾아 실험으로 검증",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "ai2-introducing-molmoweb-2-advancing-open-visual-web-agents-with-reinforcement-learning",
+      "date": "2026-12-W01",
+      "year": "2026",
+      "month": "12",
+      "week": "1",
+      "type": "news",
+      "org": "Ai2",
+      "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+      "url": "https://allenai.org/blog/molmoweb2",
+      "bullets": [
+        {
+          "text": "화면을 보고 브라우저를 조작하는 open visual web agent MolmoWeb 2 공개, 4B부터 27B까지 세 크기의 weight와 학습 데이터 함께 공개",
+          "level": 1
+        },
+        {
+          "text": "27B 모델이 Odysseys 복잡 브라우징 과제를 46.0% 완수해 Claude Opus 4.6 보고치(44.5%)를 앞섬",
+          "level": 1
+        },
+        {
+          "text": "RL로 27B의 Online-Mind2Web 성공률을 SFT 이후 64.8%에서 75.3%로 높이고, 거절해야 할 요청의 거절률도 61.9%에서 95.5%로 개선",
+          "level": 1
+        },
+        {
+          "text": "코드, tech report, 데모까지 공개",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "amazon-introducing-amazon-ergo",
       "date": "2026-12-W01",
@@ -45422,9 +45478,9 @@
     }
   ],
   "stats": {
-    "total": 1938,
+    "total": 1940,
     "paper": 1108,
     "dev": 766,
-    "news": 64
+    "news": 66
   }
 }
