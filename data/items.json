@@ -1,8 +1,134 @@
 {
   "version": 1,
-  "last_updated": "2026-12-03T01:02:02.734Z",
-  "total_items": 1940,
+  "last_updated": "2026-12-04T01:49:45.264Z",
+  "total_items": 1945,
   "items": [
+    {
+      "id": "google-introducing-mid-conversation-instructions-in-the-gemini-api",
+      "date": "2026-12-W01",
+      "year": "2026",
+      "month": "12",
+      "week": "1",
+      "type": "dev",
+      "org": "Google",
+      "title": "Introducing mid-conversation instructions in the Gemini API",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "bullets": [
+        {
+          "text": "대화 도중 system instruction과 function tool을 바꿔도 prompt cache가 유지되는 system_input 단계를 Interactions API에 preview로 도입",
+          "level": 1
+        },
+        {
+          "text": "긴 agent 세션에서 규칙이나 도구가 바뀌어도 전체 대화를 다시 처리할 필요 없음, 별도 요금 없이 일반 입력 token 요금 적용",
+          "level": 1
+        },
+        {
+          "text": "모든 Gemini 4 모델에서 public preview, MCP 서버 도구는 미지원",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "openai-how-we-measure-alignment",
+      "date": "2026-12-W01",
+      "year": "2026",
+      "month": "12",
+      "week": "1",
+      "type": "news",
+      "org": "OpenAI",
+      "title": "How we measure alignment",
+      "url": "https://openai.com/index/how-we-measure-alignment",
+      "bullets": [
+        {
+          "text": "alignment 측정 방식을 정적 eval, 학습과 배포 중 행동 관찰, AI agent를 쓴 adversarial auditing 세 갈래로 정리하고 각 장단점 제시",
+          "level": 1
+        },
+        {
+          "text": "모델 세대가 올라갈수록 평가 상황을 알아채는 evaluation awareness가 늘어 정적 eval만으로는 부족하다고 지적",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "google-introducing-gemini-4-live-and-gemini-4-live-translate",
+      "date": "2026-12-W01",
+      "year": "2026",
+      "month": "12",
+      "week": "1",
+      "type": "news",
+      "org": "Google",
+      "title": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "bullets": [
+        {
+          "text": "실시간 음성 대화 모델 Gemini 4 Live와 실시간 통역 모델 Gemini 4 Live Translate 공개",
+          "level": 1
+        },
+        {
+          "text": "첫 응답 지연을 1초 이상에서 0.39초로 줄이고, 음성 agent 벤치마크 Tau Voice v2는 65.1%에서 79.6%로 향상",
+          "level": 1
+        },
+        {
+          "text": "Google AI Studio와 Gemini Live API에서 개발자 preview 제공, Translate는 70개 이상 언어 지원",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "ai2-molmo-3-bringing-3d-understanding-and-grounding-to-an-open-vision-language-model",
+      "date": "2026-12-W01",
+      "year": "2026",
+      "month": "12",
+      "week": "1",
+      "type": "news",
+      "org": "Ai2",
+      "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "url": "https://allenai.org/blog/molmo3",
+      "bullets": [
+        {
+          "text": "3D 기하, grounding, 공간 추론에 강한 open vision-language model Molmo 3 4B와 8B 공개, 학습 데이터와 코드까지 공개",
+          "level": 1
+        },
+        {
+          "text": "깊이 추정 벤치마크 Depth-Eval에서 83.0으로 Gemini 4 Argon(62.0)을 앞섬",
+          "level": 1
+        },
+        {
+          "text": "2,232만 건의 학습 예시와 새 데이터셋 11개, 새 벤치마크 11개 함께 공개",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "minimax-minimax-m4-the-intelligence-frontier-under-compute-constraints",
+      "date": "2026-12-W01",
+      "year": "2026",
+      "month": "12",
+      "week": "1",
+      "type": "news",
+      "org": "MiniMax",
+      "title": "MiniMax M4: The Intelligence Frontier Under Compute Constraints",
+      "url": "https://www.minimax.io/blog/m4",
+      "bullets": [
+        {
+          "text": "총 2.74T, 토큰당 66B 활성의 네이티브 멀티모달 MoE MiniMax M4 공개, 1M token context와 기술 리포트 함께 공개",
+          "level": 1
+        },
+        {
+          "text": "68개 attention 층 전부에 MSA2를 적용해 token당 KV cache를 4배 절감, Huawei 950DT처럼 제한된 연산 환경을 겨냥한 설계",
+          "level": 1
+        },
+        {
+          "text": "API 가격은 입력 100만 token당 $0.80, 출력 $3.10이며 weight는 수주 안에 공개 예정",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "google-deepmind-cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research",
       "date": "2026-12-W01",
@@ -45478,9 +45604,9 @@
     }
   ],
   "stats": {
-    "total": 1940,
+    "total": 1945,
     "paper": 1108,
-    "dev": 766,
-    "news": 66
+    "dev": 767,
+    "news": 70
   }
 }
