@@ -1,8 +1,86 @@
 {
   "version": 1,
-  "last_updated": "2026-12-04T01:49:45.264Z",
-  "total_items": 1945,
+  "last_updated": "2026-12-05T05:48:07.634Z",
+  "total_items": 1948,
   "items": [
+    {
+      "id": "google-introducing-medgemma-2-our-most-advanced-open-model-for-healthcare",
+      "date": "2026-12-W01",
+      "year": "2026",
+      "month": "12",
+      "week": "1",
+      "type": "news",
+      "org": "Google",
+      "title": "Introducing MedGemma 2: our most advanced open model for healthcare",
+      "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+      "bullets": [
+        {
+          "text": "Gemma 4 기반 의료용 open 모델 MedGemma 2 공개, 26B MoE(약 4B 활성)와 4B 두 크기",
+          "level": 1
+        },
+        {
+          "text": "4B 모델의 MedQA 정확도가 MedGemma 1.5 4B의 69.1에서 82.3으로 향상",
+          "level": 1
+        },
+        {
+          "text": "환자 기록 조회와 진료 지침 인용 같은 agent형 임상 도구를 겨냥, 오프라인 실행 가능",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "ai2-dr-tulu-2-scaling-simulated-environments-for-deep-research-agents",
+      "date": "2026-12-W01",
+      "year": "2026",
+      "month": "12",
+      "week": "1",
+      "type": "paper",
+      "org": "Ai2",
+      "title": "DR Tulu 2: Scaling Simulated Environments for Deep Research Agents",
+      "url": "https://arxiv.org/abs/2612.02821",
+      "bullets": [
+        {
+          "text": "실제 웹 검색 대신 로컬 검색 환경을 시뮬레이션해 deep research agent를 RL만으로 학습, 검색 대기 시간을 rollout당 233배 단축",
+          "level": 1
+        },
+        {
+          "text": "Qwen3.5-4B 기반 DR-Tulu2-4B가 open deep research agent 중 10개 벤치마크 가운데 9개에서 최고 성능",
+          "level": 1
+        },
+        {
+          "text": "약 10배 큰 전용 agent를 앞서고 약 100배 큰 범용 모델과 비슷한 수준, 모델, 학습 환경, 코드 전부 공개",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "qwen-welcome-qwen-4-cutting-edge-intelligence-on-device",
+      "date": "2026-12-W01",
+      "year": "2026",
+      "month": "12",
+      "week": "1",
+      "type": "news",
+      "org": "Qwen",
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "url": "https://huggingface.co/blog/qwen4",
+      "bullets": [
+        {
+          "text": "Qwen 4 첫 open-weight 모델 Qwen4-35B-A3B를 Apache 2.0으로 공개, 텍스트, 이미지, 비디오를 입력받는 네이티브 멀티모달 MoE",
+          "level": 1
+        },
+        {
+          "text": "256개 routed expert 중 일부만 쓰는 구조로 토큰당 약 3B만 활성화, 1M token context를 기본 지원",
+          "level": 1
+        },
+        {
+          "text": "BF16과 FP8 checkpoint 제공, transformers, llama.cpp, vLLM, SGLang, MLX에서 첫날부터 사용 가능",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "google-introducing-mid-conversation-instructions-in-the-gemini-api",
       "date": "2026-12-W01",
@@ -45604,9 +45682,9 @@
     }
   ],
   "stats": {
-    "total": 1945,
-    "paper": 1108,
+    "total": 1948,
+    "paper": 1109,
     "dev": 767,
-    "news": 70
+    "news": 72
   }
 }
