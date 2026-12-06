@@ -99,6 +99,13 @@
 .cand .note-in:focus{outline:none;border-color:var(--line-3);background:var(--bg)}
 .cand .note-in[readonly]{background:transparent;border-color:var(--line);color:var(--sub)}
 .seg button.p[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.deep{display:inline-flex;align-items:center;gap:8px;min-height:40px;font:inherit;font-size:13.5px;color:var(--text);background:transparent;border:1px solid var(--line-2);border-radius:999px;padding:0 14px 0 8px;cursor:pointer}
+.deep i{position:relative;width:34px;height:20px;border-radius:999px;background:var(--line-3);transition:background .15s}
+.deep i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.deep[aria-checked="true"] i{background:var(--ink)}
+.deep[aria-checked="true"] i::after{transform:translateX(14px)}
+.deep:disabled{cursor:default;opacity:.6}
+@media (prefers-reduced-motion:reduce){.deep i,.deep i::after{transition:none}}
 .excl{margin-top:22px;font-size:14px;color:var(--sub)}
 .excl summary{cursor:pointer;color:var(--ink);font-weight:500}
 .excl ul{margin:8px 0 0;padding-left:18px}
@@ -125,6 +132,13 @@
 .req [hidden]{display:none}
 .req-err{font-size:13px;color:#c2410c}
 @media (max-width:640px){.cand{grid-template-columns:minmax(0,1fr)}}
+/* ── scrap item (간단 요약) ── */
+.brief{margin-top:32px}
+.brief .thumb{aspect-ratio:auto;max-width:720px;margin:0 auto}
+.brief .thumb img{height:auto}
+.brief .tldr{margin-top:24px}
+.brief .tldr p{margin:0;color:var(--text)}
+.brief .tldr ul{margin:0}
 body[data-view="home"] .rail{display:none}
 @media (min-width:1200px){body[data-view="home"] .layout{grid-template-columns:220px minmax(0,1fr)}}
 body[data-view="home"] main.wrap{max-width:1120px}
@@ -276,6 +290,10 @@ async function renderItem(id){
   let it; try{it=await loadItem(id)}catch{ $("main").innerHTML='<p class="empty">항목을 찾지 못했습니다. <a href="#home">전체 보기</a></p>'; return }
   document.title=it.title;
   const quiz=(it.quiz||[]).length?`<section class="sec" id="x-quiz"><div class="sec-h"><h2>Check</h2></div><div class="quiz" id="quiz"></div><button class="qreset" id="qreset" type="button">전체 다시 풀기</button></section>`:"";
+  /* scrap 항목은 body_html 없이 썸네일과 요약(points 또는 summary)만 보여 준다. body_html이 있는 이전 scrap 항목은 그대로 렌더 */
+  const brief=it.depth==="scrap"&&!it.body_html;
+  const pts=(Array.isArray(it.points)?it.points:[]).filter(Boolean);
+  const body=brief?`<section class="brief">${it.thumb?thumbHtml(it):""}<div class="tldr">${pts.length?`<ul>${pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:`<p>${esc(it.summary||"")}</p>`}</div></section>`:(it.body_html||"");
   $("main").innerHTML=`<article class="view">
     <header class="head">
       <div class="kicker">${esc(it.kicker||"")}<span>${esc(it.kicker_sub||"")}</span></div>
@@ -284,8 +302,8 @@ async function renderItem(id){
       ${it.byline?`<div class="byline"><b>${esc(it.byline[0])}</b>${esc(it.byline[1]||"")}</div>`:""}
       <div class="links">${(it.links||[]).map(l=>`<a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
     </header>
-    ${it.body_html}
-    ${quiz}
+    ${body}
+    ${brief?"":quiz}
   </article>`;
   // 원문 블록 라벨(.src)은 표시하지 않는다. 라벨에 id가 있으면 이동 링크가 끊기지 않게 옮긴 뒤 지운다
   $("main").querySelectorAll(".orig .src").forEach(l=>{const t=l.nextElementSibling||l.parentElement; if(l.id&&!t.id) t.id=l.id; l.remove()});
@@ -438,6 +456,7 @@ async function renderReview(date){
             <dl>${[["무엇",c.what],["핵심",c.key],["왜",c.why],["주의",c.caution]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
             <div class="act">
               <div class="seg" role="group" aria-label="판단">${[["post","게시"],["skip","넘김"],["later","보류"]].map(([v,l])=>`<button type="button" class="p" data-cid="${esc(c.cid)}" data-dec="${v}" aria-pressed="${d.decision===v}" ${locked?"disabled":""}>${l}</button>`).join("")}</div>
+              ${d.decision==="post"?`<button type="button" class="deep" role="switch" data-cid="${esc(c.cid)}" data-deep aria-checked="${d.deep!==false}" ${locked?"disabled":""}><i aria-hidden="true"></i>상세</button>`:""}
               ${d.decision==="skip"?`<select data-cid="${esc(c.cid)}" data-reason aria-label="넘김 사유" ${locked?"disabled":""}><option value="">사유 선택</option>${REASONS.map(([v,l])=>`<option value="${v}" ${d.reason===v?"selected":""}>${l}</option>`).join("")}</select>`:""}
             </div>
             <textarea class="note-in" data-cid="${esc(c.cid)}" data-note rows="2" placeholder="코멘트" aria-label="코멘트" ${locked?"readonly":""}>${esc(d.note||"")}</textarea>
@@ -477,7 +496,9 @@ async function renderReview(date){
     try{ await db.doc(`decisions/${date}__${cid}`).set(d); }catch(e){ console.warn(e); } };
   $("main").onclick=async e=>{
     const b=e.target.closest("button[data-dec]");
-    if(b){ const cid=b.dataset.cid; dec[cid]={...(dec[cid]||{}),decision:b.dataset.dec}; if(b.dataset.dec!=="skip") delete dec[cid].reason; draw(); save(cid); return; }
+    if(b){ const cid=b.dataset.cid; dec[cid]={...(dec[cid]||{}),decision:b.dataset.dec}; if(b.dataset.dec!=="skip") delete dec[cid].reason; if(b.dataset.dec!=="post") delete dec[cid].deep; draw(); save(cid); return; }
+    const dp=e.target.closest("button[data-deep]");
+    if(dp&&!locked){ const cid=dp.dataset.cid; const {deep,...rest}=dec[cid]||{}; dec[cid]=deep===false?rest:{...rest,deep:false}; draw(); save(cid); return; }
     const rm=e.target.closest("button[data-rmimg]");
     if(rm&&!locked&&assets){ const id=rm.dataset.rmimg; req={...req,images:req.images.filter(i=>i.id!==id)}; drawImgs(); syncSubmit(); await saveReq();
       try{ await assets.delete(id); }catch(err){ console.warn(err); } return; }
