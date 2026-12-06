@@ -25,12 +25,14 @@ newsdesk 봇(Orca)이 매일 수행하는 작업 절차. 레포 경로: `/Users/
    - 봇 세션은 `.envrc`를 자동으로 불러오지 않는다. X 게시는 항상 `direnv exec . node scripts/post-x.mjs ...`로 실행
    - `.envrc`는 절대 읽지 않는다. `direnv exec`로도 인증 오류면 `direnv allow` 확인을 요청
    - 커밋에는 `data/items.json`만 넣는다. 레포의 다른 미커밋 파일은 건드리지 않는다
-6. **리더 갱신**: 게시한 항목을 모두 원문 대역(`depth: deep`) 형식으로 정리하고 게시 (아래 "리더"). owner 코멘트(`note`)가 있으면 그 관점을 해설과 확인 문제에 반영
+6. **리더 갱신**: 게시한 항목을 정리하고 게시 (아래 "리더"). owner 코멘트(`note`)가 있으면 그 관점을 해설과 확인 문제에 반영
+   - 판단 문서의 `deep`이 없거나 true면 원문 대역(`depth: deep`) 항목. owner 요청 칸으로 추가한 항목도 deep
+   - `deep: false`면 상세 페이지를 만들지 않고 간단 요약(`depth: scrap`) 항목만 만든다. 형식은 아래 "scrap 항목"
 7. **마무리**: `rounds/<date>`에 `processed: true` 기록(검토 화면이 잠김)하고 로컬 파일 `data/reader/review/<date>.processed`를 만든다(완료 확인 자동화의 precheck가 바로 건너뛰도록). 채팅에 X 링크, 리더 항목 링크, 실패한 단계를 보고
 
 ## 검토 화면
 
-리더 아티팩트의 `#review-<date>` 화면. 후보 카드마다 owner가 게시 / 넘김 / 보류를 고르고, 필요하면 넘김 사유와 코멘트를 남긴 뒤 "판단 완료"를 누른다. 맨 아래 요청 칸에는 owner가 직접 넣고 싶은 소식(링크 여러 개와 설명을 섞은 자유 텍스트, 이미지 여러 장)을 보낸다. 판단을 하나 이상 하거나 요청 칸에 내용이 있으면 제출할 수 있다. 요청 칸은 입력 중 자동 저장되고, 처리가 시작되면(`processing`, `processed`) 후보 판단과 함께 잠긴다. 게시한 항목은 모두 원문 대역으로 정리한다.
+리더 아티팩트의 `#review-<date>` 화면. 후보 카드마다 owner가 게시 / 넘김 / 보류를 고르고, 게시를 고르면 나오는 "상세" 토글(기본 켜짐)로 원문 대역 여부를 정하고, 필요하면 넘김 사유와 코멘트를 남긴 뒤 "판단 완료"를 누른다. 맨 아래 요청 칸에는 owner가 직접 넣고 싶은 소식(링크 여러 개와 설명을 섞은 자유 텍스트, 이미지 여러 장)을 보낸다. 판단을 하나 이상 하거나 요청 칸에 내용이 있으면 제출할 수 있다. 요청 칸은 입력 중 자동 저장되고, 처리가 시작되면(`processing`, `processed`) 후보 판단, 상세 토글과 함께 잠긴다. 게시한 항목은 상세 토글이 켜져 있으면 원문 대역, 꺼져 있으면 간단 요약으로 정리한다.
 
 ### 후보 파일 `data/reader/review/<date>.json`
 
@@ -60,7 +62,8 @@ newsdesk 봇(Orca)이 매일 수행하는 작업 절차. 레포 경로: `/Users/
 ### 판단 읽기 (ArtifactData 도구, `url`=리더 링크)
 
 - `rounds/<date>` 문서(`action: get`, collection `rounds`, doc_id `<date>`): `submitted`, `dry_run`
-- 판단(`action: query`, collection `decisions`, where `date == <date>`): 후보마다 `{cid, decision: post|skip|later, reason, note}`. `note`는 owner 코멘트(없을 수 있음). `record-decision`에 `--note`로 함께 기록
+- 판단(`action: query`, collection `decisions`, where `date == <date>`): 후보마다 `{cid, decision: post|skip|later, reason, note, deep}`. `note`는 owner 코멘트(없을 수 있음). `record-decision`에 `--note`로 함께 기록
+- `deep`: decision이 `post`일 때만 의미가 있다. `false`면 리더에 간단 요약(`depth: scrap`) 항목만 만든다. 필드가 없거나 true면 원문 대역(`depth: deep`). X 게시와 `items.json` 흐름은 같다
 - owner 요청 `requests/<date>` 문서(`action: get`, collection `requests`, doc_id `<date>`): `{date, text, images: [{id, url}], updated_at}`. 없거나 `text`가 비고 `images`가 비었으면 요청 없음. 이미지는 아티팩트 asset(`/_blob/<id>`). 처리는 "하루 흐름" 4단계
 - `reason`은 넘김 사유 코드(`too_niche|incremental|duplicate_topic|off_domain|low_quality|quota|other`). 선택 사항이라 넘김이어도 비어 있을 수 있음. 비어 있으면 `--reason` 생략
 - 판단 문서가 없거나 `decision`이 없는 후보는 넘김(사유 없음)으로 취급: `--human skip`, `--reason` 생략
@@ -80,7 +83,7 @@ newsdesk 봇(Orca)이 매일 수행하는 작업 절차. 레포 경로: `/Users/
 
 - 템플릿(레포 추적): `automation/newsdesk/reader/page.tpl.html`, `base.css`
 - 데이터(gitignore, 원문 그림과 캡처 포함): `data/reader/items/<id>.json`, `data/reader/index.json`, `data/reader/assets.json`
-- 빌드: `node scripts/reader-build.mjs` (필수 필드와 금지 기호 검사, 실패 시 exit 1)
+- 빌드: `node scripts/reader-build.mjs` (필수 필드와 금지 기호 검사, 실패 시 exit 1). `body_html`은 deep만 필수, scrap은 `points` 형식(1~3줄)과 본문 없는 scrap의 `quiz` 금지를 검사
 
 ### 항목 JSON
 
@@ -99,7 +102,29 @@ newsdesk 봇(Orca)이 매일 수행하는 작업 절차. 레포 경로: `/Users/
 
 - `date`는 리더에 올린 날(KST), `published`는 원문 발행일
 - `thumb`: 카드 보기 썸네일 blob URL. 논문은 방법이나 결과를 대표하는 원본 그림(`thumb_fit`: `contain`, 흰 배경 도식이 잘리지 않게), 뉴스는 원문 히어로 캡처(`thumb_fit`: `cover`). 없으면 생략
-- `depth`: 게시한 항목은 논문, 뉴스, dev 모두 `deep`(원문 대역). `scrap`은 기존 항목 호환용으로만 남김
+- `depth`: 게시한 항목은 논문, 뉴스, dev 모두 기본 `deep`(원문 대역). 판단 문서에 `deep: false`가 있으면 `scrap`(간단 요약). `body_html`이 있는 이전 `scrap` 항목은 그대로 렌더한다
+
+### scrap 항목 (간단 요약)
+
+상세 토글을 끈 항목. 원문 블록, 목차, 퀴즈 없이 헤더(kicker, 제목, `deck`, 원문 링크), 썸네일, 요약만 보인다.
+
+- 필수: `id`, `date`, `published`, `category`, `depth: "scrap"`, `title`, `org`, `kicker`, `deck`, `summary`, `links`(1개 이상)
+- 선택: `kicker_sub`, `points`(개조식 요약 1~3줄, 권장 3줄. 순서는 무엇을 했나, 핵심 결과, 의미나 한계), `thumb`, `thumb_fit`, `tags`
+- 넣지 않음: `body_html`, `quiz`, `byline`. 항목 화면은 `points`가 있으면 목록으로, 없으면 `summary`를 보여 준다
+- 사실 확인, 문체 규칙, 요약 영역 가독성 규칙, 금지 기호는 deep과 같다
+
+```json
+{
+  "id": "2026-12-06-short-slug", "date": "2026-12-06", "published": "2026-12-05",
+  "category": "news", "depth": "scrap",
+  "title": "원문 제목 그대로", "org": "기관",
+  "kicker": "Dec 5, 2026", "kicker_sub": "기관, Model release",
+  "deck": "핵심 주장 한 줄(개조식)", "summary": "카드에 보일 2줄 요약",
+  "points": ["무엇을 했나", "핵심 결과", "의미나 한계"],
+  "links": [{"label": "Read the announcement", "url": "https://..."}],
+  "tags": ["model release"], "thumb": "/_blob/...", "thumb_fit": "cover"
+}
+```
 
 ### body_html 구성 (기존 두 항목이 기준 예시)
 
