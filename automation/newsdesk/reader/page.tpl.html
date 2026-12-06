@@ -106,6 +106,24 @@
 .submit label{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--text);cursor:pointer}
 .submit button{font:inherit;font-size:14px;font-weight:500;color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:9px 20px;cursor:pointer}
 .submit button:disabled{background:var(--pill);color:var(--faint);cursor:default}
+.req{margin-top:22px;border:1px solid var(--line-2);border-radius:12px;padding:12px}
+.req.drag{border-color:var(--blue);background:var(--blue-soft)}
+.req textarea{display:block;width:100%;font:inherit;font-size:15px;line-height:1.5;color:var(--ink);background:var(--panel-2);border:1px solid var(--line-2);border-radius:8px;padding:10px;resize:vertical;min-height:96px}
+.req textarea:focus{outline:none;border-color:var(--line-3);background:var(--bg)}
+.req textarea[readonly]{background:transparent;border-color:var(--line);color:var(--sub)}
+.req-imgs{display:flex;flex-wrap:wrap;gap:8px}
+.req-imgs:not(:empty){margin-top:10px}
+.req-img{position:relative;width:84px;height:84px;border-radius:8px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.req-img img{width:100%;height:100%;display:block;object-fit:cover}
+.req-img.up{animation:reqpulse 1.2s ease-in-out infinite}
+@keyframes reqpulse{50%{opacity:.45}}
+.req-img button{position:absolute;top:4px;right:4px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.req-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.req-bar:has(> :not([hidden])){margin-top:10px}
+.req-add{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink);border:1px solid var(--line-2);border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--bg)}
+.req-add:hover{background:var(--pill)}
+.req [hidden]{display:none}
+.req-err{font-size:13px;color:#c2410c}
 @media (max-width:640px){.cand{grid-template-columns:minmax(0,1fr)}}
 body[data-view="home"] .rail{display:none}
 @media (min-width:1200px){body[data-view="home"] .layout{grid-template-columns:220px minmax(0,1fr)}}
@@ -354,6 +372,21 @@ function initWidgets(){
 const REASONS=[["too_niche","너무 좁음"],["incremental","점진적 업데이트"],["duplicate_topic","주제 중복"],["off_domain","관심 밖"],["low_quality","품질 낮음"],["quota","분량 초과"],["other","기타"]];
 let dbPromise=null;
 function getDb(){ if(!dbPromise) dbPromise=(window.claude&&claude.use)?claude.use("db").catch(()=>null):Promise.resolve(null); return dbPromise; }
+let assetsPromise=null;
+/* 앱을 닫거나 화면을 떠날 때 저장 대기 중인 요청을 바로 쓴다 (검토 화면이 열릴 때마다 함수만 바꿔 끼움) */
+let reqFlush=null;
+addEventListener("pagehide",()=>reqFlush?.());
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") reqFlush?.(); });
+function getAssets(){ if(!assetsPromise) assetsPromise=(window.claude&&claude.use)?claude.use("assets").catch(()=>null):Promise.resolve(null); return assetsPromise; }
+const ASSET_ID=/^[0-9a-f]{32}$/;
+const IMG_OK=["image/png","image/jpeg","image/gif","image/webp"];
+/* 업로드가 받지 않는 형식(HEIC 등)은 브라우저가 열 수 있으면 JPEG로 바꿔 올린다 */
+async function toUploadable(f){
+  if(IMG_OK.includes(f.type)) return f;
+  const bm=await createImageBitmap(f); const c=document.createElement("canvas"); c.width=bm.width; c.height=bm.height;
+  c.getContext("2d").drawImage(bm,0,0); bm.close?.();
+  return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error("encode")),"image/jpeg",0.88));
+}
 async function updateTopNav(){
   const nav=$("topnav"); nav.innerHTML="";
   const d=state.reviews?.[0]; if(!d) return;
@@ -372,10 +405,28 @@ async function renderReview(date){
   const dec={}; let round={};
   if(db){ try{ const q=await db.collection("decisions").where("date","==",date).get(); q.forEach(d=>dec[d.data().cid]=d.data()); }catch{}
     try{ const r=await db.doc("rounds/"+date).get(); if(r.exists) round=r.data(); }catch{} }
+  let req={text:"",images:[]};
+  if(db){ try{ const r=await db.doc("requests/"+date).get(); if(r.exists){ const x=r.data()||{};
+    req={text:typeof x.text==="string"?x.text:"",images:(Array.isArray(x.images)?x.images:[]).filter(i=>i&&ASSET_ID.test(String(i.id))).map(i=>({id:String(i.id),url:"/_blob/"+i.id}))}; } }catch{} }
+  const assets=db?await getAssets():null;
+  let uploading=0;
   const locked=!db||!!round.processed||!!round.processing;
   const C=R.candidates||[];
+  const hasReq=()=>!!(req.text.trim()||req.images.length);
+  const canSubmit=()=>!locked&&!uploading&&(C.some(c=>dec[c.cid]?.decision)||hasReq());
+  const showReq=()=>!(round.processed||round.processing)||hasReq();
+  const ICON_X='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  const ICON_IMG='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="6.5" r="1.2" fill="currentColor"/><path d="M2.5 11.5l3.5-3 2.5 2 2-1.5 3 2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  /* 썸네일은 db 값을 HTML로 넣지 않고 DOM으로 만든다 (id는 32자리 hex만 통과) */
+  const drawImgs=()=>{ const box=$("req-imgs"); if(!box) return; box.replaceChildren();
+    req.images.forEach(im=>{ const d=document.createElement("div"); d.className="req-img";
+      const img=document.createElement("img"); img.src="/_blob/"+im.id; img.alt=""; img.loading="lazy"; d.append(img);
+      if(!locked&&assets){ const b=document.createElement("button"); b.type="button"; b.dataset.rmimg=im.id; b.setAttribute("aria-label","이미지 삭제"); b.innerHTML=ICON_X; d.append(b); }
+      box.append(d); });
+    for(let i=0;i<uploading;i++){ const d=document.createElement("div"); d.className="req-img up"; box.append(d); }
+  };
+  const syncSubmit=()=>{ const b=$("submit"); if(b) b.disabled=!canSubmit(); };
   const draw=()=>{
-    const any=C.some(c=>dec[c.cid]?.decision);
     $("main").innerHTML=`
       <div class="rv-h"><h1>${esc(dayLabel(date))} 후보</h1></div>
       <div class="cands">${C.map(c=>{const d=dec[c.cid]||{};
@@ -392,25 +443,62 @@ async function renderReview(date){
             <textarea class="note-in" data-cid="${esc(c.cid)}" data-note rows="2" placeholder="코멘트" aria-label="코멘트" ${locked?"readonly":""}>${esc(d.note||"")}</textarea>
           </div></article>`}).join("")}</div>
       ${(R.excluded||[]).length?`<details class="excl"><summary>제외한 후보</summary><ul>${R.excluded.map(x=>`<li>${esc(x.title)}: ${esc(x.reason)}</li>`).join("")}</ul></details>`:""}
+      ${showReq()?`<section class="req" id="req">
+        <textarea id="req-text" rows="4" placeholder="직접 넣을 소식, 링크" aria-label="요청" ${locked?"readonly":""}></textarea>
+        <div class="req-imgs" id="req-imgs"></div>
+        <div class="req-bar"><label class="req-add" id="req-add" ${(!locked&&assets)?"":"hidden"}>${ICON_IMG}이미지<input type="file" id="req-file" accept="image/*" multiple hidden></label><span class="req-err" id="req-err" role="status" hidden></span></div>
+      </section>`:""}
       <div class="submit"><label><input type="checkbox" id="dry" ${round.dry_run?"checked":""} ${locked?"disabled":""}>드라이런</label>
-        <button type="button" id="submit" ${(!any||locked)?"disabled":""}>${round.processed?"처리됨":round.processing?"처리 중":round.submitted?"다시 제출":"판단 완료"}</button></div>`;
+        <button type="button" id="submit" ${canSubmit()?"":"disabled"}>${round.processed?"처리됨":round.processing?"처리 중":round.submitted?"다시 제출":"판단 완료"}</button></div>`;
+    const ta=$("req-text"); if(ta) ta.value=req.text;
+    drawImgs();
   };
   draw();
   if(!db) return;
+  /* 요청 저장: 순서가 뒤바뀌지 않게 이어서 쓴다 */
+  let reqChain=Promise.resolve(), reqTimer=null;
+  const saveReq=()=>{ clearTimeout(reqTimer); reqTimer=null;
+    const d={date,text:req.text,images:req.images.map(({id,url})=>({id,url})),updated_at:new Date().toISOString()};
+    return (reqChain=reqChain.then(()=>db.doc("requests/"+date).set(d)).catch(e=>console.warn(e))); };
+  reqFlush=()=>{ if(reqTimer) saveReq(); };
+  const showErr=m=>{ const e=$("req-err"); if(!e) return; e.textContent=m||""; e.hidden=!m; };
+  const addImages=async files=>{
+    const fs=[...files].filter(f=>f&&f.type.startsWith("image/")); if(!fs.length||locked||!assets) return;
+    showErr(""); uploading+=fs.length; drawImgs(); syncSubmit();
+    const fails=[];
+    for(const f of fs){
+      try{ const b=await toUploadable(f); const r=await assets.upload(b); if(ASSET_ID.test(r.id)){ req={...req,images:[...req.images,{id:r.id,url:r.url}]}; saveReq(); } }
+      catch(e){ fails.push(e?.code||"error"); console.warn(e); }
+      finally{ uploading--; drawImgs(); syncSubmit(); }
+    }
+    if(fails.length) showErr(`이미지 ${fails.length}장을 올리지 못했습니다 (${[...new Set(fails)].join(", ")})`);
+  };
   const save=async cid=>{ const d={date,cid,...dec[cid],updated_at:new Date().toISOString()}; dec[cid]=d;
     try{ await db.doc(`decisions/${date}__${cid}`).set(d); }catch(e){ console.warn(e); } };
   $("main").onclick=async e=>{
     const b=e.target.closest("button[data-dec]");
     if(b){ const cid=b.dataset.cid; dec[cid]={...(dec[cid]||{}),decision:b.dataset.dec}; if(b.dataset.dec!=="skip") delete dec[cid].reason; draw(); save(cid); return; }
-    if(e.target.id==="submit"){ round={...round,date,submitted:true,dry_run:$("dry").checked,submitted_at:new Date().toISOString()};
+    const rm=e.target.closest("button[data-rmimg]");
+    if(rm&&!locked&&assets){ const id=rm.dataset.rmimg; req={...req,images:req.images.filter(i=>i.id!==id)}; drawImgs(); syncSubmit(); await saveReq();
+      try{ await assets.delete(id); }catch(err){ console.warn(err); } return; }
+    if(e.target.id==="submit"){ if(!canSubmit()) return; await saveReq(); round={...round,date,submitted:true,dry_run:$("dry").checked,submitted_at:new Date().toISOString()};
       try{ await db.doc("rounds/"+date).set(round); }catch(err){ console.warn(err); } draw(); updateTopNav(); }
   };
   const noteTimers={};
-  $("main").oninput=e=>{ const t=e.target.closest("textarea[data-note]"); if(!t) return; const cid=t.dataset.cid;
+  $("main").oninput=e=>{
+    if(e.target.id==="req-text"&&!locked){ req={...req,text:e.target.value}; syncSubmit(); clearTimeout(reqTimer); reqTimer=setTimeout(saveReq,600); return; }
+    const t=e.target.closest("textarea[data-note]"); if(!t) return; const cid=t.dataset.cid;
     dec[cid]={...(dec[cid]||{}),note:t.value}; clearTimeout(noteTimers[cid]); noteTimers[cid]=setTimeout(()=>save(cid),600); };
   $("main").onchange=e=>{
+    if(e.target.id==="req-file"){ const fl=[...e.target.files]; e.target.value=""; addImages(fl); return; }
     const sel=e.target.closest("select[data-reason]"); if(sel){ dec[sel.dataset.cid].reason=sel.value; draw(); save(sel.dataset.cid); return; }
   };
+  /* 붙여넣기(텍스트는 그대로 들어가고 이미지 파일만 따로 올림)와 끌어다 놓기 */
+  $("main").onpaste=e=>{ if(!e.target.closest("#req")) return; const fl=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith("image/")); if(fl.length) addImages(fl); };
+  const reqBox=()=>!locked&&assets?$("req"):null;
+  $("main").ondragover=e=>{ const r=reqBox(); if(!r||!r.contains(e.target)||![...(e.dataTransfer?.types||[])].includes("Files")) return; e.preventDefault(); r.classList.add("drag"); };
+  $("main").ondragleave=e=>{ const r=reqBox(); if(r&&!r.contains(e.relatedTarget)) r.classList.remove("drag"); };
+  $("main").ondrop=e=>{ const r=reqBox(); if(!r||!r.contains(e.target)) return; e.preventDefault(); r.classList.remove("drag"); addImages(e.dataTransfer?.files||[]); };
 }
 
 /* ── events + routing ── */
@@ -428,7 +516,8 @@ document.addEventListener("click",e=>{
 });
 function route(){
   const h=location.hash.slice(1);
-  $("main").onclick=null; $("main").onchange=null; $("main").oninput=null;
+  reqFlush?.(); reqFlush=null;
+  $("main").onclick=null; $("main").onchange=null; $("main").oninput=null; $("main").onpaste=null; $("main").ondragover=null; $("main").ondragleave=null; $("main").ondrop=null;
   if(h.startsWith("item-")) renderItem(h.slice(5));
   else if(h.startsWith("review-")) renderReview(h.slice(7));
   else renderHome();
