@@ -12,7 +12,21 @@ import { fileURLToPath } from 'url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'automation/newsdesk/reader');
 const DATA = path.join(ROOT, 'data/reader');
-const REQUIRED = ['id', 'date', 'published', 'category', 'depth', 'title', 'org', 'kicker', 'deck', 'summary', 'links', 'body_html'];
+const REQUIRED = ['id', 'date', 'published', 'category', 'depth', 'title', 'org', 'kicker', 'deck', 'summary', 'links'];
+// depth별 추가 검사. deep은 원문 대역 본문, scrap은 본문 없이 썸네일과 요약(points 최대 3줄 또는 summary)만.
+// body_html이 있는 scrap은 이전 항목 호환용이라 그대로 둔다.
+function checkDepth(f, it) {
+  const out = [];
+  if (it.depth === 'deep' && !it.body_html) out.push(`${f}: missing body_html`);
+  if (it.depth !== 'scrap') return out;
+  if (!it.links?.length) out.push(`${f}: scrap needs at least one link`);
+  if (it.points !== undefined) {
+    const ok = Array.isArray(it.points) && it.points.length >= 1 && it.points.length <= 3 && it.points.every((p) => typeof p === 'string' && p.trim());
+    if (!ok) out.push(`${f}: points must be 1~3 non-empty strings`);
+  }
+  if (!it.body_html && (it.quiz || []).length) out.push(`${f}: scrap without body_html must not have quiz`);
+  return out;
+}
 
 // class가 cls인 div를 중첩 깊이를 세어 닫는 태그까지 통째로 지운다.
 // 원문 블록 안의 구성(문단만, 그림, 표)에 따라 지워지는 범위가 달라지지 않게 한다.
@@ -47,8 +61,9 @@ const items = fs.readdirSync(path.join(DATA, 'items')).filter((f) => f.endsWith(
   if (`${it.id}.json` !== f) problems.push(`${f}: id must match file name`);
   if (!['paper', 'news', 'dev'].includes(it.category)) problems.push(`${f}: bad category ${it.category}`);
   if (!['deep', 'scrap'].includes(it.depth)) problems.push(`${f}: bad depth ${it.depth}`);
+  problems.push(...checkDepth(f, it));
   // 금지 기호(가운뎃점, en dash, em dash). 원문 그대로 인용한 .alg 코드 블록과 원문 표 셀은 예외라 경고만.
-  const text = [it.title, it.deck, it.summary, it.kicker, it.kicker_sub, it.notice, ...(it.byline || []),
+  const text = [it.title, it.deck, it.summary, it.kicker, it.kicker_sub, it.notice, ...(it.byline || []), ...(Array.isArray(it.points) ? it.points : []),
     JSON.stringify(it.quiz || [])].join('\n');
   if (/[·–—]/.test(text)) problems.push(`${f}: forbidden symbol (· – —) in metadata or quiz`);
   const outsideVerbatim = stripDivs(stripDivs(String(it.body_html || ''), 'alg'), 'orig');
