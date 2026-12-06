@@ -1,8 +1,60 @@
 {
   "version": 1,
-  "last_updated": "2026-12-05T05:48:07.634Z",
-  "total_items": 1948,
+  "last_updated": "2026-12-06T07:15:13.018Z",
+  "total_items": 1950,
   "items": [
+    {
+      "id": "juice-introducing-juice-1-the-first-design-taste-model",
+      "date": "2026-12-W01",
+      "year": "2026",
+      "month": "12",
+      "week": "1",
+      "type": "news",
+      "org": "Juice",
+      "title": "Introducing Juice-1, the first design taste model",
+      "url": "https://x.com/skirano/status/2128907172826288167",
+      "bullets": [
+        {
+          "text": "디자이너처럼 판단하도록 학습한 27B 디자인 전용 모델 Juice-1 공개, brief를 주면 완성된 웹 페이지를 생성",
+          "level": 1
+        },
+        {
+          "text": "자체 Slop Off 벤치마크에서 Juice 페이지의 92%가 slop 없이 나와 다음 모델(67%)을 앞섬",
+          "level": 1
+        },
+        {
+          "text": "research preview 앱, API, MCP plugin으로 제공해 ChatGPT나 Claude 같은 coding agent에서 호출 가능",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "black-forest-labs-flung-8b-towards-training-your-language-flow-model-from-scratch",
+      "date": "2026-12-W01",
+      "year": "2026",
+      "month": "12",
+      "week": "1",
+      "type": "news",
+      "org": "Black Forest Labs",
+      "title": "FLUNG 8B: Towards Training Your Language Flow Model from Scratch",
+      "url": "https://huggingface.co/black-forest-labs/flung-8b",
+      "bullets": [
+        {
+          "text": "FLUX 개발사 Black Forest Labs의 첫 언어 모델 FLUNG 8B 공개, token을 하나씩 만들지 않고 128개를 한 번에 초안으로 쓴 뒤 병렬로 다듬는 flow matching 방식",
+          "level": 1
+        },
+        {
+          "text": "약 1T token의 공개 데이터로 처음부터 학습한 7.9B 모델, forward 한 번에 평균 4.8 token 생성",
+          "level": 1
+        },
+        {
+          "text": "GSM8K 87.9, HumanEval 70.7 수준이며 CC BY-NC 4.0 비상업 연구용으로 weight와 논문 공개",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "google-introducing-medgemma-2-our-most-advanced-open-model-for-healthcare",
       "date": "2026-12-W01",
@@ -45682,9 +45734,9 @@
     }
   ],
   "stats": {
-    "total": 1948,
+    "total": 1950,
     "paper": 1109,
     "dev": 767,
-    "news": 72
+    "news": 74
   }
 }
