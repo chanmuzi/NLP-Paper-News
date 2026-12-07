@@ -114,6 +114,7 @@
 .submit button{font:inherit;font-size:14px;font-weight:500;color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:9px 20px;cursor:pointer}
 .submit button:disabled{background:var(--pill);color:var(--faint);cursor:default}
 .req{margin-top:22px;border:1px solid var(--line-2);border-radius:12px;padding:12px}
+.req:focus{outline:none}
 .req.drag{border-color:var(--blue);background:var(--blue-soft)}
 .req textarea{display:block;width:100%;font:inherit;font-size:15px;line-height:1.5;color:var(--ink);background:var(--panel-2);border:1px solid var(--line-2);border-radius:8px;padding:10px;resize:vertical;min-height:96px}
 .req textarea:focus{outline:none;border-color:var(--line-3);background:var(--bg)}
@@ -462,7 +463,7 @@ async function renderReview(date){
             <textarea class="note-in" data-cid="${esc(c.cid)}" data-note rows="2" placeholder="코멘트" aria-label="코멘트" ${locked?"readonly":""}>${esc(d.note||"")}</textarea>
           </div></article>`}).join("")}</div>
       ${(R.excluded||[]).length?`<details class="excl"><summary>제외한 후보</summary><ul>${R.excluded.map(x=>`<li>${esc(x.title)}: ${esc(x.reason)}</li>`).join("")}</ul></details>`:""}
-      ${showReq()?`<section class="req" id="req">
+      ${showReq()?`<section class="req" id="req" tabindex="-1">
         <textarea id="req-text" rows="4" placeholder="직접 넣을 소식, 링크" aria-label="요청" ${locked?"readonly":""}></textarea>
         <div class="req-imgs" id="req-imgs"></div>
         <div class="req-bar"><label class="req-add" id="req-add" ${(!locked&&assets)?"":"hidden"}>${ICON_IMG}이미지<input type="file" id="req-file" accept="image/*" multiple hidden></label><span class="req-err" id="req-err" role="status" hidden></span></div>
@@ -515,7 +516,11 @@ async function renderReview(date){
     const sel=e.target.closest("select[data-reason]"); if(sel){ dec[sel.dataset.cid].reason=sel.value; draw(); save(sel.dataset.cid); return; }
   };
   /* 붙여넣기(텍스트는 그대로 들어가고 이미지 파일만 따로 올림)와 끌어다 놓기 */
-  $("main").onpaste=e=>{ if(!e.target.closest("#req")) return; const fl=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith("image/")); if(fl.length) addImages(fl); };
+  /* files가 비는 브라우저(Safari 등)는 items에서 꺼낸다. 이미지만 있으면 기본 붙여넣기를 막는다 */
+  const pastedImages=cd=>{ const fs=[...(cd?.files||[])]; const src=fs.length?fs:[...(cd?.items||[])].filter(i=>i.kind==="file").map(i=>i.getAsFile());
+    return src.filter(f=>f&&f.type.startsWith("image/")); };
+  $("main").onpaste=e=>{ if(!e.target.closest("#req")) return; const fl=pastedImages(e.clipboardData); if(!fl.length) return;
+    if(!(e.clipboardData.types||[]).includes("text/plain")) e.preventDefault(); addImages(fl); };
   const reqBox=()=>!locked&&assets?$("req"):null;
   $("main").ondragover=e=>{ const r=reqBox(); if(!r||!r.contains(e.target)||![...(e.dataTransfer?.types||[])].includes("Files")) return; e.preventDefault(); r.classList.add("drag"); };
   $("main").ondragleave=e=>{ const r=reqBox(); if(r&&!r.contains(e.relatedTarget)) r.classList.remove("drag"); };
