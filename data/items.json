@@ -1,8 +1,98 @@
 {
   "version": 1,
-  "last_updated": "2026-12-06T07:15:13.018Z",
-  "total_items": 1950,
+  "last_updated": "2026-12-08T02:34:06.393Z",
+  "total_items": 1953,
   "items": [
+    {
+      "id": "hanyang-university-suspicion-of-the-user-outlasts-a-refused-jailbreak-through-a-neural-circuit-in-la",
+      "date": "2026-12-W02",
+      "year": "2026",
+      "month": "12",
+      "week": "2",
+      "type": "paper",
+      "org": "Hanyang University",
+      "title": "Suspicion of the user outlasts a refused jailbreak through a neural circuit in language models",
+      "url": "https://arxiv.org/abs/2612.07331",
+      "bullets": [
+        {
+          "text": "탈옥 시도를 거절한 뒤 같은 사용자의 무해한 요청까지 더 자주 거절하는 현상을 open-weight 모델 8종에서 추적",
+          "level": 1
+        },
+        {
+          "text": "과거 user turn을 읽는 소수 attention head가 후반 layer neuron을 움직여 모든 요청을 거절 쪽으로 이동",
+          "level": 1
+        },
+        {
+          "text": "이 의심 값만 담은 subspace를 되돌리면 과잉 거절이 사라지지만, Llama에서는 분해 공격 방어와 같은 방향이라 함께 고려 필요",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "hugging-face-harness-adapters-for-all-now",
+      "date": "2026-12-W02",
+      "year": "2026",
+      "month": "12",
+      "week": "2",
+      "type": "dev",
+      "org": "Hugging Face",
+      "title": "Harness Adapters for All, Now!",
+      "url": "https://huggingface.co/blog/harness-adapters-for-all",
+      "bullets": [
+        {
+          "text": "open-weight 모델이 Pi, Codex CLI 같은 특정 agent harness의 도구를 잘 쓰도록 LoRA adapter를 학습하는 레시피 공개",
+          "level": 1
+        },
+        {
+          "text": "harness loop는 그대로 두고 base weights는 고정, TRL의 asynchronous GRPO로 adapter만 학습",
+          "level": 2
+        },
+        {
+          "text": "Terminal-Bench 2.1에서 Inkling 2 Mini Pi adapter가 70.8% 해결, base 모델은 56.2% (3회 중 1회 이상 성공 기준)",
+          "level": 1
+        },
+        {
+          "text": "Inkling 2 Mini용 adapter 6종 공개, Hub의 harness-adapter 태그로 약 200개 실행 공유",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "minimax-minimax-sparse-attention-2-hardware-efficient-long-context-modeling-at-frontier-scale",
+      "date": "2026-12-W02",
+      "year": "2026",
+      "month": "12",
+      "week": "2",
+      "type": "paper",
+      "org": "MiniMax",
+      "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+      "url": "https://arxiv.org/abs/2612.07395",
+      "bullets": [
+        {
+          "text": "이론 FLOPs 감소가 실제 속도로 이어지지 않는 문제를 GPU 특성에 맞춘 sparse attention 공동 설계로 해결",
+          "level": 1
+        },
+        {
+          "text": "Main Branch는 query head를 늘린 shared-KV MQA, Index Branch는 저정밀 행렬곱과 max 연산만으로 block 점수 계산",
+          "level": 1
+        },
+        {
+          "text": "2-layer lookahead로 index 계산과 KV 로딩을 critical path 밖으로 분리, decoding 중 KV cache 전체 offloading 가능",
+          "level": 2
+        },
+        {
+          "text": "MiniMax-M4의 모든 attention layer에 적용, MiniMax-M3 대비 token당 KV cache 4배 감소",
+          "level": 1
+        },
+        {
+          "text": "이전 MSA 대비 sparse attention TFLOP/s가 FP8 prefill 4.48배, decoding 8.00배",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "juice-introducing-juice-1-the-first-design-taste-model",
       "date": "2026-12-W01",
@@ -45734,9 +45824,9 @@
     }
   ],
   "stats": {
-    "total": 1950,
-    "paper": 1109,
-    "dev": 767,
+    "total": 1953,
+    "paper": 1111,
+    "dev": 768,
     "news": 74
   }
 }
