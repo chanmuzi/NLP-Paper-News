@@ -1,8 +1,142 @@
 {
   "version": 1,
-  "last_updated": "2026-12-08T02:34:06.393Z",
-  "total_items": 1953,
+  "last_updated": "2026-12-09T01:21:20.765Z",
+  "total_items": 1958,
   "items": [
+    {
+      "id": "jack-morris-llms-can-natively-read-and-write-entire-vector-databases",
+      "date": "2026-12-W02",
+      "year": "2026",
+      "month": "12",
+      "week": "2",
+      "type": "dev",
+      "org": "Jack Morris",
+      "title": "LLMs can natively read and write entire vector databases",
+      "url": "https://gist.github.com/jxmorris12/e46b73b75415f98a3e25c435a5d6f8d8",
+      "bullets": [
+        {
+          "text": "GPT-6.2 Astra가 ArguAna, SciFact, NFCorpus 전용 retrieval scoring code를 직접 작성한 실험 기록",
+          "level": 1
+        },
+        {
+          "text": "neural inference 없이 sparse feature, corpus 통계, 행렬 분해만으로 세 데이터셋 모두 BM25와 CDE보다 높은 nDCG@10 기록",
+          "level": 1
+        },
+        {
+          "text": "데이터셋별 맞춤 시스템이고 benchmark 피드백을 반복 받으며 개발한 결과라 일반화는 미검증",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "ai2-specter3-embeddings-for-scientific-search-and-patent-retrieval",
+      "date": "2026-12-W02",
+      "year": "2026",
+      "month": "12",
+      "week": "2",
+      "type": "news",
+      "org": "Ai2",
+      "title": "SPECTER3: Embeddings for scientific search and patent retrieval",
+      "url": "https://allenai.org/blog/specter3",
+      "bullets": [
+        {
+          "text": "논문과 특허 검색용 embedding 모델 4종(270M~4B)과 평가 묶음 SPECTER-Bench 공개",
+          "level": 1
+        },
+        {
+          "text": "최대 32,000 token 전문 입력과 task instruction 방식 지원, Asta 실제 검색 질의로 학습",
+          "level": 1
+        },
+        {
+          "text": "research agent의 근거 검색 품질을 겨냥한 SPECTER2 후속",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "minimax-minimax-m4-scaling-model-intelligence-under-compute-constraints",
+      "date": "2026-12-W02",
+      "year": "2026",
+      "month": "12",
+      "week": "2",
+      "type": "paper",
+      "org": "MiniMax",
+      "title": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
+      "url": "https://arxiv.org/abs/2612.11484",
+      "bullets": [
+        {
+          "text": "2.74T 전체, 66B 활성 파라미터, 1M context의 open-weight multimodal MoE 모델 기술 리포트",
+          "level": 1
+        },
+        {
+          "text": "MSA2와 MFlashKV로 KV cache를 SSD로 offload해 HBM 용량 제약 완화",
+          "level": 1
+        },
+        {
+          "text": "여러 cluster에서 분야별 전문 모델을 RL로 따로 학습한 뒤 multi-teacher on-policy distillation으로 하나의 모델로 통합",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "weight-space-labs-introducing-theta",
+      "date": "2026-12-W02",
+      "year": "2026",
+      "month": "12",
+      "week": "2",
+      "type": "news",
+      "org": "Weight Space Labs",
+      "title": "Introducing Theta",
+      "url": "https://weightspacelabs.ai/theta/",
+      "bullets": [
+        {
+          "text": "neural network weight를 직접 읽고 쓰는 foundation model Theta 공개 (200M, 1B, 3B)",
+          "level": 1
+        },
+        {
+          "text": "Hugging Face 모델 3.2M개 중 선별한 50,000개로 학습, 임의의 network를 하나의 latent space로 encode, decode",
+          "level": 1
+        },
+        {
+          "text": "2배 압축 후 복원한 ResNet-50이 latent refinement 10 step 만에 ImageNet top-1 67.4% 회복 (원본 76.3%)",
+          "level": 1
+        },
+        {
+          "text": "코드와 weight를 GitHub, Hugging Face에 공개",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "google-deepmind-nano-banana-3-brings-precise-creative-control-to-your-images",
+      "date": "2026-12-W02",
+      "year": "2026",
+      "month": "12",
+      "week": "2",
+      "type": "news",
+      "org": "Google DeepMind",
+      "title": "Nano Banana 3 brings precise creative control to your images",
+      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+      "bullets": [
+        {
+          "text": "객체 단위 분리, 레이어 분할, 투명 배경을 지원하는 새 이미지 생성, 편집 모델 공개",
+          "level": 1
+        },
+        {
+          "text": "탭이나 낙서, 프롬프트로 고른 객체만 편집하고 나머지 장면은 유지, multi-turn 편집에서 캐릭터 일관성 개선",
+          "level": 1
+        },
+        {
+          "text": "Gemini app, Google AI Studio, Gemini API와 Adobe, Figma 등에 오늘부터 배포",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "hanyang-university-suspicion-of-the-user-outlasts-a-refused-jailbreak-through-a-neural-circuit-in-la",
       "date": "2026-12-W02",
@@ -45824,9 +45958,9 @@
     }
   ],
   "stats": {
-    "total": 1953,
-    "paper": 1111,
-    "dev": 768,
-    "news": 74
+    "total": 1958,
+    "paper": 1112,
+    "dev": 769,
+    "news": 77
   }
 }
