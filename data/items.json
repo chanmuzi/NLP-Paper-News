@@ -1,8 +1,94 @@
 {
   "version": 1,
-  "last_updated": "2026-12-09T01:21:20.765Z",
-  "total_items": 1958,
+  "last_updated": "2026-12-10T01:38:41.722Z",
+  "total_items": 1961,
   "items": [
+    {
+      "id": "uk-ai-security-institute-kimi-k31-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "date": "2026-12-W02",
+      "year": "2026",
+      "month": "12",
+      "week": "2",
+      "type": "news",
+      "org": "UK AI Security Institute",
+      "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "bullets": [
+        {
+          "text": "기본 보안 지침 수준으로 강화한 cyber range 3종에서 open-weight Kimi K3.1 Pro와 Claude Mythos 5 비교",
+          "level": 1
+        },
+        {
+          "text": "두 모델 성능이 run 간 편차 안에서 비슷, 가장 어려운 Zero Energy range는 둘 다 실패",
+          "level": 1
+        },
+        {
+          "text": "Mythos 5 수준 공격 능력이 약 4.5개월 만에 open weight로 공개된 첫 사례, Kimi는 사이버 과제 거절 0건",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "anthropic-unhobbling-agent-harnesses",
+      "date": "2026-12-W02",
+      "year": "2026",
+      "month": "12",
+      "week": "2",
+      "type": "dev",
+      "org": "Anthropic",
+      "title": "Unhobbling agent harnesses",
+      "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+      "bullets": [
+        {
+          "text": "모델 발전으로 불필요해진 verification ritual, 강제 sub-agent 위임, booster 등 agent harness anti-pattern 정리",
+          "level": 1
+        },
+        {
+          "text": "내부 toy support-desk benchmark에서 Opus 5.5에 반복 확인 지시 추가 시 성능 이득 없이 cost per ticket 약 23% 증가",
+          "level": 1
+        },
+        {
+          "text": "anti-pattern 점검용 prompt-audit, harness-audit 명령을 claude-api skill로 공개",
+          "level": 1
+        },
+        {
+          "text": "근거 수치는 직접 심은 pattern 기반이라 자체 eval 필요",
+          "level": 2
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "meta-muse-ember-11-pushing-the-intelligence-efficiency-frontier",
+      "date": "2026-12-W02",
+      "year": "2026",
+      "month": "12",
+      "week": "2",
+      "type": "news",
+      "org": "Meta",
+      "title": "Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier",
+      "url": "https://research.meta.ai/blog/muse-ember-1-1",
+      "bullets": [
+        {
+          "text": "Muse Ember 1.0 후속 소형 모델을 Muse Code와 Meta Model API에 공개",
+          "level": 1
+        },
+        {
+          "text": "Terminal-Bench 4.1, Coding Agent Index 등 agent, coding 평가 대부분에서 Ember 1.0, Claude Haiku 5.5, GPT-6 Luna 대비 우위",
+          "level": 1
+        },
+        {
+          "text": "1M token context, 256K context의 token당 생성 비용을 Ember 1.0의 48K 수준으로 절감",
+          "level": 1
+        },
+        {
+          "text": "큰 모델이 계획하고 Ember가 반복 작업을 처리하는 subagent 용도 겨냥",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "jack-morris-llms-can-natively-read-and-write-entire-vector-databases",
       "date": "2026-12-W02",
@@ -45958,9 +46044,9 @@
     }
   ],
   "stats": {
-    "total": 1958,
+    "total": 1961,
     "paper": 1112,
-    "dev": 769,
-    "news": 77
+    "dev": 770,
+    "news": 79
   }
 }
