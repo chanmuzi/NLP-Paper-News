@@ -29,7 +29,7 @@ newsdesk 봇(Orca)이 매일 수행하는 작업 절차. 레포 경로: `/Users/
 6. **리더 갱신**: 게시한 항목을 정리하고 게시 (아래 "리더"). owner 코멘트(`note`)가 있으면 그 관점을 해설과 확인 문제에 반영
    - 판단 문서의 `deep`이 없거나 true면 원문 대역(`depth: deep`) 항목. owner 요청 칸으로 추가한 항목도 deep
    - `deep: false`면 상세 페이지를 만들지 않고 간단 요약(`depth: scrap`) 항목만 만든다. 형식은 아래 "scrap 항목"
-7. **마무리**: `rounds/<date>`에 `processed: true` 기록(검토 화면이 잠김)하고 로컬 파일 `data/reader/review/<date>.processed`를 만든다(완료 확인 자동화의 precheck가 바로 건너뛰도록). 채팅에 X 링크, 리더 항목 링크, 실패한 단계를 보고
+7. **마무리**: `rounds/<date>`에 `processed: true` 기록(검토 화면이 잠김)하고 로컬 파일 `data/reader/review/<date>.processed`를 만든다(완료 확인 자동화의 precheck가 바로 건너뛰도록). 채팅에 X 링크, 리더 링크, 실패한 단계를 보고. 리더는 메인 페이지 링크 하나만 적고 항목별 링크 목록은 넣지 않는다
 
 ## 검토 화면
 
@@ -107,11 +107,12 @@ newsdesk 봇(Orca)이 매일 수행하는 작업 절차. 레포 경로: `/Users/
 
 ### scrap 항목 (간단 요약)
 
-상세 토글을 끈 항목. 원문 블록, 목차, 퀴즈 없이 헤더(kicker, 제목, `deck`, 원문 링크), 썸네일, 요약만 보인다.
+상세 토글을 끈 항목. 원문 블록, 목차, 퀴즈 없이 헤더(kicker, 제목, `deck`, 원문 링크)와 썸네일, 그리고 deep 항목의 TL;DR과 같은 수준의 요약 블록이 보인다.
 
-- 필수: `id`, `date`, `published`, `category`, `depth: "scrap"`, `title`, `org`, `kicker`, `deck`, `summary`, `links`(1개 이상)
-- 선택: `kicker_sub`, `points`(개조식 요약 1~3줄, 권장 3줄. 순서는 무엇을 했나, 핵심 결과, 의미나 한계), `thumb`, `thumb_fit`, `tags`
-- 넣지 않음: `body_html`, `quiz`, `byline`. 항목 화면은 `points`가 있으면 목록으로, 없으면 `summary`를 보여 준다
+- 필수: `id`, `date`, `published`, `category`, `depth: "scrap"`, `title`, `org`, `kicker`, `deck`, `summary`, `links`(1개 이상), `points`(개조식 3줄. 순서는 무엇을 했나, 핵심 결과, 의미나 한계), `body_html`(요약 블록)
+- `body_html`은 요약 블록 하나만: `<section class="brief">` 안에 썸네일(`<div class="thumb">` 또는 `<div class="thumb contain">` + `img`)과 `<section class="tldr">`(`div.lbl` TL;DR, `points`와 같은 `ul`, 핵심 수치 비교 `table.spec`, `dl.facts` 3~4개). deep의 TL;DR 규칙과 요약 영역 가독성 규칙을 그대로 따른다
+- 원문 블록, `nav.toc`, `section.sec`, `quiz`, `byline`은 넣지 않는다
+- 선택: `kicker_sub`, `thumb`, `thumb_fit`, `tags`
 - 사실 확인, 문체 규칙, 요약 영역 가독성 규칙, 금지 기호는 deep과 같다
 
 ```json
@@ -123,7 +124,8 @@ newsdesk 봇(Orca)이 매일 수행하는 작업 절차. 레포 경로: `/Users/
   "deck": "핵심 주장 한 줄(개조식)", "summary": "카드에 보일 2줄 요약",
   "points": ["무엇을 했나", "핵심 결과", "의미나 한계"],
   "links": [{"label": "Read the announcement", "url": "https://..."}],
-  "tags": ["model release"], "thumb": "/_blob/...", "thumb_fit": "cover"
+  "tags": ["model release"], "thumb": "/_blob/...", "thumb_fit": "cover",
+  "body_html": "<section class=\"brief\"><div class=\"thumb\"><img src=\"/_blob/...\" alt=\"\"></div><section class=\"tldr\"><div class=\"lbl\">TL;DR</div><ul>...</ul><div class=\"scroll\"><table class=\"spec\">...</table></div><dl class=\"facts\">...</dl></section></section>"
 }
 ```
 
