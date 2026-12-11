@@ -1,8 +1,46 @@
 {
   "version": 1,
-  "last_updated": "2026-12-10T01:38:41.722Z",
-  "total_items": 1961,
+  "last_updated": "2026-12-11T06:47:11.158Z",
+  "total_items": 1962,
   "items": [
+    {
+      "id": "google-accurate-robust-transcription-for-real-world-audio",
+      "date": "2026-12-W02",
+      "year": "2026",
+      "month": "12",
+      "week": "2",
+      "type": "news",
+      "org": "Google",
+      "title": "Accurate, robust transcription for real-world audio",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "bullets": [
+        {
+          "text": "실시간 streaming용 Gemini Transcribe Live 1과 최대 8시간 batch용 Gemini Transcribe 1, speech-to-text 모델 2종 공개",
+          "level": 1
+        },
+        {
+          "text": "새 이름 체계를 쓰는 첫 Gemini Audio 모델, 요청마다 custom term 최대 1,000개 biasing 지원",
+          "level": 2
+        },
+        {
+          "text": "Artificial Analysis 기준 Live 1은 streaming WER 2.6%, Transcribe 1은 non-streaming WER 2.2%(이전 2.6%)",
+          "level": 1
+        },
+        {
+          "text": "Voice Arena streaming 부문 WER과 entity accuracy 1위, 8kHz 전화 음성과 배경 소음 대응",
+          "level": 2
+        },
+        {
+          "text": "Transcribe 1은 word-level timestamp와 화자 분리(15분 미만 녹음, 최대 8명) 제공, 이전 모델 대비 약 30% 빠른 처리",
+          "level": 1
+        },
+        {
+          "text": "Gemini API, Google AI Studio에서 바로 사용 가능, Gemini app과 YouTube 자동 자막에도 적용",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "uk-ai-security-institute-kimi-k31-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
       "date": "2026-12-W02",
@@ -46044,9 +46082,9 @@
     }
   ],
   "stats": {
-    "total": 1961,
+    "total": 1962,
     "paper": 1112,
     "dev": 770,
-    "news": 79
+    "news": 80
   }
 }
