@@ -109,10 +109,27 @@
 .excl{margin-top:22px;font-size:14px;color:var(--sub)}
 .excl summary{cursor:pointer;color:var(--ink);font-weight:500}
 .excl ul{margin:8px 0 0;padding-left:18px}
-.submit{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line-3)}
+.submit{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:14px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line-3)}
 .submit label{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--text);cursor:pointer}
 .submit button{font:inherit;font-size:14px;font-weight:500;color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:9px 20px;cursor:pointer}
 .submit button:disabled{background:var(--pill);color:var(--faint);cursor:default}
+.submit button.busy{display:inline-flex;align-items:center;gap:8px}
+.submit button.busy::before,.st.run i{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
+.st{margin-right:auto;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--text);padding:6px 12px;border-radius:999px;border:1px solid var(--line-2)}
+.st i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.st.wait{background:var(--blue-soft);border-color:var(--mark-line)}
+.st.run{background:var(--warn-bg);border-color:transparent;color:var(--warn-ink)}
+.st.run i{width:12px;height:12px;background:none}
+.st.done{background:var(--ok);border-color:var(--ok-line)}
+.st.done i{background:var(--ok-line)}
+.st.err{background:var(--no);border-color:var(--no-line)}
+.st.err i{background:var(--no-line)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:50;max-width:calc(100% - 32px);font-size:14.5px;font-weight:500;color:var(--bg);background:var(--ink);border-radius:999px;padding:11px 20px;box-shadow:0 6px 24px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:var(--no-line);color:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:560px){.st{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.submit button.busy::before,.st.run i{animation:none}.toast{transition:none}}
 .req{margin-top:22px;border:1px solid var(--line-2);border-radius:12px;padding:12px}
 .req:focus{outline:none}
 .req.drag{border-color:var(--blue);background:var(--blue-soft)}
@@ -393,7 +410,13 @@ let dbPromise=null;
 function getDb(){ if(!dbPromise) dbPromise=(window.claude&&claude.use)?claude.use("db").catch(()=>null):Promise.resolve(null); return dbPromise; }
 let assetsPromise=null;
 /* 앱을 닫거나 화면을 떠날 때 저장 대기 중인 요청을 바로 쓴다 (검토 화면이 열릴 때마다 함수만 바꿔 끼움) */
-let reqFlush=null;
+let reqFlush=null, roundPoll=null;
+function toast(m,err){ let t=$("toast"); if(!t){ t=document.createElement("div"); t.id="toast"; t.className="toast"; t.setAttribute("role","status"); t.setAttribute("aria-live","polite"); document.body.append(t); }
+  t.textContent=m; t.classList.toggle("err",!!err); t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2800); }
+/* 처리 자동화는 09:00~23:45 KST, 15분마다 */
+function nextRunText(){ const k=new Date(Date.now()+9*3600e3), h=k.getUTCHours(), m=k.getUTCMinutes();
+  return h>=9&&!(h===23&&m>=45)?"15분 안에 처리 시작":"09:00에 처리 시작"; }
+function hhmm(iso){ const t=new Date(iso); if(isNaN(t)) return ""; const k=new Date(t.getTime()+9*3600e3); return String(k.getUTCHours()).padStart(2,"0")+":"+String(k.getUTCMinutes()).padStart(2,"0"); }
 addEventListener("pagehide",()=>reqFlush?.());
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") reqFlush?.(); });
 function getAssets(){ if(!assetsPromise) assetsPromise=(window.claude&&claude.use)?claude.use("assets").catch(()=>null):Promise.resolve(null); return assetsPromise; }
@@ -428,11 +451,11 @@ async function renderReview(date){
   if(db){ try{ const r=await db.doc("requests/"+date).get(); if(r.exists){ const x=r.data()||{};
     req={text:typeof x.text==="string"?x.text:"",images:(Array.isArray(x.images)?x.images:[]).filter(i=>i&&ASSET_ID.test(String(i.id))).map(i=>({id:String(i.id),url:"/_blob/"+i.id}))}; } }catch{} }
   const assets=db?await getAssets():null;
-  let uploading=0;
-  const locked=!db||!!round.processed||!!round.processing;
+  let uploading=0, sending=false, subErr="";
+  let locked=!db||!!round.processed||!!round.processing;
   const C=R.candidates||[];
   const hasReq=()=>!!(req.text.trim()||req.images.length);
-  const canSubmit=()=>!locked&&!uploading&&(C.some(c=>dec[c.cid]?.decision)||hasReq());
+  const canSubmit=()=>!locked&&!uploading&&!sending&&(C.some(c=>dec[c.cid]?.decision)||hasReq());
   const showReq=()=>!(round.processed||round.processing)||hasReq();
   const ICON_X='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   const ICON_IMG='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="6.5" r="1.2" fill="currentColor"/><path d="M2.5 11.5l3.5-3 2.5 2 2-1.5 3 2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
@@ -444,6 +467,13 @@ async function renderReview(date){
       box.append(d); });
     for(let i=0;i<uploading;i++){ const d=document.createElement("div"); d.className="req-img up"; box.append(d); }
   };
+  const stHtml=()=>{
+    if(sending) return "";
+    if(subErr) return `<span class="st err" role="status"><i></i>${esc(subErr)}</span>`;
+    if(round.processed) return `<span class="st done" role="status"><i></i>처리 완료</span>`;
+    if(round.processing) return `<span class="st run" role="status"><i></i>처리 중</span>`;
+    if(round.submitted) return `<span class="st wait" role="status"><i></i>제출됨 ${esc(hhmm(round.submitted_at))}, ${nextRunText()}</span>`;
+    return ""; };
   const syncSubmit=()=>{ const b=$("submit"); if(b) b.disabled=!canSubmit(); };
   const draw=()=>{
     $("main").innerHTML=`
@@ -468,13 +498,27 @@ async function renderReview(date){
         <div class="req-imgs" id="req-imgs"></div>
         <div class="req-bar"><label class="req-add" id="req-add" ${(!locked&&assets)?"":"hidden"}>${ICON_IMG}이미지<input type="file" id="req-file" accept="image/*" multiple hidden></label><span class="req-err" id="req-err" role="status" hidden></span></div>
       </section>`:""}
-      <div class="submit"><label><input type="checkbox" id="dry" ${round.dry_run?"checked":""} ${locked?"disabled":""}>드라이런</label>
-        <button type="button" id="submit" ${canSubmit()?"":"disabled"}>${round.processed?"처리됨":round.processing?"처리 중":round.submitted?"다시 제출":"판단 완료"}</button></div>`;
+      <div class="submit" id="submit-bar">${stHtml()}${locked?"":`<label><input type="checkbox" id="dry" ${round.dry_run?"checked":""}>드라이런</label>
+        <button type="button" id="submit" class="${sending?"busy":""}" ${canSubmit()?"":"disabled"}>${sending?"제출 중":round.submitted?"다시 제출":"판단 완료"}</button>`}</div>`;
     const ta=$("req-text"); if(ta) ta.value=req.text;
     drawImgs();
   };
   draw();
   if(!db) return;
+  /* 제출 뒤 처리 상태(처리 중, 처리 완료)를 새로고침 없이 보여 준다 */
+  const watchRound=()=>{ clearInterval(roundPoll); roundPoll=null;
+    if(!round.submitted||round.processed) return;
+    const hash=location.hash;
+    roundPoll=setInterval(async()=>{
+      if(location.hash!==hash||document.body.dataset.view!=="review"){ clearInterval(roundPoll); roundPoll=null; return; }
+      if(document.visibilityState==="hidden") return;
+      let r; try{ const x=await db.doc("rounds/"+date).get(); if(!x.exists) return; r=x.data()||{}; }catch{ return; }
+      if(!!r.processing===!!round.processing&&!!r.processed===!!round.processed) return;
+      reqFlush?.(); round=r; locked=!!round.processed||!!round.processing;
+      toast(round.processed?"처리 완료":"처리 시작"); draw();
+      if(round.processed){ clearInterval(roundPoll); roundPoll=null; }
+    },20000); };
+  watchRound();
   /* 요청 저장: 순서가 뒤바뀌지 않게 이어서 쓴다 */
   let reqChain=Promise.resolve(), reqTimer=null;
   const saveReq=()=>{ clearTimeout(reqTimer); reqTimer=null;
@@ -503,8 +547,12 @@ async function renderReview(date){
     const rm=e.target.closest("button[data-rmimg]");
     if(rm&&!locked&&assets){ const id=rm.dataset.rmimg; req={...req,images:req.images.filter(i=>i.id!==id)}; drawImgs(); syncSubmit(); await saveReq();
       try{ await assets.delete(id); }catch(err){ console.warn(err); } return; }
-    if(e.target.id==="submit"){ if(!canSubmit()) return; await saveReq(); round={...round,date,submitted:true,dry_run:$("dry").checked,submitted_at:new Date().toISOString()};
-      try{ await db.doc("rounds/"+date).set(round); }catch(err){ console.warn(err); } draw(); updateTopNav(); }
+    if(e.target.id==="submit"){ if(!canSubmit()) return;
+      const dry=!!$("dry")?.checked; sending=true; subErr=""; draw();
+      try{ await saveReq(); const nr={...round,date,submitted:true,dry_run:dry,submitted_at:new Date().toISOString()};
+        await db.doc("rounds/"+date).set(nr); round=nr; toast("제출 완료"); watchRound(); }
+      catch(err){ console.warn(err); subErr="제출 실패, 다시 눌러 주세요"; toast("제출 실패",true); }
+      finally{ sending=false; draw(); $("submit-bar")?.scrollIntoView({block:"nearest",behavior:"smooth"}); updateTopNav(); } }
   };
   const noteTimers={};
   $("main").oninput=e=>{
@@ -542,7 +590,7 @@ document.addEventListener("click",e=>{
 });
 function route(){
   const h=location.hash.slice(1);
-  reqFlush?.(); reqFlush=null;
+  reqFlush?.(); reqFlush=null; clearInterval(roundPoll); roundPoll=null;
   $("main").onclick=null; $("main").onchange=null; $("main").oninput=null; $("main").onpaste=null; $("main").ondragover=null; $("main").ondragleave=null; $("main").ondrop=null;
   if(h.startsWith("item-")) renderItem(h.slice(5));
   else if(h.startsWith("review-")) renderReview(h.slice(7));
