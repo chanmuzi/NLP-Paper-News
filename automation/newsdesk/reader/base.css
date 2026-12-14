@@ -48,6 +48,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .side ul{list-style:none;margin:0 0 22px;padding:0}
 .side a{display:block;text-decoration:none;color:var(--text);padding:6px 8px;border-radius:8px;line-height:1.4}
 .side a small{display:block;color:var(--faint);font-size:12.5px}
+.side a small b{display:block;color:var(--sub);font-weight:600}
 .side a[aria-current="true"]{background:var(--pill);color:var(--ink);font-weight:500}
 .rail-h{font-size:13px;font-weight:500;color:var(--ink);margin:0 0 8px}
 .rail ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
@@ -64,8 +65,8 @@ main.wrap{max-width:870px;width:100%;justify-self:center}
 .notice{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub);margin-bottom:28px}
 .notice svg{flex:none}
 .head{text-align:center;padding:12px 0 0}
-.kicker{font-size:14px;color:var(--ink);margin-bottom:10px}
-.kicker span{color:var(--sub);margin-left:10px}
+.head .org{font-size:16px;font-weight:600;color:var(--ink);line-height:1.4;margin:0 auto 6px;max-width:620px;overflow-wrap:anywhere}
+.kicker{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;font-size:13.5px;color:var(--sub);margin-top:2px}
 h1{font-weight:600;font-size:clamp(23px,3vw,28px);line-height:1.35;letter-spacing:-0.02em;color:var(--ink);margin:0 auto 10px;max-width:760px;text-wrap:balance}
 .deck{font-size:16px;color:var(--sub);margin:0 auto 10px;max-width:620px;text-wrap:pretty;line-height:1.55}
 .byline{font-size:13.5px;color:var(--sub);margin-top:2px}
