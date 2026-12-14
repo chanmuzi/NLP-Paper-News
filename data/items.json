@@ -1,8 +1,46 @@
 {
   "version": 1,
-  "last_updated": "2026-12-12T02:35:29.768Z",
-  "total_items": 1964,
+  "last_updated": "2026-12-14T01:47:01.381Z",
+  "total_items": 1965,
   "items": [
+    {
+      "id": "cloudflare-cloudflareclef-2",
+      "date": "2026-12-W02",
+      "year": "2026",
+      "month": "12",
+      "week": "2",
+      "type": "dev",
+      "org": "Cloudflare",
+      "title": "Cloudflare/clef-2",
+      "url": "https://huggingface.co/Cloudflare/clef-2",
+      "bullets": [
+        {
+          "text": "text, JSON, 이미지, 영상 상태와 typed 질문 schema를 받아 선택지별 확률을 한 번의 forward pass로 반환하는 multimodal decision model 공개",
+          "level": 1
+        },
+        {
+          "text": "자유 생성과 output parsing 없이 noul(yes/no), choice, score 세 질문 유형 지원",
+          "level": 2
+        },
+        {
+          "text": "Qwen4-35B-A3B backbone에 모든 질문의 선택지를 함께 채점하는 joint schema head 결합",
+          "level": 1
+        },
+        {
+          "text": "자체 Decision Index 측정에서 GPQA Diamond 71.9, MMLU-Pro 91.0으로 이전 Clef(48.5, 66.0) 대비 큰 폭 향상",
+          "level": 1
+        },
+        {
+          "text": "SGD/SGD-X, ACOS, ANLI 등은 Baseten Bison 1에 뒤처짐",
+          "level": 2
+        },
+        {
+          "text": "Apache 2.0 공개, SGLang 지원은 예정",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "anthropic-pretraining-data-can-play-a-large-role-in-misalignment",
       "date": "2026-12-W02",
@@ -46146,9 +46184,9 @@
     }
   ],
   "stats": {
-    "total": 1964,
+    "total": 1965,
     "paper": 1113,
-    "dev": 770,
+    "dev": 771,
     "news": 81
   }
 }
