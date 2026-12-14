@@ -21,13 +21,13 @@
 .day-h{display:flex;align-items:baseline;gap:10px;margin:0;padding-bottom:8px;border-bottom:1px solid var(--line-3)}
 .day-h h2{font-size:17px;font-weight:600;color:var(--ink);margin:0}
 .rows{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 24px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
 .row:hover .rt{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.rm{font-size:13px;color:var(--sub);line-height:1.5}
-.rm b{display:block;font-weight:600;color:var(--ink)}
+.rm{display:flex;flex-wrap:wrap;gap:0 8px;font-size:13px;color:var(--sub);line-height:1.5;min-width:0}
+.rm b{flex:0 0 100%;font-size:14px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
 .rt{font-size:17px;font-weight:600;line-height:1.4;color:var(--ink);letter-spacing:-0.01em;margin:0}
 .rd{font-size:14.5px;color:var(--sub);margin:4px 0 0;line-height:1.5}
-@media (max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.rm{grid-column:1/-1;display:flex;gap:8px}.rm b{display:inline}}
+@media (max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.rm{grid-column:1/-1}}
 .empty{margin-top:40px;color:var(--sub);font-size:15px}
 .side .back{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:6px 8px;margin-bottom:14px;border-radius:8px}
 .side .back:hover{background:var(--pill)}
@@ -66,8 +66,6 @@
 .thumb.none{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:16px 18px;background:var(--panel)}
 .thumb.none b{font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-0.01em}
 .thumb.none span{font-size:12.5px;color:var(--sub)}
-.tcard .rm{display:flex;gap:8px}
-.tcard .rm b{display:inline}
 .tcard .rt{font-size:16px}
 .tcard .rd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
 .tcard:hover .rt{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -81,10 +79,11 @@
 .cand.nothumb{grid-template-columns:minmax(0,1fr)}
 .cand .thumb{aspect-ratio:4/3}
 .cand .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--sub)}
-.cand .meta b{color:var(--ink);font-weight:600}
+.cand .org{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.4;margin:8px 0 0;overflow-wrap:anywhere}
 .cand .rec{margin-left:auto;font-size:12px;font-weight:500;border-radius:6px;padding:1px 8px;background:var(--pill);color:var(--sub)}
 .cand .rec.post{background:var(--blue-soft);color:var(--blue)}
 .cand h2{font-size:17px;font-weight:600;line-height:1.4;margin:6px 0 10px}
+.cand .org+h2{margin-top:2px}
 .cand h2 a{text-decoration:none;color:var(--ink)}
 .cand h2 a:hover{text-decoration:underline;text-underline-offset:3px}
 .cand h2 a::after{content:" ↗";font-size:13px;color:var(--faint)}
@@ -285,7 +284,8 @@ function renderList(){
   const items=filtered();
   if(!items.length){$("list").innerHTML='<p class="empty">조건에 맞는 항목이 없습니다.</p>';return}
   const byDate={};items.forEach(i=>(byDate[i.date]=byDate[i.date]||[]).push(i));
-  const meta=i=>`<span class="rm"><b>${esc(CAT[i.category]||i.category)}</b>${esc(i.kicker||i.published||"")}</span>`;
+  /* 기관을 굵게 먼저, 분류와 발행일은 보조 색 */
+  const meta=i=>`<span class="rm">${i.org?`<b>${esc(i.org)}</b>`:""}<span>${esc(CAT[i.category]||i.category)}</span><span>${esc(i.kicker||i.published||"")}</span></span>`;
   $("list").innerHTML=Object.keys(byDate).sort().reverse().map(d=>`
     <section class="day"><div class="day-h"><h2>${esc(dayLabel(d))}</h2></div>
     ${state.view==="card"
@@ -298,7 +298,7 @@ function renderList(){
 function renderSideItem(cur){
   const recent=state.index.slice(0,12);
   $("side").innerHTML=`<a class="back" href="#home">← 전체 보기</a><h4>최근 항목</h4><ul>`+
-    recent.map(i=>`<li><a href="#item-${esc(i.id)}" aria-current="${i.id===cur}">${esc(i.title)}<small>${esc(CAT[i.category]||i.category)}, ${esc(i.date)}</small></a></li>`).join("")+`</ul>`;
+    recent.map(i=>`<li><a href="#item-${esc(i.id)}" aria-current="${i.id===cur}">${esc(i.title)}<small>${i.org?`<b>${esc(i.org)}</b>`:""}${esc(CAT[i.category]||i.category)}, ${esc(i.date)}</small></a></li>`).join("")+`</ul>`;
 }
 async function renderItem(id){
   document.body.dataset.view="item";
@@ -310,11 +310,15 @@ async function renderItem(id){
   const brief=it.depth==="scrap"&&!it.body_html;
   const pts=(Array.isArray(it.points)?it.points:[]).filter(Boolean);
   const body=brief?`<section class="brief">${it.thumb?thumbHtml(it):""}<div class="tldr">${pts.length?`<ul>${pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:`<p>${esc(it.summary||"")}</p>`}</div></section>`:(it.body_html||"");
+  /* kicker_sub가 기관명으로 시작하면 기관 줄과 겹치므로 그 부분은 뺀다 */
+  const org=it.org||"", ks=it.kicker_sub||"";
+  const sub=org&&ks===org?"":org&&ks.startsWith(org+", ")?ks.slice(org.length+2):ks;
   $("main").innerHTML=`<article class="view">
     <header class="head">
-      <div class="kicker">${esc(it.kicker||"")}<span>${esc(it.kicker_sub||"")}</span></div>
+      ${org?`<div class="org">${esc(org)}</div>`:""}
       <h1>${esc(it.title)}</h1>
       <p class="deck">${esc(it.deck||"")}</p>
+      <div class="kicker">${[CAT[it.category]||it.category,it.kicker,sub].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</div>
       ${it.byline?`<div class="byline"><b>${esc(it.byline[0])}</b>${esc(it.byline[1]||"")}</div>`:""}
       <div class="links">${(it.links||[]).map(l=>`<a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
     </header>
@@ -478,7 +482,8 @@ async function renderReview(date){
         return `<article class="cand ${c.thumb?"":"nothumb"}" id="cand-${esc(c.cid)}">
           ${c.thumb?`<div class="thumb ${c.thumb_fit==="contain"?"contain":""}"><img src="${esc(c.thumb)}" alt="" loading="lazy"></div>`:""}
           <div>
-            <div class="meta"><b>${esc(CAT[c.category]||c.category)}</b><span>${esc(c.org||"")}</span>${c.published?`<span>${esc(c.published)}</span>`:""}${c.signals?.hf_upvotes!=null?`<span>HF ${esc(c.signals.hf_upvotes)}</span>`:""}<span class="rec ${c.recommend==="post"?"post":""}">${c.recommend==="post"?"게시":"넘김"} 추천</span></div>
+            <div class="meta"><span>${esc(CAT[c.category]||c.category)}</span>${c.published?`<span>${esc(c.published)}</span>`:""}${c.signals?.hf_upvotes!=null?`<span>HF upvotes ${esc(c.signals.hf_upvotes)}</span>`:""}<span class="rec ${c.recommend==="post"?"post":""}">${c.recommend==="post"?"게시":"넘김"} 추천</span></div>
+            ${c.org?`<p class="org">${esc(c.org)}</p>`:""}
             <h2><a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.title)}</a></h2>
             <dl>${[["무엇",c.what],["핵심",c.key],["왜",c.why],["주의",c.caution]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
             <div class="act">
