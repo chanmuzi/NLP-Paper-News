@@ -64,6 +64,7 @@ newsdesk 봇(Orca)이 매일 수행하는 작업 절차. 레포 경로: `/Users/
 ```
 
 - 각 줄은 개조식 한 줄. 문체 규칙과 절대 규칙(불필요한 텍스트 금지, 금지 기호)을 그대로 지킨다
+- 카드 표시: 윗줄에 분류, `published`, `signals.hf_upvotes`(있을 때만 "HF upvotes N", Hugging Face Daily Papers 추천 수), 추천. 그 아래 `org`를 굵게, 이어서 제목
 - 썸네일: 논문은 arXiv HTML의 대표 그림, 뉴스는 원문 히어로 캡처. 이미지 업로드는 "리더 > 이미지" 절차와 같다
 
 ### 게시
@@ -114,12 +115,14 @@ newsdesk 봇(Orca)이 매일 수행하는 작업 절차. 레포 경로: `/Users/
 ```
 
 - `date`는 리더에 올린 날(KST), `published`는 원문 발행일
+- 화면 표시: 목록과 카드는 `org`를 굵게 먼저, 그 아래 분류와 `kicker`(발행일)를 보조 색으로. 상세 헤더는 `org`, 제목, `deck`, 그 아래 분류와 `kicker`, `kicker_sub` 순서
+- `kicker_sub`에 `org`를 다시 쓰지 않는다(`org`가 따로 굵게 나온다). 논문은 분야와 arXiv 번호, 뉴스와 dev는 출처 종류만
 - `thumb`: 카드 보기 썸네일 blob URL. 논문은 방법이나 결과를 대표하는 원본 그림(`thumb_fit`: `contain`, 흰 배경 도식이 잘리지 않게), 뉴스는 원문 히어로 캡처(`thumb_fit`: `cover`). 없으면 생략
 - `depth`: 게시한 항목은 논문, 뉴스, dev 모두 기본 `deep`(원문 대역). 판단 문서에 `deep: false`가 있으면 `scrap`(간단 요약). `body_html`이 있는 이전 `scrap` 항목은 그대로 렌더한다
 
 ### scrap 항목 (간단 요약)
 
-상세 토글을 끈 항목. 원문 블록, 목차, 퀴즈 없이 헤더(kicker, 제목, `deck`, 원문 링크)와 썸네일, 그리고 deep 항목의 TL;DR과 같은 수준의 요약 블록이 보인다.
+상세 토글을 끈 항목. 원문 블록, 목차, 퀴즈 없이 헤더(`org`, 제목, `deck`, kicker, 원문 링크)와 썸네일, 그리고 deep 항목의 TL;DR과 같은 수준의 요약 블록이 보인다.
 
 - 필수: `id`, `date`, `published`, `category`, `depth: "scrap"`, `title`, `org`, `kicker`, `deck`, `summary`, `links`(1개 이상), `points`(개조식 3줄. 순서는 무엇을 했나, 핵심 결과, 의미나 한계), `body_html`(요약 블록)
 - `body_html`은 요약 블록 하나만: `<section class="brief">` 안에 썸네일(`<div class="thumb">` 또는 `<div class="thumb contain">` + `img`)과 `<section class="tldr">`(`div.lbl` TL;DR, `points`와 같은 `ul`, 핵심 수치 비교 `table.spec`, `dl.facts` 3~4개). deep의 TL;DR 규칙과 요약 영역 가독성 규칙을 그대로 따른다
@@ -132,7 +135,7 @@ newsdesk 봇(Orca)이 매일 수행하는 작업 절차. 레포 경로: `/Users/
   "id": "2026-12-06-short-slug", "date": "2026-12-06", "published": "2026-12-05",
   "category": "news", "depth": "scrap",
   "title": "원문 제목 그대로", "org": "기관",
-  "kicker": "Dec 5, 2026", "kicker_sub": "기관, Model release",
+  "kicker": "Dec 5, 2026", "kicker_sub": "Model release",
   "deck": "핵심 주장 한 줄(개조식)", "summary": "카드에 보일 2줄 요약",
   "points": ["무엇을 했나", "핵심 결과", "의미나 한계"],
   "links": [{"label": "Read the announcement", "url": "https://..."}],
