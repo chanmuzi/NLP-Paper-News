@@ -1,8 +1,110 @@
 {
   "version": 1,
-  "last_updated": "2026-12-14T01:47:01.381Z",
-  "total_items": 1965,
+  "last_updated": "2026-12-15T02:18:52.581Z",
+  "total_items": 1968,
   "items": [
+    {
+      "id": "anthropic-introducing-a-model-router-for-claude-enterprise",
+      "date": "2026-12-W03",
+      "year": "2026",
+      "month": "12",
+      "week": "3",
+      "type": "news",
+      "org": "Anthropic",
+      "title": "Introducing a model router for Claude Enterprise",
+      "url": "https://claude.com/resources/articles/auto-model-router",
+      "bullets": [
+        {
+          "text": "Claude Enterprise에 첫 메시지를 읽고 Haiku 5.5, Sonnet 5.5, Opus 5.5 중 모델과 effort를 고르는 Auto model router beta 도입",
+          "level": 1
+        },
+        {
+          "text": "간단한 작업은 Haiku, 일상 업무는 Sonnet, 여러 단계의 중요한 작업은 Opus에 배정",
+          "level": 2
+        },
+        {
+          "text": "모델을 고른 뒤에는 prompt cache를 살리려고 대화 중간에 모델을 바꾸지 않음",
+          "level": 1
+        },
+        {
+          "text": "라우터 자체 추가 요금 없음, Anthropic 측정에서 전체 비용은 대체로 비슷했으나 작은 모델을 기본으로 쓰던 조직은 약간 증가",
+          "level": 1
+        },
+        {
+          "text": "관리자가 조직 전체나 역할 단위로 켜는 opt-in 방식, Analytics에 모델별 사용량과 비용 변화 페이지 추가",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "openai-meet-skydive",
+      "date": "2026-12-W03",
+      "year": "2026",
+      "month": "12",
+      "week": "3",
+      "type": "news",
+      "org": "OpenAI",
+      "title": "Meet Skydive",
+      "url": "https://openai.com/index/meet-skydive",
+      "bullets": [
+        {
+          "text": "말이나 글로 지시하면 Mac 화면을 보고 클릭, 입력, 앱 이동을 하는 ChatGPT desktop용 computer use 인터페이스 공개",
+          "level": 1
+        },
+        {
+          "text": "screenshot 반복 대신 데스크톱 전체를 live video로, 음성을 audio token으로 모델에 바로 전달",
+          "level": 1
+        },
+        {
+          "text": "기존 ChatGPT computer use 대비 응답 속도 17배(Default), 26배(Fastest), OSWorld 2.1 과제당 11분에서 약 2분으로 단축",
+          "level": 1
+        },
+        {
+          "text": "메시지 전송이나 파일 영구 삭제 전에는 잠시 멈춰 검토를 요청, 마우스를 움직이면 사용자가 바로 제어권 회수",
+          "level": 1
+        },
+        {
+          "text": "macOS의 Pro(EEA, 영국, 스위스 제외)와 Business Premium부터 제공, Windows는 예정",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "deepseek-deepseek-aideepseek-v41-flash-1214",
+      "date": "2026-12-W03",
+      "year": "2026",
+      "month": "12",
+      "week": "3",
+      "type": "dev",
+      "org": "DeepSeek",
+      "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "bullets": [
+        {
+          "text": "DeepSeek-V4.1-Flash와 1017판에 이은 갱신판 open weights 공개, MIT 라이선스와 1M context 지원",
+          "level": 1
+        },
+        {
+          "text": "Terminal-Bench 4.1 61.1, Terminal-Bench Science 0.1 46.5로 1017판(39.2, 11.3) 대비 큰 폭 상승",
+          "level": 1
+        },
+        {
+          "text": "Claude Opus 5.5, GPT 6.2 Sol과 같은 표에서 비교했으나 수학과 일부 agent 벤치마크는 여전히 열세",
+          "level": 2
+        },
+        {
+          "text": "출력 길이는 비슷하게 유지하면서 병렬 tool calling으로 tool 호출 왕복과 대기 시간 단축",
+          "level": 1
+        },
+        {
+          "text": "coding agent 벤치마크는 Claude Code harness 기준 자체 측정, OSWorld는 offline 82개 subset 기준",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "cloudflare-cloudflareclef-2",
       "date": "2026-12-W02",
@@ -46184,9 +46286,9 @@
     }
   ],
   "stats": {
-    "total": 1965,
+    "total": 1968,
     "paper": 1113,
-    "dev": 771,
-    "news": 81
+    "dev": 772,
+    "news": 83
   }
 }
