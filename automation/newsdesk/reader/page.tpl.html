@@ -449,12 +449,13 @@ async function renderReview(date){
   if(db){ try{ const r=await db.doc("requests/"+date).get(); if(r.exists){ const x=r.data()||{};
     req={text:typeof x.text==="string"?x.text:"",images:(Array.isArray(x.images)?x.images:[]).filter(i=>i&&ASSET_ID.test(String(i.id))).map(i=>({id:String(i.id),url:"/_blob/"+i.id}))}; } }catch{} }
   const assets=db?await getAssets():null;
-  let uploading=0, sending=false, subErr="", reqFail=false, dry=!!round.dry_run;
+  let uploading=0, sending=false, subErr="", reqFail=false, dry=!!round.dry_run, dirty=false;
   let locked=!db||!!round.processed||!!round.processing;
   const C=R.candidates||[];
   const hasReq=()=>!!(req.text.trim()||req.images.length);
-  /* 제출한 뒤에는 드라이런 값을 바꿨을 때만 다시 제출할 수 있다 (판단과 요청은 고칠 때마다 따로 저장됨) */
-  const sent=()=>!!round.submitted&&dry===!!round.dry_run;
+  /* 제출한 뒤에도 판단, 상세, 사유, 코멘트, 요청, 드라이런 중 하나를 바꾸면 다시 제출할 수 있다 (처리가 시작되면 잠김) */
+  const sent=()=>!!round.submitted&&!dirty&&dry===!!round.dry_run;
+  const touch=()=>{ dirty=true; syncSubmit(); };
   const canSubmit=()=>!locked&&!uploading&&!sending&&!sent()&&(C.some(c=>dec[c.cid]?.decision)||hasReq());
   const showReq=()=>!(round.processed||round.processing)||hasReq();
   const ICON_X='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
@@ -527,7 +528,7 @@ async function renderReview(date){
     showErr(""); uploading+=fs.length; drawImgs(); syncSubmit();
     const fails=[];
     for(const f of fs){
-      try{ const b=await toUploadable(f); const r=await assets.upload(b); if(ASSET_ID.test(r.id)){ req={...req,images:[...req.images,{id:r.id,url:r.url}]}; saveReq(); } }
+      try{ const b=await toUploadable(f); const r=await assets.upload(b); if(ASSET_ID.test(r.id)){ req={...req,images:[...req.images,{id:r.id,url:r.url}]}; dirty=true; saveReq(); } }
       catch(e){ fails.push(e?.code||"error"); console.warn(e); }
       finally{ uploading--; drawImgs(); syncSubmit(); }
     }
@@ -537,11 +538,11 @@ async function renderReview(date){
     try{ await db.doc(`decisions/${date}__${cid}`).set(d); }catch(e){ console.warn(e); } };
   $("main").onclick=async e=>{
     const b=e.target.closest("button[data-dec]");
-    if(b){ const cid=b.dataset.cid; dec[cid]={...(dec[cid]||{}),decision:b.dataset.dec}; if(b.dataset.dec!=="skip") delete dec[cid].reason; if(b.dataset.dec!=="post") delete dec[cid].deep; draw(); save(cid); return; }
+    if(b){ if(locked) return; const cid=b.dataset.cid; dec[cid]={...(dec[cid]||{}),decision:b.dataset.dec}; if(b.dataset.dec!=="skip") delete dec[cid].reason; if(b.dataset.dec!=="post") delete dec[cid].deep; dirty=true; draw(); save(cid); return; }
     const dp=e.target.closest("button[data-deep]");
-    if(dp&&!locked){ const cid=dp.dataset.cid; const {deep,...rest}=dec[cid]||{}; dec[cid]=deep===false?rest:{...rest,deep:false}; draw(); save(cid); return; }
+    if(dp&&!locked){ const cid=dp.dataset.cid; const {deep,...rest}=dec[cid]||{}; dec[cid]=deep===false?rest:{...rest,deep:false}; dirty=true; draw(); save(cid); return; }
     const rm=e.target.closest("button[data-rmimg]");
-    if(rm&&!locked&&assets){ const id=rm.dataset.rmimg; req={...req,images:req.images.filter(i=>i.id!==id)}; drawImgs(); syncSubmit(); await saveReq();
+    if(rm&&!locked&&assets){ const id=rm.dataset.rmimg; req={...req,images:req.images.filter(i=>i.id!==id)}; dirty=true; drawImgs(); syncSubmit(); await saveReq();
       try{ await assets.delete(id); }catch(err){ console.warn(err); } return; }
     if(e.target.id==="submit"){ if(!canSubmit()) return;
       sending=true; subErr=""; draw();
@@ -549,19 +550,19 @@ async function renderReview(date){
       let timer; const limit=new Promise((_,no)=>{ timer=setTimeout(()=>no(new Error("timeout")),20000); });
       try{ const nr={...round,date,submitted:true,dry_run:dry,submitted_at:new Date().toISOString()};
         await Promise.race([limit,(async()=>{ await saveReq(); if(reqFail) throw new Error("request save failed"); await db.doc("rounds/"+date).set(nr); })()]);
-        round=nr; toast("제출했어요"); }
+        round=nr; dirty=false; toast("제출했어요"); }
       catch(err){ console.warn(err); subErr="제출 실패, 다시 눌러 주세요"; toast("제출 실패",true); }
       finally{ clearTimeout(timer); sending=false; draw(); $("submit-bar")?.scrollIntoView({block:"nearest",behavior:"smooth"}); updateTopNav(); } }
   };
   const noteTimers={};
   $("main").oninput=e=>{
-    if(e.target.id==="req-text"&&!locked){ req={...req,text:e.target.value}; syncSubmit(); clearTimeout(reqTimer); reqTimer=setTimeout(saveReq,600); return; }
-    const t=e.target.closest("textarea[data-note]"); if(!t) return; const cid=t.dataset.cid;
-    dec[cid]={...(dec[cid]||{}),note:t.value}; clearTimeout(noteTimers[cid]); noteTimers[cid]=setTimeout(()=>save(cid),600); };
+    if(e.target.id==="req-text"&&!locked){ req={...req,text:e.target.value}; touch(); clearTimeout(reqTimer); reqTimer=setTimeout(saveReq,600); return; }
+    const t=e.target.closest("textarea[data-note]"); if(!t||locked) return; const cid=t.dataset.cid;
+    dec[cid]={...(dec[cid]||{}),note:t.value}; touch(); clearTimeout(noteTimers[cid]); noteTimers[cid]=setTimeout(()=>save(cid),600); };
   $("main").onchange=e=>{
     if(e.target.id==="dry"){ dry=e.target.checked; syncSubmit(); return; }
     if(e.target.id==="req-file"){ const fl=[...e.target.files]; e.target.value=""; addImages(fl); return; }
-    const sel=e.target.closest("select[data-reason]"); if(sel){ dec[sel.dataset.cid].reason=sel.value; draw(); save(sel.dataset.cid); return; }
+    const sel=e.target.closest("select[data-reason]"); if(sel){ dec[sel.dataset.cid]={...dec[sel.dataset.cid],reason:sel.value}; dirty=true; draw(); save(sel.dataset.cid); return; }
   };
   /* 붙여넣기(텍스트는 그대로 들어가고 이미지 파일만 따로 올림)와 끌어다 놓기 */
   /* files가 비는 브라우저(Safari 등)는 items에서 꺼낸다. 이미지만 있으면 기본 붙여넣기를 막는다 */
