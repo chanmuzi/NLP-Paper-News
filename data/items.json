@@ -1,8 +1,112 @@
 {
   "version": 1,
-  "last_updated": "2026-12-15T02:18:52.581Z",
-  "total_items": 1968,
+  "last_updated": "2026-12-16T04:38:48.356Z",
+  "total_items": 1972,
   "items": [
+    {
+      "id": "meta-thanks-for-failing-better-test-time-search-from-wrong-attempts",
+      "date": "2026-12-W03",
+      "year": "2026",
+      "month": "12",
+      "week": "3",
+      "type": "paper",
+      "org": "Meta",
+      "title": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
+      "url": "https://arxiv.org/abs/2612.21487",
+      "bullets": [
+        {
+          "text": "같은 model에 clean context와 failure-conditioned context를 함께 넣고, 두 logit 차이를 실패 반대 방향으로 extrapolate하는 training-free decoding FLEx 제안",
+          "level": 1
+        },
+        {
+          "text": "Qwen3 4B~235B-A22B, Granite 3.3, Ministral 3 등 8개 model과 math, IF, coding 6개 benchmark에서 평균 solve@8이 independent sampling 대비 3.3pp, sequential revision 대비 11.5pp 향상, math answer diversity도 5.9pp 증가",
+          "level": 1
+        },
+        {
+          "text": "FLEx로 모은 rejection sampling data로 SFT 시 token 예산이 같을 때 OOD pass@8 8.7pp 우위, 다만 token마다 두 context를 계산하는 비용 비교는 미보고",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "nvidia-nvidia-nemotron-35-decision-brings-fast-accurate-decisions-to-ai-agents",
+      "date": "2026-12-W03",
+      "year": "2026",
+      "month": "12",
+      "week": "3",
+      "type": "dev",
+      "org": "NVIDIA",
+      "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
+      "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+      "bullets": [
+        {
+          "text": "NVIDIA의 첫 decision model인 open 8B Nemotron 3.5 Decision 공개. state, question, options를 한 번에 읽고 text 생성 없이 option별 확률만 반환",
+          "level": 1
+        },
+        {
+          "text": "Hugging Face Decision Index에서 RTX PRO 6000 기준 결정당 median latency 약 18 ms로 5B~10B 모델 중 최저, EXO Labs local.ai benchmark에서도 DGX Spark speed-accuracy frontier 위치",
+          "level": 1
+        },
+        {
+          "text": "agent의 security check, routing, triage 용도로 파트너 시험 진행. Docusign, Plurai, WRITER는 post-training 후 기존 비교 모델 추월, 다만 정확도 근거 대부분이 파트너 자체 평가",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "google-deepmind-lyria-4-evolving-music-generation-into-co-production",
+      "date": "2026-12-W03",
+      "year": "2026",
+      "month": "12",
+      "week": "3",
+      "type": "news",
+      "org": "Google DeepMind",
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "bullets": [
+        {
+          "text": "Google DeepMind, 생성 전에 timestamped song plan을 세우고 사용자 녹음(stem, 허밍, style clip) 위에 곡을 쌓는 음악 모델 Lyria 4 공개",
+          "level": 1
+        },
+        {
+          "text": "곡 전체 재생성 없이 in-painting, stem swap, genre flip으로 section과 악기 단위 수정 가능, 48kHz에 최대 5분 길이",
+          "level": 1
+        },
+        {
+          "text": "Flow Music, Gemini API, AI Studio, Gemini app에 배포, 모든 결과물에 SynthID watermark 적용, 짧은 국소 수정과 세밀한 mixing은 아직 개선 중",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "google-deepmind-gemini-decision-2-a-frontier-decision-model",
+      "date": "2026-12-W03",
+      "year": "2026",
+      "month": "12",
+      "week": "3",
+      "type": "news",
+      "org": "Google DeepMind",
+      "title": "Gemini Decision 2: A frontier decision model",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "bullets": [
+        {
+          "text": "Google DeepMind의 decision model Gemini Decision 2 공개, 입력과 고정 질문(yes/no, choice, rubric score)을 받아 선택지별 확률을 한 step에 반환",
+          "level": 1
+        },
+        {
+          "text": "Artificial Analysis Decision Index 79점으로 공동 1위(Gemini Decision 1 대비 +13), end-to-end API latency 120~170 ms, 최대 256K tokens의 text, image, audio, video, PDF 입력",
+          "level": 1
+        },
+        {
+          "text": "input 1M tokens당 $0.10, output $0로 가격 유지, 질문 수와 무관하게 공유 input 1회 과금, 단 자체 비교 표에서 RewardBench 2, When2Call, Amazon ESCI는 타 모델 우위",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "anthropic-introducing-a-model-router-for-claude-enterprise",
       "date": "2026-12-W03",
@@ -46286,9 +46390,9 @@
     }
   ],
   "stats": {
-    "total": 1968,
-    "paper": 1113,
-    "dev": 772,
-    "news": 83
+    "total": 1972,
+    "paper": 1114,
+    "dev": 773,
+    "news": 85
   }
 }
