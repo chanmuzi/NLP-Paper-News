@@ -1,8 +1,86 @@
 {
   "version": 1,
-  "last_updated": "2026-12-16T04:38:48.356Z",
-  "total_items": 1972,
+  "last_updated": "2026-12-17T05:33:45.171Z",
+  "total_items": 1975,
   "items": [
+    {
+      "id": "google-deepmind-how-gemini-4-is-helping-scientists-accelerate-their-research",
+      "date": "2026-12-W03",
+      "year": "2026",
+      "month": "12",
+      "week": "3",
+      "type": "news",
+      "org": "Google DeepMind",
+      "title": "How Gemini 4 is helping scientists accelerate their research",
+      "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+      "bullets": [
+        {
+          "text": "Google Antigravity에서 Gemini 4를 쓴 과학 연구 사례 공개, Stanford 물리학자 Patrick Hayden이 3D passive quantum memory 가능성을 증명하고 Lean 4로 formal verification",
+          "level": 1
+        },
+        {
+          "text": "Gemini agent가 CASP17 15개 target에서 AlphaFold 3의 평균 TM-score를 0.66에서 0.84로 향상, 800개 이상 enzyme 설계와 wet-lab 검증 진행",
+          "level": 1
+        },
+        {
+          "text": "많이 인용되는 open-source 시뮬레이터 10개 중 9개를 가속해 63개 PR merge, 평균 최대 54% 실행 시간 단축",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "hugging-face-tokenizers-v100-faster-correct-everywhere",
+      "date": "2026-12-W03",
+      "year": "2026",
+      "month": "12",
+      "week": "3",
+      "type": "dev",
+      "org": "Hugging Face",
+      "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+      "url": "https://huggingface.co/blog/tokenizers-v1-release",
+      "bullets": [
+        {
+          "text": "Hugging Face tokenizers 첫 v1 정식 릴리즈, SIMD pre-tokenizer, perfect hashing vocabulary lookup, BPE merge cache 등으로 0.23 대비 최대 50배 빠른 encode",
+          "level": 1
+        },
+        {
+          "text": "Hub 인기 tokenizer 3,611개를 0.23.3과 비교한 parity 검사에서 99.99% encode가 동일 ids, 차이는 BERT 계열의 일부 희귀 문자에 한정",
+          "level": 1
+        },
+        {
+          "text": "WebAssembly bindings(tokenizers-wasm, 2MB 미만) 추가로 browser와 edge 실행 지원, Python, Rust, Node.js 등 16개 플랫폼용 사전 빌드 제공",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "google-deepmind-pushing-the-frontier-of-natural-conversations-with-gemini-live-1-and-gemini-live-dup",
+      "date": "2026-12-W03",
+      "year": "2026",
+      "month": "12",
+      "week": "3",
+      "type": "news",
+      "org": "Google DeepMind",
+      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+      "bullets": [
+        {
+          "text": "Google DeepMind, 실시간 음성과 영상 대화 모델 Gemini Live 1과 첫 full-duplex 모델 Gemini Live Duplex 1 공개",
+          "level": 1
+        },
+        {
+          "text": "Duplex 1은 듣고 보고 말하기를 동시에 수행해 맞장구, 끼어들기, 실시간 반박 가능, Artificial Analysis Speech-to-Speech Index에서 Duplex 1이 1위, Live 1이 3위",
+          "level": 1
+        },
+        {
+          "text": "Live 1은 70개 이상 언어와 2000개 이상 voice 지원, 두 모델 모두 Google AI Studio와 Live Interactions API로 제공, Duplex 1은 영어 위주 최적화",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "meta-thanks-for-failing-better-test-time-search-from-wrong-attempts",
       "date": "2026-12-W03",
@@ -46390,9 +46468,9 @@
     }
   ],
   "stats": {
-    "total": 1972,
+    "total": 1975,
     "paper": 1114,
-    "dev": 773,
-    "news": 85
+    "dev": 774,
+    "news": 87
   }
 }
