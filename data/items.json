@@ -1,8 +1,60 @@
 {
   "version": 1,
-  "last_updated": "2026-12-17T05:33:45.171Z",
-  "total_items": 1975,
+  "last_updated": "2026-12-18T05:03:11.933Z",
+  "total_items": 1977,
   "items": [
+    {
+      "id": "google-deepmind-introducing-embeddinggemma-for-biomedicine",
+      "date": "2026-12-W03",
+      "year": "2026",
+      "month": "12",
+      "week": "3",
+      "type": "news",
+      "org": "Google DeepMind",
+      "title": "Introducing EmbeddingGemma for Biomedicine",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "bullets": [
+        {
+          "text": "의료 영상, 임상 텍스트, single-cell 유전자 발현을 하나의 768차원 embedding space로 묶는 open 경량 multimodal embedding 모델 공개",
+          "level": 1
+        },
+        {
+          "text": "텍스트 전용 270M, 텍스트와 이미지 440M encoder 선택 사용, 8,192 token context, model card의 주요 biomedical 벤치마크 33개 중 32개에서 baseline 상회",
+          "level": 1
+        },
+        {
+          "text": "MedGemma 2와 함께 병원 내부나 오프라인에서 RAG 구성 가능, 상위 5개 기록 검색만으로 합성 건강 기록 QA 정확도 95.0% 도달",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "mistral-ai-mistral-5-nano-and-flash",
+      "date": "2026-12-W03",
+      "year": "2026",
+      "month": "12",
+      "week": "3",
+      "type": "news",
+      "org": "Mistral AI",
+      "title": "Mistral 5. Nano and Flash",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "bullets": [
+        {
+          "text": "Mistral AI, NVIDIA Nemotron 팀과 공동 pre-training한 open-weight 모델 Mistral 5 Nano(95B, 7B active)와 Flash(422B, 24B active) preview 공개",
+          "level": 1
+        },
+        {
+          "text": "Flash는 Artificial Analysis Intelligence Index 40.4로 DeepSeek, GLM, Qwen 최신 모델과 비슷한 수준, Nano는 Hopper GPU 한 장으로 구동",
+          "level": 1
+        },
+        {
+          "text": "학습에서 제외한 사내 monorepo PR 200건 coding 평가에서 Flash 77% 해결(Mistral Large 4는 60%), 라이선스는 대형 기업과 호스팅 업체에 제한을 둔 modified MIT",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "google-deepmind-how-gemini-4-is-helping-scientists-accelerate-their-research",
       "date": "2026-12-W03",
@@ -46468,9 +46520,9 @@
     }
   ],
   "stats": {
-    "total": 1975,
+    "total": 1977,
     "paper": 1114,
     "dev": 774,
-    "news": 87
+    "news": 89
   }
 }
