@@ -79,7 +79,7 @@
 .cand.nothumb{grid-template-columns:minmax(0,1fr)}
 .cand .thumb{aspect-ratio:4/3}
 .cand .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--sub)}
-.cand .org{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.4;margin:8px 0 0;overflow-wrap:anywhere}
+.cand .org{font-size:14.5px;font-weight:600;color:var(--blue);line-height:1.4;margin:8px 0 0;overflow-wrap:anywhere}
 .cand .rec{margin-left:auto;font-size:12px;font-weight:500;border-radius:6px;padding:1px 8px;background:var(--pill);color:var(--sub)}
 .cand .rec.post{background:var(--blue-soft);color:var(--blue)}
 .cand h2{font-size:17px;font-weight:600;line-height:1.4;margin:6px 0 10px}
@@ -87,9 +87,11 @@
 .cand h2 a{text-decoration:none;color:var(--ink)}
 .cand h2 a:hover{text-decoration:underline;text-underline-offset:3px}
 .cand h2 a::after{content:" ↗";font-size:13px;color:var(--faint)}
-.cand dl{display:grid;grid-template-columns:36px minmax(0,1fr);gap:5px 12px;margin:0;font-size:14.5px}
-.cand dt{font-size:12.5px;font-weight:600;color:var(--sub);padding-top:2px}
-.cand dd{margin:0;color:var(--text)}
+.cand .pts{margin:0;padding-left:18px;font-size:14.5px;color:var(--text)}
+.cand .pts li+li{margin-top:4px}
+.cand .pts li::marker{color:var(--faint)}
+.cand .caut{margin:8px 0 0;font-size:13.5px;color:var(--warn-ink)}
+.cand .caut b{font-weight:600;margin-right:6px}
 .cand .act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .cand .act select{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:8px;padding:5px 8px}
 .cand .act label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text);cursor:pointer}
@@ -407,6 +409,8 @@ function initWidgets(){
 }
 
 /* ── review (후보 검토) ── */
+/* 후보 요약 불릿: points(1~3줄)가 기본, 이전 형식(what, key)은 그대로 불릿으로. why는 표시하지 않는다 */
+const candPoints=c=>(Array.isArray(c.points)&&c.points.length?c.points:[c.what,c.key]).filter(p=>typeof p==="string"&&p.trim());
 const REASONS=[["too_niche","너무 좁음"],["incremental","점진적 업데이트"],["duplicate_topic","주제 중복"],["off_domain","관심 밖"],["low_quality","품질 낮음"],["quota","분량 초과"],["other","기타"]];
 let dbPromise=null;
 function getDb(){ if(!dbPromise) dbPromise=(window.claude&&claude.use)?claude.use("db").catch(()=>null):Promise.resolve(null); return dbPromise; }
@@ -486,7 +490,8 @@ async function renderReview(date){
             <div class="meta"><span>${esc(CAT[c.category]||c.category)}</span>${c.published?`<span>${esc(c.published)}</span>`:""}${c.signals?.hf_upvotes!=null?`<span>HF upvotes ${esc(c.signals.hf_upvotes)}</span>`:""}<span class="rec ${c.recommend==="post"?"post":""}">${c.recommend==="post"?"게시":"넘김"} 추천</span></div>
             ${c.org?`<p class="org">${esc(c.org)}</p>`:""}
             <h2><a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.title)}</a></h2>
-            <dl>${[["무엇",c.what],["핵심",c.key],["왜",c.why],["주의",c.caution]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+            ${candPoints(c).length?`<ul class="pts">${candPoints(c).map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}
+            ${c.caution?`<p class="caut"><b>주의</b>${esc(c.caution)}</p>`:""}
             <div class="act">
               <div class="seg" role="group" aria-label="판단">${[["post","게시"],["skip","넘김"],["later","보류"]].map(([v,l])=>`<button type="button" class="p" data-cid="${esc(c.cid)}" data-dec="${v}" aria-pressed="${d.decision===v}" ${locked?"disabled":""}>${l}</button>`).join("")}</div>
               ${d.decision==="post"?`<button type="button" class="deep" role="switch" data-cid="${esc(c.cid)}" data-deep aria-checked="${d.deep!==false}" ${locked?"disabled":""}><i aria-hidden="true"></i>상세</button>`:""}
