@@ -1,8 +1,60 @@
 {
   "version": 1,
-  "last_updated": "2026-12-18T05:03:11.933Z",
-  "total_items": 1977,
+  "last_updated": "2026-12-19T10:17:25.329Z",
+  "total_items": 1979,
   "items": [
+    {
+      "id": "google-deepmind-introducing-gemini-helium",
+      "date": "2026-12-W03",
+      "year": "2026",
+      "month": "12",
+      "week": "3",
+      "type": "news",
+      "org": "Google DeepMind",
+      "title": "Introducing Gemini Helium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "bullets": [
+        {
+          "text": "대량 작업과 parallel subagent 실행을 겨냥한 빠르고 저렴한 Gemini 모델 공개, Gemini API, AI Studio, Gemini 앱에 바로 제공",
+          "level": 1
+        },
+        {
+          "text": "기본 thinking 설정에서 Gemini Hydrogen과 같은 지능 점수를 output token 40% 이상 적게 써서 달성, Artificial Analysis Intelligence Index 55(Hydrogen 50)",
+          "level": 1
+        },
+        {
+          "text": "입력 $1.50, 출력 $7.50 (100만 token당), 1M token context, 큰 모델이 계획하고 Helium이 subagent로 실행하는 구성 제안",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "openai-introducing-gpt-live-12-with-full-duplex-video",
+      "date": "2026-12-W03",
+      "year": "2026",
+      "month": "12",
+      "week": "3",
+      "type": "news",
+      "org": "OpenAI",
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "bullets": [
+        {
+          "text": "GPT-Live-1의 full-duplex audio 구조를 실시간 video로 확장해 듣기, 말하기, 보기를 동시에 처리하는 음성 모델 공개",
+          "level": 1
+        },
+        {
+          "text": "ChatGPT 유료 플랜 기본 음성 모델로 live video와 화면 공유 지원, OpenAI API에도 full-duplex video와 응답 속도를 조절하는 speech_eagerness 파라미터 제공",
+          "level": 1
+        },
+        {
+          "text": "자체 비교에서 video benchmark 5개 중 4개, voice benchmark 5개 중 4개에서 최고 또는 동률, 빠른 동작이나 작은 글씨를 놓치는 한계 명시",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "google-deepmind-introducing-embeddinggemma-for-biomedicine",
       "date": "2026-12-W03",
@@ -46520,9 +46572,9 @@
     }
   ],
   "stats": {
-    "total": 1977,
+    "total": 1979,
     "paper": 1114,
     "dev": 774,
-    "news": 89
+    "news": 91
   }
 }
