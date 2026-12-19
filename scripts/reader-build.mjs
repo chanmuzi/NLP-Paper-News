@@ -28,6 +28,17 @@ function checkDepth(f, it) {
   return out;
 }
 
+// 후보 카드 검사. 새 형식은 points(1~3줄 불릿), 이전 형식(what, key, why)은 what만 있으면 통과.
+function checkCandidate(f, c) {
+  const id = c.cid || '?';
+  const out = ['cid', 'category', 'title', 'url', 'recommend'].filter((k) => !c[k]).map((k) => `${f}: ${id} missing ${k}`);
+  if (c.points !== undefined) {
+    const ok = Array.isArray(c.points) && c.points.length >= 1 && c.points.length <= 3 && c.points.every((p) => typeof p === 'string' && p.trim());
+    if (!ok) out.push(`${f}: ${id} points must be 1~3 non-empty strings`);
+  } else if (!c.what) out.push(`${f}: ${id} missing points`);
+  return out;
+}
+
 // class가 cls인 div를 중첩 깊이를 세어 닫는 태그까지 통째로 지운다.
 // 원문 블록 안의 구성(문단만, 그림, 표)에 따라 지워지는 범위가 달라지지 않게 한다.
 function stripDivs(html, cls) {
@@ -77,7 +88,7 @@ const reviewDir = path.join(DATA, 'review');
 const reviews = fs.existsSync(reviewDir) ? fs.readdirSync(reviewDir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map((f) => f.slice(0, 10)).sort().reverse() : [];
 for (const d of reviews) {
   const r = JSON.parse(fs.readFileSync(path.join(reviewDir, `${d}.json`), 'utf8'));
-  for (const c of r.candidates || []) for (const k of ['cid', 'category', 'title', 'url', 'what', 'why', 'recommend']) if (!c[k]) problems.push(`review/${d}.json: ${c.cid || '?'} missing ${k}`);
+  for (const c of r.candidates || []) problems.push(...checkCandidate(`review/${d}.json`, c));
   if (/[·–—]/.test(JSON.stringify(r))) problems.push(`review/${d}.json: forbidden symbol (· – —)`);
 }
 fs.writeFileSync(path.join(DATA, 'index.json'), JSON.stringify({ updated: new Date().toISOString(), reviews, items }, null, 1));
