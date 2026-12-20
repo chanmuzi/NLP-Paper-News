@@ -56,7 +56,7 @@ newsdesk 봇(Orca)이 매일 수행하는 작업 절차. 레포 경로: `/Users/
     "cid": "c1", "category": "paper|news|dev", "title": "원문 제목 그대로", "org": "기관",
     "url": "https://1차 출처", "published": "2026-11-24", "signals": {"hf_upvotes": 68},
     "points": ["무엇인지 한 줄", "핵심 결과나 수치 한 줄"],
-    "caution": "판단에 꼭 필요한 주의 한 줄 (없으면 필드 생략)",
+    "caution": "판단에 참고할 특이사항 한 줄 (없으면 필드 생략)",
     "recommend": "post|skip", "thumb": "/_blob/... (선택)", "thumb_fit": "contain|cover"
   }],
   "excluded": [{"title": "제외한 후보", "reason": "제외 이유 한 줄"}]
@@ -65,9 +65,9 @@ newsdesk 봇(Orca)이 매일 수행하는 작업 절차. 레포 경로: `/Users/
 
 - `points`: 개조식 불릿 1~3줄(빌드가 검사). 무엇인지, 핵심 결과나 수치를 먼저 쓰고, 판단에 도움이 되는 사실이 더 있을 때만 셋째 줄. "무엇", "핵심" 같은 라벨을 붙이지 않는다
 - "왜 볼 만한지"(`why`)는 쓰지 않는다. 추천 근거는 `recommend`와 `points`의 사실로 충분
-- `caution`: 판단을 바꿀 만한 것만 한 줄(자체 평가뿐인 벤치마크, 라이선스 제한, 확인 못 한 핵심 수치, 보류했던 후보 등). 없으면 필드를 넣지 않는다. 습관적으로 채우지 않는다
+- `caution`: 판단에 참고할 특이사항 한 줄(자체 평가뿐인 벤치마크, 라이선스 제한, 확인 못 한 핵심 수치, 외부 논란, 보류했던 후보 등). 경고가 아니라 특이사항이므로 "주의" 같은 라벨이나 경고 어조를 쓰지 않는다. 없으면 필드를 넣지 않는다. 습관적으로 채우지 않는다
 - 각 줄은 개조식 한 줄. 문체 규칙과 절대 규칙(불필요한 텍스트 금지, 금지 기호)을 그대로 지킨다
-- 카드 표시: 윗줄에 분류, `published`, `signals.hf_upvotes`(있을 때만 "HF upvotes N", Hugging Face Daily Papers 추천 수), 추천. 그 아래 `org`(굵게, 강조색), 제목(본문색), `points` 불릿, `caution`(있을 때만 "주의" 한 줄)
+- 카드 표시: 윗줄에 분류, `published`, `signals.hf_upvotes`(있을 때만 "HF upvotes N", Hugging Face Daily Papers 추천 수), 추천. 그 아래 `org`(굵게, 강조색), 제목(본문색), `points` 불릿, 그 아래 `caution`(있을 때만, 라벨 없이 굵은 글씨와 강조색 마커의 불릿 한 줄)
 - 이전 형식(`what`, `key`, `why`) 파일은 `what`, `key`를 불릿으로 보여 주고 `why`는 표시하지 않는다. 새로 만드는 파일은 `points`만 쓴다
 - 썸네일: 논문은 arXiv HTML의 대표 그림, 뉴스는 원문 히어로 캡처. 이미지 업로드는 "리더 > 이미지" 절차와 같다
 
