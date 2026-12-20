@@ -1,8 +1,80 @@
 {
   "version": 1,
-  "last_updated": "2026-12-19T10:20:19.895Z",
-  "total_items": 1980,
+  "last_updated": "2026-12-20T03:02:51.728Z",
+  "total_items": 1982,
   "items": [
+    {
+      "id": "thinking-machines-introducing-inkling-interaction",
+      "date": "2026-12-W03",
+      "year": "2026",
+      "month": "12",
+      "week": "3",
+      "type": "news",
+      "org": "Thinking Machines",
+      "title": "Introducing Inkling Interaction",
+      "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+      "bullets": [
+        {
+          "text": "보고 듣고 말하며 실시간으로 협업하는 interaction 모델 Inkling Interaction 공개",
+          "level": 1
+        },
+        {
+          "text": "Inkling 2 계열, 약 410B total, 11.6B active parameter",
+          "level": 2
+        },
+        {
+          "text": "fork 기반 parallel decoding으로 대화를 이어가면서 여러 agent 작업을 병렬 branch로 실행",
+          "level": 1
+        },
+        {
+          "text": "audio token rate를 20Hz에서 10Hz로 낮추고 full-duplex data를 400B token으로 4배 확대",
+          "level": 1
+        },
+        {
+          "text": "미국 18세 이상 대상 무료 playground 공개, Interaction API는 design partner 대상 preview",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "anthropic-expanding-our-safeguards-on-ai-research",
+      "date": "2026-12-W03",
+      "year": "2026",
+      "month": "12",
+      "week": "3",
+      "type": "news",
+      "org": "Anthropic",
+      "title": "Expanding our safeguards on AI research",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "bullets": [
+        {
+          "text": "다음 Opus 모델부터 LLM pretraining data, tokenizer, architecture, optimizer, scaling 연구 요청 차단",
+          "level": 1
+        },
+        {
+          "text": "차단은 사용자에게 표시되고 이전 Claude 모델로 자동 fallback, RL과 kernel 작업 대부분은 이번 차단 대상 아님",
+          "level": 2
+        },
+        {
+          "text": "Claude Fable 5.2부터 공개 모델의 AI R&D 능력 향상을 늦추는 학습 변경 적용",
+          "level": 1
+        },
+        {
+          "text": "내부 평가에서 honesty, hallucination, 일반 coding 성능은 변경 전 모델과 오차 범위 내",
+          "level": 2
+        },
+        {
+          "text": "compute multiplier 확산, 통제 불가능한 자기 개선, 중국 추격을 위험 근거로 제시",
+          "level": 1
+        },
+        {
+          "text": "내부 연구용 모델은 제한 없음, 모든 frontier 개발사에 적용되는 법적 규제 지지",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "anthropic-rattle",
       "date": "2026-12-W03",
@@ -46598,9 +46670,9 @@
     }
   ],
   "stats": {
-    "total": 1980,
+    "total": 1982,
     "paper": 1114,
     "dev": 775,
-    "news": 91
+    "news": 93
   }
 }
