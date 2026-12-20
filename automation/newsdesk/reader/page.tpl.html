@@ -90,8 +90,8 @@
 .cand .pts{margin:0;padding-left:18px;font-size:14.5px;color:var(--text)}
 .cand .pts li+li{margin-top:4px}
 .cand .pts li::marker{color:var(--faint)}
-.cand .caut{margin:8px 0 0;font-size:13.5px;color:var(--warn-ink)}
-.cand .caut b{font-weight:600;margin-right:6px}
+.cand .pts li.ex{font-weight:600;color:var(--ink)}
+.cand .pts li.ex::marker{color:var(--blue)}
 .cand .act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .cand .act select{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:8px;padding:5px 8px}
 .cand .act label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text);cursor:pointer}
@@ -410,6 +410,8 @@ function initWidgets(){
 
 /* ── review (후보 검토) ── */
 /* 후보 요약 불릿: points(1~3줄)가 기본, 이전 형식(what, key)은 그대로 불릿으로. why는 표시하지 않는다 */
+/* 특이사항(caution) 한 줄: 라벨 없이 불릿 맨 아래 강조 불릿으로 */
+const candNote=c=>typeof c.caution==="string"&&c.caution.trim()?c.caution:"";
 const candPoints=c=>(Array.isArray(c.points)&&c.points.length?c.points:[c.what,c.key]).filter(p=>typeof p==="string"&&p.trim());
 const REASONS=[["too_niche","너무 좁음"],["incremental","점진적 업데이트"],["duplicate_topic","주제 중복"],["off_domain","관심 밖"],["low_quality","품질 낮음"],["quota","분량 초과"],["other","기타"]];
 let dbPromise=null;
@@ -490,8 +492,7 @@ async function renderReview(date){
             <div class="meta"><span>${esc(CAT[c.category]||c.category)}</span>${c.published?`<span>${esc(c.published)}</span>`:""}${c.signals?.hf_upvotes!=null?`<span>HF upvotes ${esc(c.signals.hf_upvotes)}</span>`:""}<span class="rec ${c.recommend==="post"?"post":""}">${c.recommend==="post"?"게시":"넘김"} 추천</span></div>
             ${c.org?`<p class="org">${esc(c.org)}</p>`:""}
             <h2><a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.title)}</a></h2>
-            ${candPoints(c).length?`<ul class="pts">${candPoints(c).map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}
-            ${c.caution?`<p class="caut"><b>주의</b>${esc(c.caution)}</p>`:""}
+            ${candPoints(c).length||candNote(c)?`<ul class="pts">${candPoints(c).map(p=>`<li>${esc(p)}</li>`).join("")}${candNote(c)?`<li class="ex">${esc(candNote(c))}</li>`:""}</ul>`:""}
             <div class="act">
               <div class="seg" role="group" aria-label="판단">${[["post","게시"],["skip","넘김"],["later","보류"]].map(([v,l])=>`<button type="button" class="p" data-cid="${esc(c.cid)}" data-dec="${v}" aria-pressed="${d.decision===v}" ${locked?"disabled":""}>${l}</button>`).join("")}</div>
               ${d.decision==="post"?`<button type="button" class="deep" role="switch" data-cid="${esc(c.cid)}" data-deep aria-checked="${d.deep!==false}" ${locked?"disabled":""}><i aria-hidden="true"></i>상세</button>`:""}
