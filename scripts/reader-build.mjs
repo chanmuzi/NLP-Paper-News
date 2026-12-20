@@ -29,6 +29,7 @@ function checkDepth(f, it) {
 }
 
 // 후보 카드 검사. 새 형식은 points(1~3줄 불릿), 이전 형식(what, key, why)은 what만 있으면 통과.
+// caution(특이사항 한 줄)은 있으면 비지 않은 문자열.
 function checkCandidate(f, c) {
   const id = c.cid || '?';
   const out = ['cid', 'category', 'title', 'url', 'recommend'].filter((k) => !c[k]).map((k) => `${f}: ${id} missing ${k}`);
@@ -36,6 +37,7 @@ function checkCandidate(f, c) {
     const ok = Array.isArray(c.points) && c.points.length >= 1 && c.points.length <= 3 && c.points.every((p) => typeof p === 'string' && p.trim());
     if (!ok) out.push(`${f}: ${id} points must be 1~3 non-empty strings`);
   } else if (!c.what) out.push(`${f}: ${id} missing points`);
+  if (c.caution !== undefined && !(typeof c.caution === 'string' && c.caution.trim())) out.push(`${f}: ${id} caution must be a non-empty string (omit when none)`);
   return out;
 }
 
