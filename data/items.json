@@ -1,8 +1,46 @@
 {
   "version": 1,
-  "last_updated": "2026-12-22T04:50:19.068Z",
-  "total_items": 1983,
+  "last_updated": "2026-12-22T05:02:49.341Z",
+  "total_items": 1984,
   "items": [
+    {
+      "id": "anthropic-introducing-claude-opus-56-and-claude-sonnet-56",
+      "date": "2026-12-W04",
+      "year": "2026",
+      "month": "12",
+      "week": "4",
+      "type": "news",
+      "org": "Anthropic",
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "bullets": [
+        {
+          "text": "Opus 5.6과 Sonnet 5.6 동시 출시, token당 가격은 이전 모델과 동일",
+          "level": 1
+        },
+        {
+          "text": "Sonnet 5.6은 claude.ai Free plan의 새 기본 모델",
+          "level": 2
+        },
+        {
+          "text": "Opus 5.6은 Terminal-Bench 4.1 73.0%, FrontierCode 2.0 57.6%로 Opus 5.5와 GPT-6.3 Astra 상회",
+          "level": 1
+        },
+        {
+          "text": "vision과 공간 인식이 향상되어 simulation, front-end, 3D 모델 제작과 computer use 성능 개선",
+          "level": 1
+        },
+        {
+          "text": "biology, cybersecurity, cryptography, LLM pretraining 관련 일부 요청을 이전 모델로 넘기는 safeguard 적용",
+          "level": 1
+        },
+        {
+          "text": "LLM pretraining classifier는 Opus 5.6에만 적용",
+          "level": 2
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "scale-ai-feal-the-first-exam-for-agentic-laboratories",
       "date": "2026-12-W04",
@@ -46708,9 +46746,9 @@
     }
   ],
   "stats": {
-    "total": 1983,
+    "total": 1984,
     "paper": 1115,
     "dev": 775,
-    "news": 93
+    "news": 94
   }
 }
