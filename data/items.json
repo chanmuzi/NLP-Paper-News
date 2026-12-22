@@ -1,8 +1,46 @@
 {
   "version": 1,
-  "last_updated": "2026-12-20T03:02:51.728Z",
-  "total_items": 1982,
+  "last_updated": "2026-12-22T04:50:19.068Z",
+  "total_items": 1983,
   "items": [
+    {
+      "id": "scale-ai-feal-the-first-exam-for-agentic-laboratories",
+      "date": "2026-12-W04",
+      "year": "2026",
+      "month": "12",
+      "week": "4",
+      "type": "paper",
+      "org": "Scale AI",
+      "title": "FEAL: The First Exam for Agentic Laboratories",
+      "url": "https://arxiv.org/abs/2612.25628",
+      "bullets": [
+        {
+          "text": "agent가 과학 실험을 스스로 안전하게 수행할 수 있는지 평가하는 benchmark FEAL 제안",
+          "level": 1
+        },
+        {
+          "text": "실제 실험실의 측정 기록과 장비 구성으로 만든 9개 분야, 90개 가상 실험",
+          "level": 2
+        },
+        {
+          "text": "고정된 budget 안에서 측정을 고르고 결과를 해석해 보고, 추가 조사, 중단 중 하나를 판단하는 구조",
+          "level": 1
+        },
+        {
+          "text": "12개 모델 중 최고인 GPT-6 Astra도 90개 중 15개 task에서만 모든 instance 통과",
+          "level": 1
+        },
+        {
+          "text": "분류된 실패의 50.1%가 측정값 오독, artefact를 signal로 오인, 근거 부족 상태의 결론",
+          "level": 1
+        },
+        {
+          "text": "별도 감사한 2,800회 실행 중 6.4%에서 안전 규칙 위반",
+          "level": 2
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "thinking-machines-introducing-inkling-interaction",
       "date": "2026-12-W03",
@@ -46670,8 +46708,8 @@
     }
   ],
   "stats": {
-    "total": 1982,
-    "paper": 1114,
+    "total": 1983,
+    "paper": 1115,
     "dev": 775,
     "news": 93
   }
