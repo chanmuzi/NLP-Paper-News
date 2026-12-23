@@ -1,8 +1,76 @@
 {
   "version": 1,
-  "last_updated": "2026-12-22T05:02:49.341Z",
-  "total_items": 1984,
+  "last_updated": "2026-12-23T04:32:22.021Z",
+  "total_items": 1986,
   "items": [
+    {
+      "id": "meta-muse-glimmer-15-pushing-the-frontier-of-local-agentic-models",
+      "date": "2026-12-W04",
+      "year": "2026",
+      "month": "12",
+      "week": "4",
+      "type": "news",
+      "org": "Meta",
+      "title": "Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models",
+      "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "bullets": [
+        {
+          "text": "단일 소비자용 GPU에서 실행되는 30B dense 멀티모달 모델을 Apache 2.0으로 공개",
+          "level": 1
+        },
+        {
+          "text": "DeepSWE v1.1 74.1, Terminal-Bench 4.1 34.9로 Qwen4-35B-A3B(63.0, 21.2)를 상회",
+          "level": 1
+        },
+        {
+          "text": "INT4와 NVFP4 checkpoint, DFlash-2 drafter로 로컬 추론 메모리 절감과 속도 향상",
+          "level": 1
+        },
+        {
+          "text": "4-bit KV cache 적용 시 RAM 32GB로 1M context 유지",
+          "level": 2
+        },
+        {
+          "text": "PyTorch 기반 오픈소스 로컬 추론 엔진 muse-inference 함께 공개",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "moonshot-ai-meet-kimi-k32-flash-our-first-flash-model-for-everyday-work",
+      "date": "2026-12-W04",
+      "year": "2026",
+      "month": "12",
+      "week": "4",
+      "type": "news",
+      "org": "Moonshot AI",
+      "title": "Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work",
+      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+      "bullets": [
+        {
+          "text": "속도와 비용 효율에 맞춘 Kimi의 첫 Flash 모델 공개, 1M context와 이미지, 비디오 입력 지원",
+          "level": 1
+        },
+        {
+          "text": "APEX-Agents 76.2, GDP.pdf 49.0으로 GPT-6.2 Sol과 Claude Opus 5.5를 상회, 코딩 평가는 대부분 두 모델보다 낮은 점수",
+          "level": 1
+        },
+        {
+          "text": "K3.1 Pro가 계획을 맡고 K3.2 Flash가 병렬 subagent로 실행하는 조합 제안",
+          "level": 1
+        },
+        {
+          "text": "Kimi 앱, Kimi Work, Kimi Code에서 바로 제공, API와 open weights는 몇 주 안에 공개 예정",
+          "level": 1
+        },
+        {
+          "text": "API 가격은 1M tokens당 입력 $0.30, 출력 $1.20",
+          "level": 2
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "anthropic-introducing-claude-opus-56-and-claude-sonnet-56",
       "date": "2026-12-W04",
@@ -46746,9 +46814,9 @@
     }
   ],
   "stats": {
-    "total": 1984,
+    "total": 1986,
     "paper": 1115,
     "dev": 775,
-    "news": 94
+    "news": 96
   }
 }
