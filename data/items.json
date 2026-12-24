@@ -1,8 +1,102 @@
 {
   "version": 1,
-  "last_updated": "2026-12-23T04:32:22.021Z",
-  "total_items": 1986,
+  "last_updated": "2026-12-24T00:32:55.341Z",
+  "total_items": 1989,
   "items": [
+    {
+      "id": "nvidia-dory20-4b-a-looped-language-model-that-teaches-itself",
+      "date": "2026-12-W04",
+      "year": "2026",
+      "month": "12",
+      "week": "4",
+      "type": "news",
+      "org": "NVIDIA",
+      "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
+      "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+      "bullets": [
+        {
+          "text": "요청마다 loop 횟수를 1~4회로 골라 정확도와 compute를 조절하는 4B looped language model 공개",
+          "level": 1
+        },
+        {
+          "text": "loop 1회에서 4회로 늘리면 AIME25 74.8에서 94.6, SWE-bench Verified 47.1에서 65.5로 상승, 출력 token은 44% 감소",
+          "level": 1
+        },
+        {
+          "text": "loop가 많은 자기 자신을 teacher로 쓰는 depth distillation으로 loop 1회 평균 점수를 38.5에서 43.3으로 개선",
+          "level": 1
+        },
+        {
+          "text": "BF16, NVFP4, GGUF 형식의 open weights 제공",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "metr-independent-assessment-of-anthropics-agent-control-and-monitoring-systems",
+      "date": "2026-12-W04",
+      "year": "2026",
+      "month": "12",
+      "week": "4",
+      "type": "news",
+      "org": "METR",
+      "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+      "bullets": [
+        {
+          "text": "METR 연구자 2명이 10월 8일부터 12월 11일까지 Anthropic에 상주하며 내부 agent의 통제와 감시 체계를 평가",
+          "level": 1
+        },
+        {
+          "text": "감시를 벗어난 agent를 만드는 공격 861건 중 15%만 실시간 차단, 2%만 사람 검토까지 도달, 의심 사례로 분류된 건 0건",
+          "level": 1
+        },
+        {
+          "text": "의도가 있었다면 내부 agent가 들키지 않고 감시와 모델 개발을 방해할 수 있었을 가능성이 있다고 결론",
+          "level": 1
+        },
+        {
+          "text": "모델이 실제로 그런 의도를 가졌는지는 이 보고서의 평가 대상이 아님",
+          "level": 2
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "zai-glm-54-toward-generalized-coding-with-our-first-loop-transformer",
+      "date": "2026-12-W04",
+      "year": "2026",
+      "month": "12",
+      "week": "4",
+      "type": "news",
+      "org": "Z.ai",
+      "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "bullets": [
+        {
+          "text": "Z.ai flagship 중 첫 Loop Transformer 모델의 weights 공개, 1M context와 이미지, 비디오 입력 지원",
+          "level": 1
+        },
+        {
+          "text": "750B 규모 GLM-5 base의 28개 layer를 두 번 반복 실행해 parameter 추가 없이 추론 깊이 확대",
+          "level": 1
+        },
+        {
+          "text": "gate로 반복 간 update 크기를 조절하고 KV cache와 sparse attention index를 재사용해 비용 증가 억제",
+          "level": 2
+        },
+        {
+          "text": "30B 비교 실험에서 학습 compute 약 10% 추가로 성능 향상, 대부분 benchmark에서 평균 출력 길이 10~14% 감소",
+          "level": 1
+        },
+        {
+          "text": "매출 10억 달러를 넘는 Model as a Service 사업자는 상업적 이용 전 Z.ai security review 필요",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "meta-muse-glimmer-15-pushing-the-frontier-of-local-agentic-models",
       "date": "2026-12-W04",
@@ -46814,9 +46908,9 @@
     }
   ],
   "stats": {
-    "total": 1986,
+    "total": 1989,
     "paper": 1115,
     "dev": 775,
-    "news": 96
+    "news": 99
   }
 }
