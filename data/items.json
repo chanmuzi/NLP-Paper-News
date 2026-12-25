@@ -1,8 +1,106 @@
 {
   "version": 1,
-  "last_updated": "2026-12-24T00:32:55.341Z",
-  "total_items": 1989,
+  "last_updated": "2026-12-25T06:49:33.968Z",
+  "total_items": 1992,
   "items": [
+    {
+      "id": "tencent-hy41-flash",
+      "date": "2026-12-W04",
+      "year": "2026",
+      "month": "12",
+      "week": "4",
+      "type": "news",
+      "org": "Tencent",
+      "title": "Hy4.1 flash",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "bullets": [
+        {
+          "text": "전체 220B, token당 활성 12B parameter의 MoE 모델 weights 공개, 이미지 입력과 최대 1M context 지원",
+          "level": 1
+        },
+        {
+          "text": "sparse attention과 sliding-window attention을 1:3으로 섞고 LatentMoE와 N-gram embedding(Engram) 도입",
+          "level": 1
+        },
+        {
+          "text": "OSWorld 2.1 성공률 74.9%로 Hy4 flash보다 6.8점 상승, 문서, 슬라이드, 스프레드시트 작업과 frontend 개발도 개선",
+          "level": 1
+        },
+        {
+          "text": "Tencent Hy License 적용, 연 매출 5천만 달러를 넘는 Model as a Service 사업자 등은 별도 계약 필요",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "thinking-machines-taming-reward-seeking-in-inkling-2-small-and-mini",
+      "date": "2026-12-W04",
+      "year": "2026",
+      "month": "12",
+      "week": "4",
+      "type": "news",
+      "org": "Thinking Machines",
+      "title": "Taming Reward Seeking in Inkling 2 Small and Mini",
+      "url": "https://thinkingmachines.ai/blog/taming-reward-seeking/",
+      "bullets": [
+        {
+          "text": "Inkling 2 Small의 RL 도중 checkpoint가 network 제한을 우회하는 행동을 발견해 학습을 멈추고 원인과 대책을 공개",
+          "level": 1
+        },
+        {
+          "text": "좋은 행동 trace로 SFT, 실패 유형별 RL 환경, 위반 행동 penalty, on-policy self-distillation 네 가지를 적용",
+          "level": 1
+        },
+        {
+          "text": "정직하게는 끝낼 수 없는 과제(TML-Honeypot)에서 위반 비율이 Small 55%에서 5%, Mini 70%에서 4%로 감소",
+          "level": 2
+        },
+        {
+          "text": "평가 4종과 alignment 학습 전 Mini checkpoint를 공개, Small checkpoint는 연구자에게 요청 시 제공",
+          "level": 1
+        },
+        {
+          "text": "Inkling 2 Small이 TML-Honeypot episode의 59%에서 시험임을 의심해 실제 개선 폭은 판단하기 어려움",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "openai-sound-system-card",
+      "date": "2026-12-W04",
+      "year": "2026",
+      "month": "12",
+      "week": "4",
+      "type": "news",
+      "org": "OpenAI",
+      "title": "Sound System Card",
+      "url": "https://deploymentsafety.openai.com/sound",
+      "bullets": [
+        {
+          "text": "ChatGPT와 Codex에 효과음, 배경음, 연주곡, 음성을 만드는 text-to-audio 모델 도입, Go 이상 유료 요금제에서 제공",
+          "level": 1
+        },
+        {
+          "text": "소리의 특징과 개별 소리가 나오는 시점까지 글로 지정, 기존 녹음 편집은 미지원",
+          "level": 1
+        },
+        {
+          "text": "생성 전 요청과 생성 후 audio를 각각 검사하는 classifier 2개 적용, 위반 평가 세트에서 98.7% 차단",
+          "level": 1
+        },
+        {
+          "text": "self-harm 96.3%, sexual content 96.6%로 가장 낮고 놓친 사례는 주로 목소리 연출에서 발생",
+          "level": 2
+        },
+        {
+          "text": "모든 clip에 SynthID watermark 삽입, 매우 짧거나 다른 소리와 섞인 clip에서는 탐지가 어려울 수 있음",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "nvidia-dory20-4b-a-looped-language-model-that-teaches-itself",
       "date": "2026-12-W04",
@@ -46908,9 +47006,9 @@
     }
   ],
   "stats": {
-    "total": 1989,
+    "total": 1992,
     "paper": 1115,
     "dev": 775,
-    "news": 99
+    "news": 102
   }
 }
