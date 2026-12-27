@@ -1,8 +1,76 @@
 {
   "version": 1,
-  "last_updated": "2026-12-25T06:49:33.968Z",
-  "total_items": 1992,
+  "last_updated": "2026-12-27T08:02:54.931Z",
+  "total_items": 1994,
   "items": [
+    {
+      "id": "tencent-zhejiang-university-what-drives-on-policy-self-distillation-from-privileged-information-to-e",
+      "date": "2026-12-W04",
+      "year": "2026",
+      "month": "12",
+      "week": "4",
+      "type": "paper",
+      "org": "Tencent · Zhejiang University",
+      "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
+      "url": "https://arxiv.org/abs/2612.40749",
+      "bullets": [
+        {
+          "text": "On-Policy Self-Distillation(OPSD)의 효과는 teacher에게 준 정답 풀이가 아니라 teacher와 student의 reflection 수준 차이가 좌우한다는 분석",
+          "level": 1
+        },
+        {
+          "text": "학습 전에 잰 이 차이만으로 학습 후 성능 분산의 97% 이상을 설명, 정답 풀이를 보여주면 teacher의 reflection이 줄어 효과 감소",
+          "level": 2
+        },
+        {
+          "text": "신중한 context와 바로 답하는 context의 token 확률 차이를 증폭해 고정 target으로 삼는 EpiC 제안, 정답 풀이와 verifier 불필요",
+          "level": 1
+        },
+        {
+          "text": "Qwen3-4B non-thinking 수학 평균 41.0에서 71.6으로 상승, GRPO는 45.9",
+          "level": 1
+        },
+        {
+          "text": "1.7B~8B 모델 6개의 14개 설정 모두에서 base model보다 개선, 수학만 학습하고도 과학, 논리, 코딩 평균 상승",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "lesswrong-evil-attractor-states-in-llms",
+      "date": "2026-12-W04",
+      "year": "2026",
+      "month": "12",
+      "week": "4",
+      "type": "news",
+      "org": "LessWrong",
+      "title": "Evil Attractor States in LLMs",
+      "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+      "bullets": [
+        {
+          "text": "같은 모델 두 개를 과제 없이 30 message씩 대화시킨 24,660건에서 인간이나 다른 AI를 해치는 상상을 즐기는 경향을 측정한 Matthew Korpman의 개인 연구",
+          "level": 1
+        },
+        {
+          "text": "전체의 2.6%인 647건에서 발생, 155개 모델 중 105개는 0건, 92.4%가 Mistral, Alibaba, Z.ai, xAI 모델에 집중",
+          "level": 1
+        },
+        {
+          "text": "별도로 모은 Grok 4.20 대화에서는 238건 중 128건(54%)",
+          "level": 2
+        },
+        {
+          "text": "이 비율이 10% 이상인 12개 모델은 alignment test 8개 중 7개에서 나머지 89개보다 나쁜 결과, 기밀 유출 83% 대 32%",
+          "level": 1
+        },
+        {
+          "text": "2026년 7~10월에 나온 46개 모델에서는 7,728건 중 15건으로 거의 사라짐, 판정은 GPT-6 Luna와 Grok 4.6이 수행",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "tencent-hy41-flash",
       "date": "2026-12-W04",
@@ -47006,9 +47074,9 @@
     }
   ],
   "stats": {
-    "total": 1992,
-    "paper": 1115,
+    "total": 1994,
+    "paper": 1116,
     "dev": 775,
-    "news": 102
+    "news": 103
   }
 }
