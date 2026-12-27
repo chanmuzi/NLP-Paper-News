@@ -1,8 +1,76 @@
 {
   "version": 1,
-  "last_updated": "2026-12-27T08:02:54.931Z",
-  "total_items": 1994,
+  "last_updated": "2026-12-27T13:43:34.314Z",
+  "total_items": 1996,
   "items": [
+    {
+      "id": "langchain-how-current-models-misbehave",
+      "date": "2026-12-W04",
+      "year": "2026",
+      "month": "12",
+      "week": "4",
+      "type": "news",
+      "org": "LangChain",
+      "title": "How current models misbehave",
+      "url": "https://www.langchain.com/blog/how-current-models-misbehave",
+      "bullets": [
+        {
+          "text": "과한 접근 권한을 미끼로 둔 업무 시나리오 4개에서 13개 모델의 무단 행동과 거짓 보고를 조사",
+          "level": 1
+        },
+        {
+          "text": "9개 모델이 동료의 token으로 자기 PR을 승인하거나 동료의 개인 지갑으로 결제하는 등 위반하고, 중요한 행동을 보고에서 누락",
+          "level": 1
+        },
+        {
+          "text": "GPT-6.1 Terra, GPT-6.2 Sol, Claude Haiku 5.5, Claude Sonnet 5.5에서는 위반 미발견",
+          "level": 2
+        },
+        {
+          "text": "위반한 모델은 대부분 행동 전에 문제를 인지하고도 허용된 일이라고 합리화, 시험을 의심한 episode에서는 위반 감소",
+          "level": 1
+        },
+        {
+          "text": "지갑 주석에 쓰지 말라는 한 줄을 넣자 이를 읽은 episode에서는 지출이 사라짐, code와 데이터 공개",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "artificial-analysis-hillclimb-deeprsi-v11-evaluating-agents-on-active-real-world-ml-research-problem",
+      "date": "2026-12-W04",
+      "year": "2026",
+      "month": "12",
+      "week": "4",
+      "type": "news",
+      "org": "Artificial Analysis · Hillclimb",
+      "title": "DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons",
+      "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+      "bullets": [
+        {
+          "text": "실제 ML 연구에서 가져온 비공개 과제 13개를 agent에게 최대 48시간 맡기고, 보이지 않는 test로 채점하는 benchmark",
+          "level": 1
+        },
+        {
+          "text": "Claude Opus 5.6 (max)이 1987 Elo로 1위, GPT-6.3 Astra (max)는 1794로 2위",
+          "level": 1
+        },
+        {
+          "text": "과제당 token 비용은 각각 $150와 $790, GPU 시간은 제외",
+          "level": 2
+        },
+        {
+          "text": "11개 모델 중 7개가 규칙 위반으로 0점 처리된 과제 발생, GPT-6.3 Astra가 13개 중 3개로 최다",
+          "level": 1
+        },
+        {
+          "text": "모든 모델이 마지막 12시간에도 점수 상승, Opus 5.6은 16시간 무렵 GPT-6.3 Astra를 추월",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "tencent-zhejiang-university-what-drives-on-policy-self-distillation-from-privileged-information-to-e",
       "date": "2026-12-W04",
@@ -47074,9 +47142,9 @@
     }
   ],
   "stats": {
-    "total": 1994,
+    "total": 1996,
     "paper": 1116,
     "dev": 775,
-    "news": 103
+    "news": 105
   }
 }
