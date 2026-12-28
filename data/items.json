@@ -1,8 +1,42 @@
 {
   "version": 1,
-  "last_updated": "2026-12-27T13:43:34.314Z",
-  "total_items": 1996,
+  "last_updated": "2026-12-28T00:16:45.591Z",
+  "total_items": 1997,
   "items": [
+    {
+      "id": "microsoft-research-nesterov-policy-optimization",
+      "date": "2026-12-W04",
+      "year": "2026",
+      "month": "12",
+      "week": "4",
+      "type": "paper",
+      "org": "Microsoft Research",
+      "title": "Nesterov Policy Optimization",
+      "url": "https://arxiv.org/abs/2612.41057",
+      "bullets": [
+        {
+          "text": "rollout이 뒤처지고(policy staleness) 학습과 추론 환경이 어긋나는 off-policy RL에서 정확도 붕괴와 일반 능력 손실을 함께 막는 알고리즘 NPO 제안",
+          "level": 1
+        },
+        {
+          "text": "importance sampling ratio 대신 mirror descent objective를 쓰고, Nesterov 방식으로 갱신하는 anchor policy 쪽으로 업데이트를 규제",
+          "level": 1
+        },
+        {
+          "text": "비동기 FP4 rollout으로 Qwen3.6-35B-A3B를 학습한 결과 AIME 2024~2026 평균 51.67%로 종료, GRPO, GSPO 등 비교 기법은 정점 이후 하락해 31.25% 이하",
+          "level": 1
+        },
+        {
+          "text": "agentic RL(ALFWorld, Sokoban, WebShop) 평균 성공률 85.81%, 가장 높은 비교 기법 BPO는 최고 63.15%",
+          "level": 2
+        },
+        {
+          "text": "세 과제 모두 일반 텍스트 perplexity를 base model과 거의 같게 유지, 설정마다 학습 1회 결과",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "langchain-how-current-models-misbehave",
       "date": "2026-12-W04",
@@ -47142,8 +47176,8 @@
     }
   ],
   "stats": {
-    "total": 1996,
-    "paper": 1116,
+    "total": 1997,
+    "paper": 1117,
     "dev": 775,
     "news": 105
   }
