@@ -1,8 +1,42 @@
 {
   "version": 1,
-  "last_updated": "2026-12-28T00:16:45.591Z",
-  "total_items": 1997,
+  "last_updated": "2026-12-29T08:47:35.946Z",
+  "total_items": 1998,
   "items": [
+    {
+      "id": "hanyang-university-lg-electronics-love-an-elephant-write-larger-numbers-subliminal-traces-carry-the-",
+      "date": "2026-12-W05",
+      "year": "2026",
+      "month": "12",
+      "week": "5",
+      "type": "paper",
+      "org": "Hanyang University · LG Electronics",
+      "title": "Love an Elephant, Write Larger Numbers: Subliminal Traces Carry the Meaning of a Trait",
+      "url": "https://arxiv.org/abs/2612.40074",
+      "bullets": [
+        {
+          "text": "subliminal learning처럼 겉보기에 무관한 출력에 남는 trait의 흔적이 trait의 의미까지 담는지 검증한 연구",
+          "level": 1
+        },
+        {
+          "text": "system prompt로 동물 28종 중 하나를 좋아한다고 알려 준 뒤 세 자리 숫자 목록을 이어 쓰게 하면, 무거운 동물일수록 더 큰 숫자를 작성 (log 몸무게와의 상관 Qwen3-4B 0.69, Llama-3.2-3B 0.63)",
+          "level": 1
+        },
+        {
+          "text": "동물 없이 huge, tiny 같은 개념만 주어도 숫자가 커지거나 작아지고, 감정, 색, 날씨는 따뜻함과 강도 순으로 정렬",
+          "level": 2
+        },
+        {
+          "text": "같은 선호를 fine-tuning으로 심으면 동물별 흔적은 남지만 몸무게 순서는 나타나지 않음",
+          "level": 1
+        },
+        {
+          "text": "순서의 출처는 모델이 이미 가진 동물 크기 지식이며, Qwen은 후반부의 소수 attention head, Llama는 마지막 MLP가 숫자로 옮기는 핵심 경로",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "microsoft-research-nesterov-policy-optimization",
       "date": "2026-12-W04",
@@ -47176,8 +47210,8 @@
     }
   ],
   "stats": {
-    "total": 1997,
-    "paper": 1117,
+    "total": 1998,
+    "paper": 1118,
     "dev": 775,
     "news": 105
   }
