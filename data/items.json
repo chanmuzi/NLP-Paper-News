@@ -1,8 +1,76 @@
 {
   "version": 1,
-  "last_updated": "2026-12-29T08:47:35.946Z",
-  "total_items": 1998,
+  "last_updated": "2026-12-31T04:03:16.581Z",
+  "total_items": 2000,
   "items": [
+    {
+      "id": "inclusion-ai-ant-group-llada30-live-listening-speaking-and-delegating-in-real-time-full-duplex",
+      "date": "2026-12-W05",
+      "year": "2026",
+      "month": "12",
+      "week": "5",
+      "type": "paper",
+      "org": "Inclusion AI · Ant Group",
+      "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+      "url": "https://arxiv.org/abs/2612.44721",
+      "bullets": [
+        {
+          "text": "들으면서 동시에 말하고, 검색이나 컴퓨터 조작은 background agent에 맡기는 오픈소스 full-duplex speech-to-speech 모델 (7.9B MoE, active 1.3B)",
+          "level": 1
+        },
+        {
+          "text": "block diffusion으로 여러 token을 미리 쓰고 같은 모델이 autoregressive로 검증하는 self-speculative decoding을 도입해 forward pass당 평균 2.63 token 생성",
+          "level": 1
+        },
+        {
+          "text": "대화 흐름을 평가하는 Conversational Dynamics에서 평균 0.943으로 오픈소스 1위 (GPT-Live 0.973), 사용자가 끼어들면 0.60초 만에 발화 중단",
+          "level": 1
+        },
+        {
+          "text": "tool 위임을 평가하는 Full-Duplex-Bench v3의 Pass@1은 53.0%",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
+    {
+      "id": "naver-cloud-hyperclova-x-omni-orchestrating-helpful-and-reliable-agents-for-real-world-services",
+      "date": "2026-12-W05",
+      "year": "2026",
+      "month": "12",
+      "week": "5",
+      "type": "paper",
+      "org": "NAVER Cloud",
+      "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+      "url": "https://arxiv.org/abs/2612.43893",
+      "bullets": [
+        {
+          "text": "텍스트, 이미지, 비디오, 오디오를 입력받아 텍스트와 tool call로 답하는 agent용 multimodal MoE 모델의 기술 리포트",
+          "level": 1
+        },
+        {
+          "text": "한국 웹사이트 24곳의 과제 692개로 구성한 내부 benchmark K-OnlineWebArena에서 스크린샷만으로 88.3% 완료 (GPT-6.1 Terra 92.2%), 과제당 비용은 0.46센트로 비용을 측정한 6개 모델 중 최저",
+          "level": 1
+        },
+        {
+          "text": "운영자 정책을 system prompt에 적는 것만으로는 부족하다고 보고, harness가 요청의 사실관계를 먼저 정리하게 하여 정책 준수율을 34.4%에서 47.2%로 개선",
+          "level": 1
+        },
+        {
+          "text": "비교 모델 중 최고는 72.9%로 격차가 남아 있음",
+          "level": 2
+        },
+        {
+          "text": "1시간 길이 비디오는 768 frame을 한 번에 읽는 것보다 tool로 탐색하는 편이 정확 (mean IoU 9.0 vs. 34.1)",
+          "level": 1
+        },
+        {
+          "text": "기기용 소형 모델 OMNI Edge와 글을 쓰지 않고 결정만 반환하는 Edge Decisions도 함께 소개, NAVER 서비스와 NAVER Cloud 사업에 적용 예정",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "hanyang-university-lg-electronics-love-an-elephant-write-larger-numbers-subliminal-traces-carry-the-",
       "date": "2026-12-W05",
@@ -47210,8 +47278,8 @@
     }
   ],
   "stats": {
-    "total": 1998,
-    "paper": 1118,
+    "total": 2000,
+    "paper": 1120,
     "dev": 775,
     "news": 105
   }
