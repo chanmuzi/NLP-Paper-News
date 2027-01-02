@@ -1,8 +1,42 @@
 {
   "version": 1,
-  "last_updated": "2026-12-31T04:03:16.581Z",
-  "total_items": 2000,
+  "last_updated": "2027-01-02T09:32:56.240Z",
+  "total_items": 2001,
   "items": [
+    {
+      "id": "qwen-qwen-audio-4-live",
+      "date": "2027-01-W01",
+      "year": "2027",
+      "month": "1",
+      "week": "1",
+      "type": "news",
+      "org": "Qwen",
+      "title": "Qwen-Audio-4-Live",
+      "url": "https://www.qwencloud.com/models/qwen-audio-4-live",
+      "bullets": [
+        {
+          "text": "듣기와 말하기를 동시에 처리하는 native full-duplex 음성 대화 모델을 API로 공개, 대화 맥락과 억양, 멈춤으로 머뭇거림과 맞장구, 의도적인 끼어들기를 구분",
+          "level": 1
+        },
+        {
+          "text": "쉬운 일은 foreground 음성 모델이 직접 처리하고 복잡한 일은 background reasoning 모델에 위임, 작업 중에도 대화를 이어가며 조건 추가, 수정, 취소 가능",
+          "level": 1
+        },
+        {
+          "text": "background 모델은 QwenCloud가 호출하거나 개발자의 agent로 연결하는 방식 중 선택",
+          "level": 2
+        },
+        {
+          "text": "가격은 대화 중 초당 $0.00065 (시간당 약 $2.34), 대기 중에는 절반이며 background 모델의 token 비용은 별도",
+          "level": 1
+        },
+        {
+          "text": "Artificial Analysis의 Speech to Speech Index에서 alpha 버전이 89점 (1위 Gemini Live Duplex 1은 91점), 첫 음성까지는 1.76초로 상위권 모델보다 느린 편",
+          "level": 1
+        }
+      ],
+      "tags": []
+    },
     {
       "id": "inclusion-ai-ant-group-llada30-live-listening-speaking-and-delegating-in-real-time-full-duplex",
       "date": "2026-12-W05",
@@ -47278,9 +47312,9 @@
     }
   ],
   "stats": {
-    "total": 2000,
+    "total": 2001,
     "paper": 1120,
     "dev": 775,
-    "news": 105
+    "news": 106
   }
 }
